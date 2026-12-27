@@ -1,0 +1,4100 @@
+{
+  "calls": {
+    "DELETE /ai_agents/{agent_id}": "agent(_:).delete",
+    "DELETE /collaboration_whitelist_entries/{collaboration_whitelist_entry_id}": "collaborationWhitelistEntry(_:).delete",
+    "DELETE /collaboration_whitelist_exempt_targets/{collaboration_whitelist_exempt_target_id}": "collaborationWhitelistExemptTarget(_:).delete",
+    "DELETE /collaborations/{collaboration_id}": "collaboration(_:).delete",
+    "DELETE /comments/{comment_id}": "comment(_:).delete",
+    "DELETE /device_pinners/{device_pinner_id}": "devicePinner(_:).delete",
+    "DELETE /file_requests/{file_request_id}": "fileRequest(_:).delete",
+    "DELETE /files/upload_sessions/{upload_session_id}": "files.uploadSession(_:).delete",
+    "DELETE /files/{file_id}": "file(_:).delete",
+    "DELETE /files/{file_id}/metadata/global/boxSkillsCards": "file(_:).metadata.global.boxSkillsCards.delete",
+    "DELETE /files/{file_id}/metadata/{scope}/{template_key}": "file(_:).template(_:_:).delete",
+    "DELETE /files/{file_id}/trash": "file(_:).trash.delete",
+    "DELETE /files/{file_id}/versions/{file_version_id}": "file(_:).fileVersion(_:).delete",
+    "DELETE /files/{file_id}/watermark": "file(_:).watermark.delete",
+    "DELETE /folder_locks/{folder_lock_id}": "folderLock(_:).delete",
+    "DELETE /folders/{folder_id}": "folder(_:).delete",
+    "DELETE /folders/{folder_id}/metadata/{scope}/{template_key}": "folder(_:).template(_:_:).delete",
+    "DELETE /folders/{folder_id}/trash": "folder(_:).trash.delete",
+    "DELETE /folders/{folder_id}/watermark": "folder(_:).watermark.delete",
+    "DELETE /group_memberships/{group_membership_id}": "groupMembership(_:).delete",
+    "DELETE /groups/{group_id}": "group(_:).delete",
+    "DELETE /integration_mappings/slack/{integration_mapping_id}": "integrationMappings.slack(_:).delete",
+    "DELETE /integration_mappings/teams/{integration_mapping_id}": "integrationMappings.teams(_:).delete",
+    "DELETE /legal_hold_policies/{legal_hold_policy_id}": "legalHoldPolicy(_:).delete",
+    "DELETE /legal_hold_policy_assignments/{legal_hold_policy_assignment_id}": "legalHoldPolicyAssignment(_:).delete",
+    "DELETE /metadata_cascade_policies/{metadata_cascade_policy_id}": "metadataCascadePolicy(_:).delete",
+    "DELETE /metadata_taxonomies/{namespace}/{taxonomy_key}": "taxonomy(_:_:).delete",
+    "DELETE /metadata_taxonomies/{namespace}/{taxonomy_key}/nodes/{node_id}": "taxonomy(_:_:).node(_:).delete",
+    "DELETE /metadata_templates/{scope}/{template_key}/schema": "metadataTemplates(_:_:).schema.delete",
+    "DELETE /retention_policies/{retention_policy_id}": "retentionPolicy(_:).delete",
+    "DELETE /retention_policy_assignments/{retention_policy_assignment_id}": "retentionPolicyAssignment(_:).delete",
+    "DELETE /shield_information_barrier_segment_members/{shield_information_barrier_segment_member_id}": "shieldInformationBarrierSegmentMember(_:).delete",
+    "DELETE /shield_information_barrier_segment_restrictions/{shield_information_barrier_segment_restriction_id}": "shieldInformationBarrierSegmentRestriction(_:).delete",
+    "DELETE /shield_information_barrier_segments/{shield_information_barrier_segment_id}": "shieldInformationBarrierSegment(_:).delete",
+    "DELETE /storage_policy_assignments/{storage_policy_assignment_id}": "storagePolicyAssignment(_:).delete",
+    "DELETE /task_assignments/{task_assignment_id}": "taskAssignment(_:).delete",
+    "DELETE /tasks/{task_id}": "task(_:).delete",
+    "DELETE /users/{user_id}": "user(_:).delete",
+    "DELETE /users/{user_id}/avatar": "user(_:).avatar.delete",
+    "DELETE /users/{user_id}/email_aliases/{email_alias_id}": "user(_:).emailAlias(_:).delete",
+    "DELETE /web_links/{web_link_id}": "webLink(_:).delete",
+    "DELETE /web_links/{web_link_id}/trash": "webLink(_:).trash.delete",
+    "DELETE /webhooks/{webhook_id}": "webhook(_:).delete",
+    "GET /ai_agent_default": "aiAgentDefault.get",
+    "GET /ai_agents": "aiAgents.get",
+    "GET /ai_agents/{agent_id}": "agent(_:).get",
+    "GET /authorize": "authorize.get",
+    "GET /collaboration_whitelist_entries": "collaborationWhitelistEntries.get",
+    "GET /collaboration_whitelist_entries/{collaboration_whitelist_entry_id}": "collaborationWhitelistEntry(_:).get",
+    "GET /collaboration_whitelist_exempt_targets": "collaborationWhitelistExemptTargets.get",
+    "GET /collaboration_whitelist_exempt_targets/{collaboration_whitelist_exempt_target_id}": "collaborationWhitelistExemptTarget(_:).get",
+    "GET /collaborations": "collaborations.list",
+    "GET /collaborations/{collaboration_id}": "collaboration(_:).get",
+    "GET /collections": "collections.list",
+    "GET /collections/{collection_id}": "collection(_:).get",
+    "GET /collections/{collection_id}/items": "collection(_:).items.list",
+    "GET /comments/{comment_id}": "comment(_:).get",
+    "GET /device_pinners/{device_pinner_id}": "devicePinner(_:).get",
+    "GET /enterprises/{enterprise_id}/device_pinners": "enterprise(_:).devicePinners.get",
+    "GET /events": "events.get",
+    "GET /file_requests/{file_request_id}": "fileRequest(_:).get",
+    "GET /file_version_legal_holds": "fileVersionLegalHolds.get",
+    "GET /file_version_legal_holds/{file_version_legal_hold_id}": "fileVersionLegalHold(_:).get",
+    "GET /file_version_retentions": "fileVersionRetentions.get",
+    "GET /file_version_retentions/{file_version_retention_id}": "fileVersionRetention(_:).get",
+    "GET /files/upload_sessions/{upload_session_id}": "files.uploadSession(_:).get",
+    "GET /files/upload_sessions/{upload_session_id}/parts": "files.uploadSession(_:).parts.list",
+    "GET /files/{file_id}": "file(_:).get",
+    "GET /files/{file_id}/app_item_associations": "file(_:).appItemAssociations.get",
+    "GET /files/{file_id}/collaborations": "file(_:).collaborations.get",
+    "GET /files/{file_id}/comments": "file(_:).comments.list",
+    "GET /files/{file_id}/content": "file(_:).content.get",
+    "GET /files/{file_id}/metadata": "file(_:).metadata.get",
+    "GET /files/{file_id}/metadata/global/boxSkillsCards": "file(_:).metadata.global.boxSkillsCards.get",
+    "GET /files/{file_id}/metadata/{scope}/{template_key}": "file(_:).template(_:_:).get",
+    "GET /files/{file_id}/tasks": "file(_:).tasks.list",
+    "GET /files/{file_id}/thumbnail.jpg": "file(_:).thumbnailJpg.get",
+    "GET /files/{file_id}/thumbnail.png": "file(_:).thumbnailPng.get",
+    "GET /files/{file_id}/trash": "file(_:).trash.get",
+    "GET /files/{file_id}/versions": "file(_:).versions.list",
+    "GET /files/{file_id}/versions/{file_version_id}": "file(_:).fileVersion(_:).get",
+    "GET /files/{file_id}/watermark": "file(_:).watermark.get",
+    "GET /files/{file_id}?fields=shared_link": "file(_:).getSharedLink",
+    "GET /folder_locks": "folderLocks.get",
+    "GET /folders/trash/items": "folders.trash.items.list",
+    "GET /folders/{folder_id}": "folder(_:).get",
+    "GET /folders/{folder_id}/app_item_associations": "folder(_:).appItemAssociations.get",
+    "GET /folders/{folder_id}/collaborations": "folder(_:).collaborations.get",
+    "GET /folders/{folder_id}/items": "folder(_:).items.list",
+    "GET /folders/{folder_id}/metadata": "folder(_:).metadata.get",
+    "GET /folders/{folder_id}/metadata/{scope}/{template_key}": "folder(_:).template(_:_:).get",
+    "GET /folders/{folder_id}/trash": "folder(_:).trash.get",
+    "GET /folders/{folder_id}/watermark": "folder(_:).watermark.get",
+    "GET /folders/{folder_id}?fields=shared_link": "folder(_:).getSharedLink",
+    "GET /group_memberships/{group_membership_id}": "groupMembership(_:).get",
+    "GET /groups": "groups.list",
+    "GET /groups/{group_id}": "group(_:).get",
+    "GET /groups/{group_id}/collaborations": "group(_:).collaborations.list",
+    "GET /groups/{group_id}/memberships": "group(_:).memberships.list",
+    "GET /integration_mappings/slack": "integrationMappings.slack.get",
+    "GET /integration_mappings/teams": "integrationMappings.teams.get",
+    "GET /invites/{invite_id}": "invite(_:).get",
+    "GET /legal_hold_policies": "legalHoldPolicies.get",
+    "GET /legal_hold_policies/{legal_hold_policy_id}": "legalHoldPolicy(_:).get",
+    "GET /legal_hold_policy_assignments": "legalHoldPolicyAssignments.get",
+    "GET /legal_hold_policy_assignments/{legal_hold_policy_assignment_id}": "legalHoldPolicyAssignment(_:).get",
+    "GET /legal_hold_policy_assignments/{legal_hold_policy_assignment_id}/file_versions_on_hold": "legalHoldPolicyAssignment(_:).fileVersionsOnHold.get",
+    "GET /legal_hold_policy_assignments/{legal_hold_policy_assignment_id}/files_on_hold": "legalHoldPolicyAssignment(_:).filesOnHold.get",
+    "GET /metadata_cascade_policies": "metadataCascadePolicies.get",
+    "GET /metadata_cascade_policies/{metadata_cascade_policy_id}": "metadataCascadePolicy(_:).get",
+    "GET /metadata_taxonomies/{namespace}": "namespace(_:).get",
+    "GET /metadata_taxonomies/{namespace}/{taxonomy_key}": "taxonomy(_:_:).get",
+    "GET /metadata_taxonomies/{namespace}/{taxonomy_key}/nodes": "taxonomy(_:_:).nodes.get",
+    "GET /metadata_taxonomies/{namespace}/{taxonomy_key}/nodes/{node_id}": "taxonomy(_:_:).node(_:).get",
+    "GET /metadata_templates": "metadataTemplates.get",
+    "GET /metadata_templates/enterprise": "metadataTemplates.enterprise.get",
+    "GET /metadata_templates/global": "metadataTemplates.global.get",
+    "GET /metadata_templates/{namespace}/{template_key}/fields/{field_key}/options": "metadataTemplates(_:_:).fieldKey(_:).options.get",
+    "GET /metadata_templates/{scope}/{template_key}/schema": "metadataTemplates(_:_:).schema.get",
+    "GET /metadata_templates/{template_id}": "metadataTemplates(_:).get",
+    "GET /recent_items": "recentItems.get",
+    "GET /retention_policies": "retentionPolicies.get",
+    "GET /retention_policies/{retention_policy_id}": "retentionPolicy(_:).get",
+    "GET /retention_policies/{retention_policy_id}/assignments": "retentionPolicy(_:).assignments.get",
+    "GET /retention_policy_assignments/{retention_policy_assignment_id}": "retentionPolicyAssignment(_:).get",
+    "GET /retention_policy_assignments/{retention_policy_assignment_id}/file_versions_under_retention": "retentionPolicyAssignment(_:).fileVersionsUnderRetention.get",
+    "GET /retention_policy_assignments/{retention_policy_assignment_id}/files_under_retention": "retentionPolicyAssignment(_:).filesUnderRetention.get",
+    "GET /search": "search.get",
+    "GET /shared_items": "sharedItems.get",
+    "GET /shield_information_barrier_reports": "shieldInformationBarrierReports.get",
+    "GET /shield_information_barrier_reports/{shield_information_barrier_report_id}": "shieldInformationBarrierReport(_:).get",
+    "GET /shield_information_barrier_segment_members": "shieldInformationBarrierSegmentMembers.get",
+    "GET /shield_information_barrier_segment_members/{shield_information_barrier_segment_member_id}": "shieldInformationBarrierSegmentMember(_:).get",
+    "GET /shield_information_barrier_segment_restrictions": "shieldInformationBarrierSegmentRestrictions.get",
+    "GET /shield_information_barrier_segment_restrictions/{shield_information_barrier_segment_restriction_id}": "shieldInformationBarrierSegmentRestriction(_:).get",
+    "GET /shield_information_barrier_segments": "shieldInformationBarrierSegments.get",
+    "GET /shield_information_barrier_segments/{shield_information_barrier_segment_id}": "shieldInformationBarrierSegment(_:).get",
+    "GET /shield_information_barriers": "shieldInformationBarriers.get",
+    "GET /shield_information_barriers/{shield_information_barrier_id}": "shieldInformationBarrier(_:).get",
+    "GET /sign_requests": "signRequests.get",
+    "GET /sign_requests/{sign_request_id}": "signRequest(_:).get",
+    "GET /sign_templates": "signTemplates.get",
+    "GET /sign_templates/{template_id}": "signTemplates(_:).get",
+    "GET /storage_policies": "storagePolicies.get",
+    "GET /storage_policies/{storage_policy_id}": "storagePolicy(_:).get",
+    "GET /storage_policy_assignments": "storagePolicyAssignments.get",
+    "GET /storage_policy_assignments/{storage_policy_assignment_id}": "storagePolicyAssignment(_:).get",
+    "GET /task_assignments/{task_assignment_id}": "taskAssignment(_:).get",
+    "GET /tasks/{task_id}": "task(_:).get",
+    "GET /tasks/{task_id}/assignments": "task(_:).assignments.list",
+    "GET /terms_of_service_user_statuses": "termsOfServiceUserStatuses.list",
+    "GET /terms_of_services": "termsOfServices.list",
+    "GET /terms_of_services/{terms_of_service_id}": "termsOfService(_:).get",
+    "GET /users": "users.list",
+    "GET /users/me": "users.me.get",
+    "GET /users/{user_id}": "user(_:).get",
+    "GET /users/{user_id}/avatar": "user(_:).avatar.get",
+    "GET /users/{user_id}/email_aliases": "user(_:).emailAliases.list",
+    "GET /users/{user_id}/memberships": "user(_:).memberships.list",
+    "GET /web_links/{web_link_id}": "webLink(_:).get",
+    "GET /web_links/{web_link_id}/trash": "webLink(_:).trash.get",
+    "GET /web_links/{web_link_id}?fields=shared_link": "webLink(_:).getSharedLink",
+    "GET /webhooks": "webhooks.get",
+    "GET /webhooks/{webhook_id}": "webhook(_:).get",
+    "GET /workflows": "workflows.get",
+    "GET /zip_downloads/{zip_download_id}/content": "zipDownload(_:).content.get",
+    "GET /zip_downloads/{zip_download_id}/status": "zipDownload(_:).status.get",
+    "OPTIONS /events": "events.options",
+    "OPTIONS /files/content": "files.content.options",
+    "PATCH /metadata_taxonomies/{namespace}/{taxonomy_key}": "taxonomy(_:_:).update",
+    "PATCH /metadata_taxonomies/{namespace}/{taxonomy_key}/levels/{level_index}": "taxonomy(_:_:).levelIndex(_:).update",
+    "PATCH /metadata_taxonomies/{namespace}/{taxonomy_key}/nodes/{node_id}": "taxonomy(_:_:).node(_:).update",
+    "POST /ai/ask": "ai.ask.create",
+    "POST /ai/extract": "ai.extract.create",
+    "POST /ai/extract_structured": "ai.extractStructured.create",
+    "POST /ai/text_gen": "ai.textGen.create",
+    "POST /ai_agents": "aiAgents.create",
+    "POST /collaboration_whitelist_entries": "collaborationWhitelistEntries.create",
+    "POST /collaboration_whitelist_exempt_targets": "collaborationWhitelistExemptTargets.create",
+    "POST /collaborations": "collaborations.create",
+    "POST /comments": "comments.create",
+    "POST /file_requests/{file_request_id}/copy": "fileRequest(_:).copy",
+    "POST /files/content": "files.content.upload",
+    "POST /files/upload_sessions": "files.uploadSessions.create",
+    "POST /files/upload_sessions/{upload_session_id}/commit": "files.uploadSession(_:).commit",
+    "POST /files/upload_sessions/{upload_session_id}/plan": "files.uploadSession(_:).plan",
+    "POST /files/{file_id}": "file(_:).restore",
+    "POST /files/{file_id}/content": "file(_:).content.uploadVersion",
+    "POST /files/{file_id}/copy": "file(_:).copy",
+    "POST /files/{file_id}/metadata/global/boxSkillsCards": "file(_:).metadata.global.boxSkillsCards.create",
+    "POST /files/{file_id}/metadata/{scope}/{template_key}": "file(_:).template(_:_:).create",
+    "POST /files/{file_id}/upload_sessions": "file(_:).uploadSessions",
+    "POST /files/{file_id}/versions/current": "file(_:).versions.current.create",
+    "POST /folder_locks": "folderLocks.create",
+    "POST /folders": "folders.create",
+    "POST /folders/{folder_id}": "folder(_:).restore",
+    "POST /folders/{folder_id}/copy": "folder(_:).copy",
+    "POST /folders/{folder_id}/metadata/{scope}/{template_key}": "folder(_:).template(_:_:).create",
+    "POST /group_memberships": "groupMemberships.create",
+    "POST /groups": "groups.create",
+    "POST /groups/terminate_sessions": "groups.terminateSessions.create",
+    "POST /integration_mappings/slack": "integrationMappings.slack.create",
+    "POST /integration_mappings/teams": "integrationMappings.teams.create",
+    "POST /invites": "invites.create",
+    "POST /legal_hold_policies": "legalHoldPolicies.create",
+    "POST /legal_hold_policy_assignments": "legalHoldPolicyAssignments.create",
+    "POST /metadata_cascade_policies": "metadataCascadePolicies.create",
+    "POST /metadata_cascade_policies/{metadata_cascade_policy_id}/apply": "metadataCascadePolicy(_:).apply",
+    "POST /metadata_queries/execute_read": "metadataQueries.executeRead.create",
+    "POST /metadata_taxonomies": "metadataTaxonomies.create",
+    "POST /metadata_taxonomies/{namespace}/{taxonomy_key}/levels": "taxonomy(_:_:).levels.create",
+    "POST /metadata_taxonomies/{namespace}/{taxonomy_key}/levels:append": "taxonomy(_:_:).levelsAppend",
+    "POST /metadata_taxonomies/{namespace}/{taxonomy_key}/levels:trim": "taxonomy(_:_:).levelsTrim",
+    "POST /metadata_taxonomies/{namespace}/{taxonomy_key}/nodes": "taxonomy(_:_:).nodes.create",
+    "POST /metadata_templates/schema": "metadataTemplates.schema.create",
+    "POST /oauth2/revoke": "oauth2.revoke.create",
+    "POST /oauth2/token": "oauth2.token.create",
+    "POST /retention_policies": "retentionPolicies.create",
+    "POST /retention_policy_assignments": "retentionPolicyAssignments.create",
+    "POST /shield_information_barrier_reports": "shieldInformationBarrierReports.create",
+    "POST /shield_information_barrier_segment_members": "shieldInformationBarrierSegmentMembers.create",
+    "POST /shield_information_barrier_segment_restrictions": "shieldInformationBarrierSegmentRestrictions.create",
+    "POST /shield_information_barrier_segments": "shieldInformationBarrierSegments.create",
+    "POST /shield_information_barriers": "shieldInformationBarriers.create",
+    "POST /shield_information_barriers/change_status": "shieldInformationBarriers.changeStatus.create",
+    "POST /sign_requests": "signRequests.create",
+    "POST /sign_requests/{sign_request_id}/cancel": "signRequest(_:).cancel",
+    "POST /sign_requests/{sign_request_id}/resend": "signRequest(_:).resend",
+    "POST /storage_policy_assignments": "storagePolicyAssignments.create",
+    "POST /task_assignments": "taskAssignments.create",
+    "POST /tasks": "tasks.create",
+    "POST /terms_of_service_user_statuses": "termsOfServiceUserStatuses.create",
+    "POST /terms_of_services": "termsOfServices.create",
+    "POST /users": "users.create",
+    "POST /users/terminate_sessions": "users.terminateSessions.create",
+    "POST /users/{user_id}/avatar": "user(_:).avatar.create",
+    "POST /users/{user_id}/email_aliases": "user(_:).emailAliases.create",
+    "POST /web_links": "webLinks.create",
+    "POST /web_links/{web_link_id}": "webLink(_:).restore",
+    "POST /webhooks": "webhooks.create",
+    "POST /workflows/{workflow_id}/start": "workflow(_:).start",
+    "POST /zip_downloads": "zipDownloads.create",
+    "PUT /ai_agents/{agent_id}": "agent(_:).update",
+    "PUT /collaborations/{collaboration_id}": "collaboration(_:).update",
+    "PUT /comments/{comment_id}": "comment(_:).update",
+    "PUT /file_requests/{file_request_id}": "fileRequest(_:).update",
+    "PUT /files/upload_sessions/{upload_session_id}": "files.uploadSession(_:).uploadPart",
+    "PUT /files/{file_id}": "file(_:).update",
+    "PUT /files/{file_id}/metadata/global/boxSkillsCards": "file(_:).metadata.global.boxSkillsCards.update",
+    "PUT /files/{file_id}/metadata/{scope}/{template_key}": "file(_:).template(_:_:).update",
+    "PUT /files/{file_id}/versions/{file_version_id}": "file(_:).fileVersion(_:).update",
+    "PUT /files/{file_id}/watermark": "file(_:).watermark.update",
+    "PUT /files/{file_id}?fields=shared_link": "file(_:).updateSharedLink",
+    "PUT /folders/{folder_id}": "folder(_:).update",
+    "PUT /folders/{folder_id}/metadata/{scope}/{template_key}": "folder(_:).template(_:_:).update",
+    "PUT /folders/{folder_id}/watermark": "folder(_:).watermark.update",
+    "PUT /folders/{folder_id}?fields=shared_link": "folder(_:).updateSharedLink",
+    "PUT /group_memberships/{group_membership_id}": "groupMembership(_:).update",
+    "PUT /groups/{group_id}": "group(_:).update",
+    "PUT /integration_mappings/slack/{integration_mapping_id}": "integrationMappings.slack(_:).update",
+    "PUT /integration_mappings/teams/{integration_mapping_id}": "integrationMappings.teams(_:).update",
+    "PUT /legal_hold_policies/{legal_hold_policy_id}": "legalHoldPolicy(_:).update",
+    "PUT /metadata_templates/{scope}/{template_key}/schema": "metadataTemplates(_:_:).schema.update",
+    "PUT /retention_policies/{retention_policy_id}": "retentionPolicy(_:).update",
+    "PUT /shield_information_barrier_segments/{shield_information_barrier_segment_id}": "shieldInformationBarrierSegment(_:).update",
+    "PUT /skill_invocations/{skill_id}": "skill(_:).update",
+    "PUT /storage_policy_assignments/{storage_policy_assignment_id}": "storagePolicyAssignment(_:).update",
+    "PUT /task_assignments/{task_assignment_id}": "taskAssignment(_:).update",
+    "PUT /tasks/{task_id}": "task(_:).update",
+    "PUT /terms_of_service_user_statuses/{terms_of_service_user_status_id}": "termsOfServiceUserStatus(_:).update",
+    "PUT /terms_of_services/{terms_of_service_id}": "termsOfService(_:).update",
+    "PUT /users/{user_id}": "user(_:).update",
+    "PUT /users/{user_id}/folders/{folder_id}": "user(_:).folder(_:).update",
+    "PUT /web_links/{web_link_id}": "webLink(_:).update",
+    "PUT /web_links/{web_link_id}?fields=shared_link": "webLink(_:).updateSharedLink",
+    "PUT /webhooks/{webhook_id}": "webhook(_:).update"
+  },
+  "cases": {
+    "Box.API.Ai.Ask.Request.Create.AiAgent": {
+      "AiAgentAsk": "aiAgentAsk",
+      "AiAgentReference": "aiAgentReference"
+    },
+    "Box.API.Ai.Ask.Request.Create.Mode": {
+      "multiple_item_qa": "multipleItemQa",
+      "single_item_qa": "singleItemQa"
+    },
+    "Box.API.Ai.Extract.Request.Create.AiAgent": {
+      "AiAgentExtract": "aiAgentExtract",
+      "AiAgentReference": "aiAgentReference"
+    },
+    "Box.API.Ai.ExtractStructured.Request.Create.AiAgent": {
+      "AiAgentExtractStructured": "aiAgentExtractStructured",
+      "AiAgentReference": "aiAgentReference"
+    },
+    "Box.API.Ai.TextGen.Request.Create.AiAgent": {
+      "AiAgentReference": "aiAgentReference",
+      "AiAgentTextGen": "aiAgentTextGen"
+    },
+    "Box.API.Ai.TextGen.Request.Create.Items.TypeValue": {
+      "file": "file"
+    },
+    "Box.API.AiAgentDefault.Request.GetQuery.Mode": {
+      "ask": "ask",
+      "extract": "extract",
+      "extract_structured": "extractStructured",
+      "text_gen": "textGen"
+    },
+    "Box.API.AiAgents.Request.Create.TypeValue": {
+      "ai_agent": "aiAgent"
+    },
+    "Box.API.AiAgents.Request.Update.TypeValue": {
+      "ai_agent": "aiAgent"
+    },
+    "Box.API.Authorize.Request.GetQuery.ResponseType": {
+      "code": "code"
+    },
+    "Box.API.CollaborationWhitelistEntries.Request.Create.Direction": {
+      "both": "both",
+      "inbound": "inbound",
+      "outbound": "outbound"
+    },
+    "Box.API.Collaborations.Request.Create.AccessibleBy.TypeValue": {
+      "group": "group",
+      "user": "user"
+    },
+    "Box.API.Collaborations.Request.Create.Item.TypeValue": {
+      "file": "file",
+      "folder": "folder"
+    },
+    "Box.API.Collaborations.Request.Create.Role": {
+      "co-owner": "coOwner",
+      "editor": "editor",
+      "previewer": "previewer",
+      "previewer uploader": "previewerUploader",
+      "uploader": "uploader",
+      "viewer": "viewer",
+      "viewer uploader": "viewerUploader"
+    },
+    "Box.API.Collaborations.Request.ListQuery.Status": {
+      "pending": "pending"
+    },
+    "Box.API.Collaborations.Request.Update.Role": {
+      "co-owner": "coOwner",
+      "editor": "editor",
+      "owner": "owner",
+      "previewer": "previewer",
+      "previewer uploader": "previewerUploader",
+      "uploader": "uploader",
+      "viewer": "viewer",
+      "viewer uploader": "viewerUploader"
+    },
+    "Box.API.Collaborations.Request.Update.Status": {
+      "accepted": "accepted",
+      "pending": "pending",
+      "rejected": "rejected"
+    },
+    "Box.API.Comments.Request.Create.Item.TypeValue": {
+      "comment": "comment",
+      "file": "file"
+    },
+    "Box.API.Enterprises.DevicePinners.Request.GetQuery.Direction": {
+      "ASC": "asc",
+      "DESC": "desc"
+    },
+    "Box.API.Events.Request.GetQuery.EventType": {
+      "ACCESS_GRANTED": "accessGranted",
+      "ACCESS_REVOKED": "accessRevoked",
+      "ADD_DEVICE_ASSOCIATION": "addDeviceAssociation",
+      "ADD_LOGIN_ACTIVITY_DEVICE": "addLoginActivityDevice",
+      "ADMIN_LOGIN": "adminLogin",
+      "ADVANCED_FOLDER_SETTINGS_UPDATE": "advancedFolderSettingsUpdate",
+      "APPLICATION_CREATED": "applicationCreated",
+      "APPLICATION_PUBLIC_KEY_ADDED": "applicationPublicKeyAdded",
+      "APPLICATION_PUBLIC_KEY_DELETED": "applicationPublicKeyDeleted",
+      "CHANGE_ADMIN_ROLE": "changeAdminRole",
+      "CHANGE_FOLDER_PERMISSION": "changeFolderPermission",
+      "COLLABORATION_ACCEPT": "collaborationAccept",
+      "COLLABORATION_EXPIRATION": "collaborationExpiration",
+      "COLLABORATION_INVITE": "collaborationInvite",
+      "COLLABORATION_REMOVE": "collaborationRemove",
+      "COLLABORATION_ROLE_CHANGE": "collaborationRoleChange",
+      "COMMENT_CREATE": "commentCreate",
+      "COMMENT_DELETE": "commentDelete",
+      "COMMENT_EDIT": "commentEdit",
+      "CONTENT_WORKFLOW_ABNORMAL_DOWNLOAD_ACTIVITY": "contentWorkflowAbnormalDownloadActivity",
+      "CONTENT_WORKFLOW_AUTOMATION_ADD": "contentWorkflowAutomationAdd",
+      "CONTENT_WORKFLOW_AUTOMATION_DELETE": "contentWorkflowAutomationDelete",
+      "CONTENT_WORKFLOW_POLICY_ADD": "contentWorkflowPolicyAdd",
+      "CONTENT_WORKFLOW_SHARING_POLICY_VIOLATION": "contentWorkflowSharingPolicyViolation",
+      "CONTENT_WORKFLOW_UPLOAD_POLICY_VIOLATION": "contentWorkflowUploadPolicyViolation",
+      "COPY": "copy",
+      "DATA_RETENTION_CREATE_RETENTION": "dataRetentionCreateRetention",
+      "DATA_RETENTION_REMOVE_RETENTION": "dataRetentionRemoveRetention",
+      "DELETE": "delete",
+      "DELETE_USER": "deleteUser",
+      "DEVICE_TRUST_CHECK_FAILED": "deviceTrustCheckFailed",
+      "DOWNLOAD": "download",
+      "EDIT": "edit",
+      "EDIT_USER": "editUser",
+      "EMAIL_ALIAS_CONFIRM": "emailAliasConfirm",
+      "EMAIL_ALIAS_PRIMARY": "emailAliasPrimary",
+      "EMAIL_ALIAS_REMOVE": "emailAliasRemove",
+      "EMAIL_UPLOAD_DISABLED": "emailUploadDisabled",
+      "EMAIL_UPLOAD_ENABLED": "emailUploadEnabled",
+      "ENTERPRISE_APP_AUTHORIZATION_UPDATE": "enterpriseAppAuthorizationUpdate",
+      "EXTERNAL_COLLAB_SECURITY_SETTINGS": "externalCollabSecuritySettings",
+      "FAILED_LOGIN": "failedLogin",
+      "FAVORITE": "favorite",
+      "FILE_MARKED_MALICIOUS": "fileMarkedMalicious",
+      "FILE_REQUEST_CREATE": "fileRequestCreate",
+      "FILE_REQUEST_DELETE": "fileRequestDelete",
+      "FILE_REQUEST_UPDATE": "fileRequestUpdate",
+      "FILE_VERSION_RESTORE": "fileVersionRestore",
+      "FILE_WATERMARKED_DOWNLOAD": "fileWatermarkedDownload",
+      "GROUP_ADD_ITEM": "groupAddItem",
+      "GROUP_ADD_USER": "groupAddUser",
+      "GROUP_CREATION": "groupCreation",
+      "GROUP_DELETION": "groupDeletion",
+      "GROUP_EDITED": "groupEdited",
+      "GROUP_REMOVE_ITEM": "groupRemoveItem",
+      "GROUP_REMOVE_USER": "groupRemoveUser",
+      "ILLEGAL_ITEM_OWNERSHIP_TRANSFER_BY_USER": "illegalItemOwnershipTransferByUser",
+      "ITEM_EMAIL_SEND": "itemEmailSend",
+      "ITEM_MODIFY": "itemModify",
+      "ITEM_OPEN": "itemOpen",
+      "ITEM_SHARED_UPDATE": "itemSharedUpdate",
+      "ITEM_SYNC": "itemSync",
+      "ITEM_UNSYNC": "itemUnsync",
+      "LEGAL_HOLD_ASSIGNMENT_CREATE": "legalHoldAssignmentCreate",
+      "LEGAL_HOLD_ASSIGNMENT_DELETE": "legalHoldAssignmentDelete",
+      "LEGAL_HOLD_POLICY_CREATE": "legalHoldPolicyCreate",
+      "LEGAL_HOLD_POLICY_DELETE": "legalHoldPolicyDelete",
+      "LEGAL_HOLD_POLICY_UPDATE": "legalHoldPolicyUpdate",
+      "LOCK": "lock",
+      "LOGIN": "login",
+      "METADATA_CASCADE_POLICY_APPLY": "metadataCascadePolicyApply",
+      "METADATA_CASCADE_POLICY_CREATE": "metadataCascadePolicyCreate",
+      "METADATA_INSTANCE_COPY": "metadataInstanceCopy",
+      "METADATA_INSTANCE_CREATE": "metadataInstanceCreate",
+      "METADATA_INSTANCE_DELETE": "metadataInstanceDelete",
+      "METADATA_INSTANCE_UPDATE": "metadataInstanceUpdate",
+      "METADATA_TEMPLATE_CREATE": "metadataTemplateCreate",
+      "METADATA_TEMPLATE_DELETE": "metadataTemplateDelete",
+      "METADATA_TEMPLATE_UPDATE": "metadataTemplateUpdate",
+      "MOVE": "move",
+      "NEW_USER": "newUser",
+      "OAUTH2_ACCESS_TOKEN_REVOKE": "oauth2AccessTokenRevoke",
+      "OAUTH2_REFRESH_TOKEN_REVOKE": "oauth2RefreshTokenRevoke",
+      "PREVIEW": "preview",
+      "REMOVE_DEVICE_ASSOCIATION": "removeDeviceAssociation",
+      "REMOVE_LOGIN_ACTIVITY_DEVICE": "removeLoginActivityDevice",
+      "RENAME": "rename",
+      "RETENTION_POLICY_ASSIGNMENT_ADD": "retentionPolicyAssignmentAdd",
+      "SHARE": "share",
+      "SHARED_LINK_ONE_TIME_PASSCODE_ACCESS": "sharedLinkOneTimePasscodeAccess",
+      "SHARED_LINK_ONE_TIME_PASSCODE_CHALLENGE": "sharedLinkOneTimePasscodeChallenge",
+      "SHARED_LINK_SEND": "sharedLinkSend",
+      "SHARE_EXPIRATION": "shareExpiration",
+      "SHIELD_ALERT": "shieldAlert",
+      "SHIELD_DOWNLOAD_BLOCKED": "shieldDownloadBlocked",
+      "SHIELD_EXTERNAL_COLLAB_ACCESS_BLOCKED": "shieldExternalCollabAccessBlocked",
+      "SHIELD_EXTERNAL_COLLAB_ACCESS_BLOCKED_MISSING_JUSTIFICATION": "shieldExternalCollabAccessBlockedMissingJustification",
+      "SHIELD_EXTERNAL_COLLAB_ACCESS_JUSTIFIED": "shieldExternalCollabAccessJustified",
+      "SHIELD_EXTERNAL_COLLAB_INVITE_BLOCKED": "shieldExternalCollabInviteBlocked",
+      "SHIELD_EXTERNAL_COLLAB_INVITE_BLOCKED_MISSING_JUSTIFICATION": "shieldExternalCollabInviteBlockedMissingJustification",
+      "SHIELD_EXTERNAL_COLLAB_INVITE_JUSTIFIED": "shieldExternalCollabInviteJustified",
+      "SHIELD_JUSTIFICATION_APPROVAL": "shieldJustificationApproval",
+      "SHIELD_PREVIEW_BLOCKED": "shieldPreviewBlocked",
+      "SHIELD_SHARED_LINK_ACCESS_BLOCKED": "shieldSharedLinkAccessBlocked",
+      "SHIELD_SHARED_LINK_STATUS_RESTRICTED_ON_CREATE": "shieldSharedLinkStatusRestrictedOnCreate",
+      "SHIELD_SHARED_LINK_STATUS_RESTRICTED_ON_UPDATE": "shieldSharedLinkStatusRestrictedOnUpdate",
+      "SIGNER_DOWNLOADED": "signerDownloaded",
+      "SIGNER_FORWARDED": "signerForwarded",
+      "SIGN_DOCUMENT_ASSIGNED": "signDocumentAssigned",
+      "SIGN_DOCUMENT_CANCELLED": "signDocumentCancelled",
+      "SIGN_DOCUMENT_COMPLETED": "signDocumentCompleted",
+      "SIGN_DOCUMENT_CONVERTED": "signDocumentConverted",
+      "SIGN_DOCUMENT_CREATED": "signDocumentCreated",
+      "SIGN_DOCUMENT_DECLINED": "signDocumentDeclined",
+      "SIGN_DOCUMENT_EXPIRED": "signDocumentExpired",
+      "SIGN_DOCUMENT_SIGNED": "signDocumentSigned",
+      "SIGN_DOCUMENT_VIEWED_BY_SIGNED": "signDocumentViewedBySigned",
+      "STORAGE_EXPIRATION": "storageExpiration",
+      "TASK_ASSIGNMENT_CREATE": "taskAssignmentCreate",
+      "TASK_ASSIGNMENT_DELETE": "taskAssignmentDelete",
+      "TASK_ASSIGNMENT_UPDATE": "taskAssignmentUpdate",
+      "TASK_CREATE": "taskCreate",
+      "TASK_UPDATE": "taskUpdate",
+      "TERMS_OF_SERVICE_ACCEPT": "termsOfServiceAccept",
+      "TERMS_OF_SERVICE_REJECT": "termsOfServiceReject",
+      "UNDELETE": "undelete",
+      "UNFAVORITE": "unfavorite",
+      "UNLOCK": "unlock",
+      "UNSHARE": "unshare",
+      "UPDATE_COLLABORATION_EXPIRATION": "updateCollaborationExpiration",
+      "UPDATE_SHARE_EXPIRATION": "updateShareExpiration",
+      "UPLOAD": "upload",
+      "USER_AUTHENTICATE_OAUTH2_ACCESS_TOKEN_CREATE": "userAuthenticateOauth2AccessTokenCreate",
+      "WATERMARK_LABEL_CREATE": "watermarkLabelCreate",
+      "WATERMARK_LABEL_DELETE": "watermarkLabelDelete",
+      "WORKFLOW_AUTOMATION_CREATE": "workflowAutomationCreate",
+      "WORKFLOW_AUTOMATION_DELETE": "workflowAutomationDelete",
+      "WORKFLOW_AUTOMATION_UPDATE": "workflowAutomationUpdate"
+    },
+    "Box.API.Events.Request.GetQuery.StreamType": {
+      "admin_logs": "adminLogs",
+      "admin_logs_streaming": "adminLogsStreaming",
+      "all": "all",
+      "changes": "changes",
+      "sync": "sync"
+    },
+    "Box.API.FileRequests.Request.Copy.Status": {
+      "active": "active",
+      "inactive": "inactive"
+    },
+    "Box.API.FileRequests.Request.Update.Status": {
+      "active": "active",
+      "inactive": "inactive"
+    },
+    "Box.API.FileVersionRetentions.Request.GetQuery.DispositionAction": {
+      "permanently_delete": "permanentlyDelete",
+      "remove_retention": "removeRetention"
+    },
+    "Box.API.Files.Content.Reply.GetReply": {
+      "200": "ok",
+      "202": "accepted",
+      "302": "status302"
+    },
+    "Box.API.Files.Metadata.Global.BoxSkillsCards.Request.UpdateBody.Value": {
+      "KeywordSkillCard": "keywordSkillCard",
+      "StatusSkillCard": "statusSkillCard",
+      "TimelineSkillCard": "timelineSkillCard",
+      "TranscriptSkillCard": "transcriptSkillCard"
+    },
+    "Box.API.Files.Metadata.Request.UpdateBody.Op": {
+      "add": "add",
+      "copy": "copy",
+      "move": "move",
+      "remove": "remove",
+      "replace": "replace",
+      "test": "test"
+    },
+    "Box.API.Files.Request.Update.Permissions.CanDownload": {
+      "company": "company",
+      "open": "open"
+    },
+    "Box.API.Files.Request.Update.SharedLink.Access": {
+      "collaborators": "collaborators",
+      "company": "company",
+      "open": "open"
+    },
+    "Box.API.Files.Request.Update.SharedLink.OneTimePasscode": {
+      "SharedLinkOtpWritableAllowlist": "sharedLinkOtpWritableAllowlist",
+      "SharedLinkOtpWritableNone": "sharedLinkOtpWritableNone",
+      "SharedLinkOtpWritableOpen": "sharedLinkOtpWritableOpen"
+    },
+    "Box.API.Files.Request.UpdateSharedLink.SharedLink.Access": {
+      "collaborators": "collaborators",
+      "company": "company",
+      "open": "open"
+    },
+    "Box.API.Files.Request.UpdateSharedLink.SharedLink.OneTimePasscode": {
+      "SharedLinkOtpWritableAllowlist": "sharedLinkOtpWritableAllowlist",
+      "SharedLinkOtpWritableNone": "sharedLinkOtpWritableNone",
+      "SharedLinkOtpWritableOpen": "sharedLinkOtpWritableOpen"
+    },
+    "Box.API.Files.ThumbnailJpg.Reply.GetReply": {
+      "200": "ok",
+      "202": "accepted",
+      "302": "status302"
+    },
+    "Box.API.Files.ThumbnailPng.Reply.GetReply": {
+      "200": "ok",
+      "202": "accepted",
+      "302": "status302"
+    },
+    "Box.API.Files.UploadSessions.Reply.CommitReply": {
+      "201": "created",
+      "202": "accepted"
+    },
+    "Box.API.Files.Watermark.Request.Update.Watermark.Imprint": {
+      "default": "default"
+    },
+    "Box.API.Folders.Items.Request.ListQuery.Direction": {
+      "ASC": "asc",
+      "DESC": "desc"
+    },
+    "Box.API.Folders.Items.Request.ListQuery.Sort": {
+      "date": "date",
+      "id": "id",
+      "name": "name",
+      "size": "size"
+    },
+    "Box.API.Folders.Metadata.Request.UpdateBody.Op": {
+      "add": "add",
+      "copy": "copy",
+      "move": "move",
+      "remove": "remove",
+      "replace": "replace",
+      "test": "test"
+    },
+    "Box.API.Folders.Request.Create.FolderUploadEmail.Access": {
+      "collaborators": "collaborators",
+      "open": "open"
+    },
+    "Box.API.Folders.Request.Create.SyncState": {
+      "not_synced": "notSynced",
+      "partially_synced": "partiallySynced",
+      "synced": "synced"
+    },
+    "Box.API.Folders.Request.GetQuery.Direction": {
+      "ASC": "asc",
+      "DESC": "desc"
+    },
+    "Box.API.Folders.Request.GetQuery.Sort": {
+      "date": "date",
+      "id": "id",
+      "name": "name",
+      "size": "size"
+    },
+    "Box.API.Folders.Request.Update.FolderUploadEmail.Access": {
+      "collaborators": "collaborators",
+      "open": "open"
+    },
+    "Box.API.Folders.Request.Update.SharedLink.Access": {
+      "collaborators": "collaborators",
+      "company": "company",
+      "open": "open"
+    },
+    "Box.API.Folders.Request.Update.SharedLink.OneTimePasscode": {
+      "SharedLinkOtpWritableAllowlist": "sharedLinkOtpWritableAllowlist",
+      "SharedLinkOtpWritableNone": "sharedLinkOtpWritableNone",
+      "SharedLinkOtpWritableOpen": "sharedLinkOtpWritableOpen"
+    },
+    "Box.API.Folders.Request.Update.SyncState": {
+      "not_synced": "notSynced",
+      "partially_synced": "partiallySynced",
+      "synced": "synced"
+    },
+    "Box.API.Folders.Request.UpdateSharedLink.SharedLink.Access": {
+      "collaborators": "collaborators",
+      "company": "company",
+      "open": "open"
+    },
+    "Box.API.Folders.Request.UpdateSharedLink.SharedLink.OneTimePasscode": {
+      "SharedLinkOtpWritableAllowlist": "sharedLinkOtpWritableAllowlist",
+      "SharedLinkOtpWritableNone": "sharedLinkOtpWritableNone",
+      "SharedLinkOtpWritableOpen": "sharedLinkOtpWritableOpen"
+    },
+    "Box.API.Folders.Trash.Items.Request.ListQuery.Direction": {
+      "ASC": "asc",
+      "DESC": "desc"
+    },
+    "Box.API.Folders.Trash.Items.Request.ListQuery.Sort": {
+      "date": "date",
+      "name": "name",
+      "size": "size"
+    },
+    "Box.API.Folders.Watermark.Request.Update.Watermark.Imprint": {
+      "default": "default"
+    },
+    "Box.API.GroupMemberships.Request.Create.Role": {
+      "admin": "admin",
+      "member": "member"
+    },
+    "Box.API.GroupMemberships.Request.Update.Role": {
+      "admin": "admin",
+      "member": "member"
+    },
+    "Box.API.Groups.Request.Create.InvitabilityLevel": {
+      "admins_and_members": "adminsAndMembers",
+      "admins_only": "adminsOnly",
+      "all_managed_users": "allManagedUsers"
+    },
+    "Box.API.Groups.Request.Create.MemberViewabilityLevel": {
+      "admins_and_members": "adminsAndMembers",
+      "admins_only": "adminsOnly",
+      "all_managed_users": "allManagedUsers"
+    },
+    "Box.API.Groups.Request.Update.InvitabilityLevel": {
+      "admins_and_members": "adminsAndMembers",
+      "admins_only": "adminsOnly",
+      "all_managed_users": "allManagedUsers"
+    },
+    "Box.API.Groups.Request.Update.MemberViewabilityLevel": {
+      "admins_and_members": "adminsAndMembers",
+      "admins_only": "adminsOnly",
+      "all_managed_users": "allManagedUsers"
+    },
+    "Box.API.IntegrationMappings.Teams.Request.Create.BoxItem.TypeValue": {
+      "folder": "folder"
+    },
+    "Box.API.IntegrationMappings.Teams.Request.GetQuery.PartnerItemType": {
+      "channel": "channel",
+      "team": "team"
+    },
+    "Box.API.IntegrationMappings.Teams.Request.Update.BoxItem.TypeValue": {
+      "folder": "folder"
+    },
+    "Box.API.LegalHoldPolicyAssignments.Request.Create.AssignTo.TypeValue": {
+      "file": "file",
+      "file_version": "fileVersion",
+      "folder": "folder",
+      "interactions": "interactions",
+      "metadata_template": "metadataTemplate",
+      "ownership": "ownership",
+      "user": "user"
+    },
+    "Box.API.LegalHoldPolicyAssignments.Request.GetQuery.AssignToType": {
+      "file": "file",
+      "file_version": "fileVersion",
+      "folder": "folder",
+      "interactions": "interactions",
+      "metadata_template": "metadataTemplate",
+      "ownership": "ownership",
+      "user": "user"
+    },
+    "Box.API.MetadataCascadePolicies.Request.Apply.ConflictResolution": {
+      "none": "none",
+      "overwrite": "overwrite"
+    },
+    "Box.API.MetadataCascadePolicies.Request.Create.Scope": {
+      "enterprise": "enterprise",
+      "global": "global"
+    },
+    "Box.API.MetadataQueries.ExecuteRead.Request.Create.OrderBy.Direction": {
+      "ASC": "asc2",
+      "DESC": "desc2",
+      "asc": "asc",
+      "desc": "desc"
+    },
+    "Box.API.MetadataTemplates.Schema.Request.Create.Fields.TypeValue": {
+      "date": "date",
+      "enum": "enum",
+      "float": "float",
+      "multiSelect": "multiSelect",
+      "string": "string",
+      "taxonomy": "taxonomy"
+    },
+    "Box.API.MetadataTemplates.Schema.Request.UpdateBody.Op": {
+      "addEnumOption": "addEnumOption",
+      "addField": "addField",
+      "addMultiSelectOption": "addMultiSelectOption",
+      "editEnumOption": "editEnumOption",
+      "editField": "editField",
+      "editMultiSelectOption": "editMultiSelectOption",
+      "editTemplate": "editTemplate",
+      "removeEnumOption": "removeEnumOption",
+      "removeField": "removeField",
+      "removeMultiSelectOption": "removeMultiSelectOption",
+      "reorderEnumOptions": "reorderEnumOptions",
+      "reorderFields": "reorderFields",
+      "reorderMultiSelectOptions": "reorderMultiSelectOptions"
+    },
+    "Box.API.Oauth2.Token.Request.Create.BoxSubjectType": {
+      "enterprise": "enterprise",
+      "user": "user"
+    },
+    "Box.API.Oauth2.Token.Request.Create.GrantType": {
+      "authorization_code": "authorizationCode",
+      "client_credentials": "clientCredentials",
+      "refresh_token": "refreshToken",
+      "urn:ietf:params:oauth:grant-type:jwt-bearer": "urnIetfParamsOauthGrantTypeJwtBearer",
+      "urn:ietf:params:oauth:grant-type:token-exchange": "urnIetfParamsOauthGrantTypeTokenExchange"
+    },
+    "Box.API.RetentionPolicies.Assignments.Request.GetQuery.TypeValue": {
+      "enterprise": "enterprise",
+      "folder": "folder",
+      "metadata_template": "metadataTemplate"
+    },
+    "Box.API.RetentionPolicies.Request.Create.DispositionAction": {
+      "permanently_delete": "permanentlyDelete",
+      "remove_retention": "removeRetention"
+    },
+    "Box.API.RetentionPolicies.Request.Create.PolicyType": {
+      "finite": "finite",
+      "indefinite": "indefinite"
+    },
+    "Box.API.RetentionPolicies.Request.Create.RetentionLength": {
+      "number": "number",
+      "string(int32)": "text"
+    },
+    "Box.API.RetentionPolicies.Request.Create.RetentionType": {
+      "modifiable": "modifiable",
+      "non_modifiable": "nonModifiable"
+    },
+    "Box.API.RetentionPolicies.Request.GetQuery.PolicyType": {
+      "finite": "finite",
+      "indefinite": "indefinite"
+    },
+    "Box.API.RetentionPolicies.Request.Update.DispositionAction": {
+      "string": "text",
+      "string(enum)": "choice"
+    },
+    "Box.API.RetentionPolicies.Request.Update.DispositionAction.Choice": {
+      "permanently_delete": "permanentlyDelete",
+      "remove_retention": "removeRetention"
+    },
+    "Box.API.RetentionPolicies.Request.Update.RetentionLength": {
+      "number": "number",
+      "string(int32)": "text"
+    },
+    "Box.API.RetentionPolicyAssignments.Request.Create.AssignTo.TypeValue": {
+      "enterprise": "enterprise",
+      "folder": "folder",
+      "metadata_template": "metadataTemplate"
+    },
+    "Box.API.Search.Request.GetQuery.ContentTypes": {
+      "comments": "comments",
+      "description": "description",
+      "file_content": "fileContent",
+      "name": "name",
+      "tags": "tags"
+    },
+    "Box.API.Search.Request.GetQuery.Direction": {
+      "ASC": "asc",
+      "DESC": "desc"
+    },
+    "Box.API.Search.Request.GetQuery.Scope": {
+      "enterprise_content": "enterpriseContent",
+      "user_content": "userContent"
+    },
+    "Box.API.Search.Request.GetQuery.Sort": {
+      "modified_at": "modifiedAt",
+      "relevance": "relevance"
+    },
+    "Box.API.Search.Request.GetQuery.TrashContent": {
+      "all_items": "allItems",
+      "non_trashed_only": "nonTrashedOnly",
+      "trashed_only": "trashedOnly"
+    },
+    "Box.API.Search.Request.GetQuery.TypeValue": {
+      "file": "file",
+      "folder": "folder",
+      "web_link": "webLink"
+    },
+    "Box.API.SharedItems.Reply.Get": {
+      "AppItem": "appItem",
+      "File--Full": "fileFull",
+      "Folder--Full": "folderFull",
+      "WebLink": "webLink"
+    },
+    "Box.API.ShieldInformationBarrierSegmentRestrictions.Request.Create.TypeValue": {
+      "shield_information_barrier_segment_restriction": "shieldInformationBarrierSegmentRestriction"
+    },
+    "Box.API.ShieldInformationBarriers.ChangeStatus.Request.Create.Status": {
+      "disabled": "disabled",
+      "pending": "pending"
+    },
+    "Box.API.SignRequests.Request.Create.ParentFolder.TypeValue": {
+      "folder": "folder"
+    },
+    "Box.API.SignRequests.Request.Create.SignatureColor": {
+      "black": "black",
+      "blue": "blue",
+      "red": "red"
+    },
+    "Box.API.SkillInvocations.Request.Update.Status": {
+      "invoked": "invoked",
+      "permanent_failure": "permanentFailure",
+      "processing": "processing",
+      "success": "success",
+      "transient_failure": "transientFailure"
+    },
+    "Box.API.StoragePolicyAssignments.Request.Create.AssignedTo.TypeValue": {
+      "enterprise": "enterprise",
+      "user": "user"
+    },
+    "Box.API.StoragePolicyAssignments.Request.Create.StoragePolicy.TypeValue": {
+      "storage_policy": "storagePolicy"
+    },
+    "Box.API.StoragePolicyAssignments.Request.GetQuery.ResolvedForType": {
+      "enterprise": "enterprise",
+      "user": "user"
+    },
+    "Box.API.StoragePolicyAssignments.Request.Update.StoragePolicy.TypeValue": {
+      "storage_policy": "storagePolicy"
+    },
+    "Box.API.TaskAssignments.Request.Create.Task.TypeValue": {
+      "task": "task"
+    },
+    "Box.API.TaskAssignments.Request.Update.ResolutionState": {
+      "approved": "approved",
+      "completed": "completed",
+      "incomplete": "incomplete",
+      "rejected": "rejected"
+    },
+    "Box.API.Tasks.Request.Create.Action": {
+      "complete": "complete",
+      "review": "review"
+    },
+    "Box.API.Tasks.Request.Create.CompletionRule": {
+      "all_assignees": "allAssignees",
+      "any_assignee": "anyAssignee"
+    },
+    "Box.API.Tasks.Request.Update.Action": {
+      "complete": "complete",
+      "review": "review"
+    },
+    "Box.API.Tasks.Request.Update.CompletionRule": {
+      "all_assignees": "allAssignees",
+      "any_assignee": "anyAssignee"
+    },
+    "Box.API.TermsOfServiceUserStatuses.Request.Create.Tos.TypeValue": {
+      "terms_of_service": "termsOfService"
+    },
+    "Box.API.TermsOfServiceUserStatuses.Request.Create.User.TypeValue": {
+      "user": "user"
+    },
+    "Box.API.TermsOfServices.Request.Create.Status": {
+      "disabled": "disabled",
+      "enabled": "enabled"
+    },
+    "Box.API.TermsOfServices.Request.Create.TosType": {
+      "external": "external",
+      "managed": "managed"
+    },
+    "Box.API.TermsOfServices.Request.ListQuery.TosType": {
+      "external": "external",
+      "managed": "managed"
+    },
+    "Box.API.TermsOfServices.Request.Update.Status": {
+      "disabled": "disabled",
+      "enabled": "enabled"
+    },
+    "Box.API.Users.Request.Create.Role": {
+      "coadmin": "coadmin",
+      "user": "user"
+    },
+    "Box.API.Users.Request.Create.Status": {
+      "active": "active",
+      "cannot_delete_edit": "cannotDeleteEdit",
+      "cannot_delete_edit_upload": "cannotDeleteEditUpload",
+      "inactive": "inactive"
+    },
+    "Box.API.Users.Request.ListQuery.UserType": {
+      "all": "all",
+      "external": "external",
+      "managed": "managed"
+    },
+    "Box.API.Users.Request.Update.Role": {
+      "coadmin": "coadmin",
+      "user": "user"
+    },
+    "Box.API.Users.Request.Update.Status": {
+      "active": "active",
+      "cannot_delete_edit": "cannotDeleteEdit",
+      "cannot_delete_edit_upload": "cannotDeleteEditUpload",
+      "inactive": "inactive"
+    },
+    "Box.API.WebLinks.Request.Update.SharedLink.Access": {
+      "collaborators": "collaborators",
+      "company": "company",
+      "open": "open"
+    },
+    "Box.API.WebLinks.Request.Update.SharedLink.OneTimePasscode": {
+      "SharedLinkOtpWritableAllowlist": "sharedLinkOtpWritableAllowlist",
+      "SharedLinkOtpWritableNone": "sharedLinkOtpWritableNone",
+      "SharedLinkOtpWritableOpen": "sharedLinkOtpWritableOpen"
+    },
+    "Box.API.WebLinks.Request.UpdateSharedLink.SharedLink.Access": {
+      "collaborators": "collaborators",
+      "company": "company",
+      "open": "open"
+    },
+    "Box.API.WebLinks.Request.UpdateSharedLink.SharedLink.OneTimePasscode": {
+      "SharedLinkOtpWritableAllowlist": "sharedLinkOtpWritableAllowlist",
+      "SharedLinkOtpWritableNone": "sharedLinkOtpWritableNone",
+      "SharedLinkOtpWritableOpen": "sharedLinkOtpWritableOpen"
+    },
+    "Box.API.Webhooks.Request.Create.Target.TypeValue": {
+      "file": "file",
+      "folder": "folder"
+    },
+    "Box.API.Webhooks.Request.Create.Triggers": {
+      "COLLABORATION.ACCEPTED": "collaborationAccepted",
+      "COLLABORATION.CREATED": "collaborationCreated",
+      "COLLABORATION.REJECTED": "collaborationRejected",
+      "COLLABORATION.REMOVED": "collaborationRemoved",
+      "COLLABORATION.UPDATED": "collaborationUpdated",
+      "COMMENT.CREATED": "commentCreated",
+      "COMMENT.DELETED": "commentDeleted",
+      "COMMENT.UPDATED": "commentUpdated",
+      "FILE.COPIED": "fileCopied",
+      "FILE.DELETED": "fileDeleted",
+      "FILE.DOWNLOADED": "fileDownloaded",
+      "FILE.LOCKED": "fileLocked",
+      "FILE.MOVED": "fileMoved",
+      "FILE.PREVIEWED": "filePreviewed",
+      "FILE.RENAMED": "fileRenamed",
+      "FILE.RESTORED": "fileRestored",
+      "FILE.TRASHED": "fileTrashed",
+      "FILE.UNLOCKED": "fileUnlocked",
+      "FILE.UPLOADED": "fileUploaded",
+      "FOLDER.COPIED": "folderCopied",
+      "FOLDER.CREATED": "folderCreated",
+      "FOLDER.DELETED": "folderDeleted",
+      "FOLDER.DOWNLOADED": "folderDownloaded",
+      "FOLDER.MOVED": "folderMoved",
+      "FOLDER.RENAMED": "folderRenamed",
+      "FOLDER.RESTORED": "folderRestored",
+      "FOLDER.TRASHED": "folderTrashed",
+      "METADATA_INSTANCE.CREATED": "metadataInstanceCreated",
+      "METADATA_INSTANCE.DELETED": "metadataInstanceDeleted",
+      "METADATA_INSTANCE.UPDATED": "metadataInstanceUpdated",
+      "SHARED_LINK.CREATED": "sharedLinkCreated",
+      "SHARED_LINK.DELETED": "sharedLinkDeleted",
+      "SHARED_LINK.UPDATED": "sharedLinkUpdated",
+      "SIGN_REQUEST.COMPLETED": "signRequestCompleted",
+      "SIGN_REQUEST.DECLINED": "signRequestDeclined",
+      "SIGN_REQUEST.EXPIRED": "signRequestExpired",
+      "SIGN_REQUEST.SIGNER_EMAIL_BOUNCED": "signRequestSignerEmailBounced",
+      "SIGN_REQUEST.SIGN_DOCUMENT_CREATED": "signRequestSignDocumentCreated",
+      "SIGN_REQUEST.SIGN_ERROR_FINALIZING": "signRequestSignErrorFinalizing",
+      "SIGN_REQUEST.SIGN_SIGNER_SIGNED": "signRequestSignSignerSigned",
+      "TASK_ASSIGNMENT.CREATED": "taskAssignmentCreated",
+      "TASK_ASSIGNMENT.UPDATED": "taskAssignmentUpdated",
+      "WEBHOOK.DELETED": "webhookDeleted"
+    },
+    "Box.API.Webhooks.Request.Update.Target.TypeValue": {
+      "file": "file",
+      "folder": "folder"
+    },
+    "Box.API.Webhooks.Request.Update.Triggers": {
+      "COLLABORATION.ACCEPTED": "collaborationAccepted",
+      "COLLABORATION.CREATED": "collaborationCreated",
+      "COLLABORATION.REJECTED": "collaborationRejected",
+      "COLLABORATION.REMOVED": "collaborationRemoved",
+      "COLLABORATION.UPDATED": "collaborationUpdated",
+      "COMMENT.CREATED": "commentCreated",
+      "COMMENT.DELETED": "commentDeleted",
+      "COMMENT.UPDATED": "commentUpdated",
+      "FILE.COPIED": "fileCopied",
+      "FILE.DELETED": "fileDeleted",
+      "FILE.DOWNLOADED": "fileDownloaded",
+      "FILE.LOCKED": "fileLocked",
+      "FILE.MOVED": "fileMoved",
+      "FILE.PREVIEWED": "filePreviewed",
+      "FILE.RENAMED": "fileRenamed",
+      "FILE.RESTORED": "fileRestored",
+      "FILE.TRASHED": "fileTrashed",
+      "FILE.UNLOCKED": "fileUnlocked",
+      "FILE.UPLOADED": "fileUploaded",
+      "FOLDER.COPIED": "folderCopied",
+      "FOLDER.CREATED": "folderCreated",
+      "FOLDER.DELETED": "folderDeleted",
+      "FOLDER.DOWNLOADED": "folderDownloaded",
+      "FOLDER.MOVED": "folderMoved",
+      "FOLDER.RENAMED": "folderRenamed",
+      "FOLDER.RESTORED": "folderRestored",
+      "FOLDER.TRASHED": "folderTrashed",
+      "METADATA_INSTANCE.CREATED": "metadataInstanceCreated",
+      "METADATA_INSTANCE.DELETED": "metadataInstanceDeleted",
+      "METADATA_INSTANCE.UPDATED": "metadataInstanceUpdated",
+      "SHARED_LINK.CREATED": "sharedLinkCreated",
+      "SHARED_LINK.DELETED": "sharedLinkDeleted",
+      "SHARED_LINK.UPDATED": "sharedLinkUpdated",
+      "SIGN_REQUEST.COMPLETED": "signRequestCompleted",
+      "SIGN_REQUEST.DECLINED": "signRequestDeclined",
+      "SIGN_REQUEST.EXPIRED": "signRequestExpired",
+      "SIGN_REQUEST.SIGNER_EMAIL_BOUNCED": "signRequestSignerEmailBounced",
+      "SIGN_REQUEST.SIGN_DOCUMENT_CREATED": "signRequestSignDocumentCreated",
+      "SIGN_REQUEST.SIGN_ERROR_FINALIZING": "signRequestSignErrorFinalizing",
+      "SIGN_REQUEST.SIGN_SIGNER_SIGNED": "signRequestSignSignerSigned",
+      "TASK_ASSIGNMENT.CREATED": "taskAssignmentCreated",
+      "TASK_ASSIGNMENT.UPDATED": "taskAssignmentUpdated",
+      "WEBHOOK.DELETED": "webhookDeleted"
+    },
+    "Box.API.ZipDownloads.Request.Create.Items.TypeValue": {
+      "file": "file",
+      "folder": "folder"
+    },
+    "Box.AiAgent": {
+      "AiAgentAsk": "aiAgentAsk",
+      "AiAgentExtract": "aiAgentExtract",
+      "AiAgentExtractStructured": "aiAgentExtractStructured",
+      "AiAgentTextGen": "aiAgentTextGen"
+    },
+    "Box.AiAgentAllowedEntity": {
+      "Group--Base": "groupBase",
+      "User--Base": "userBase"
+    },
+    "Box.AiAgentAsk.TypeValue": {
+      "ai_agent_ask": "aiAgentAsk"
+    },
+    "Box.AiAgentExtract.TypeValue": {
+      "ai_agent_extract": "aiAgentExtract"
+    },
+    "Box.AiAgentExtractStructured.TypeValue": {
+      "ai_agent_extract_structured": "aiAgentExtractStructured"
+    },
+    "Box.AiAgentReference.TypeValue": {
+      "ai_agent_id": "aiAgentId"
+    },
+    "Box.AiAgentTextGen.TypeValue": {
+      "ai_agent_text_gen": "aiAgentTextGen"
+    },
+    "Box.AiItemAsk.TypeValue": {
+      "file": "file",
+      "hubs": "hubs"
+    },
+    "Box.AiItemBase.TypeValue": {
+      "file": "file"
+    },
+    "Box.AiLlmEndpointParams": {
+      "AiLlmEndpointParamsAWS": "aiLlmEndpointParamsAws",
+      "AiLlmEndpointParamsGoogle": "aiLlmEndpointParamsGoogle",
+      "AiLlmEndpointParamsIBM": "aiLlmEndpointParamsIbm",
+      "AiLlmEndpointParamsOpenAi": "aiLlmEndpointParamsOpenAi"
+    },
+    "Box.AiLlmEndpointParamsAWS.TypeValue": {
+      "aws_params": "awsParams"
+    },
+    "Box.AiLlmEndpointParamsGoogle.TypeValue": {
+      "google_params": "googleParams"
+    },
+    "Box.AiLlmEndpointParamsIBM.TypeValue": {
+      "ibm_params": "ibmParams"
+    },
+    "Box.AiLlmEndpointParamsOpenAi.TypeValue": {
+      "openai_params": "openaiParams"
+    },
+    "Box.AiStudioAgentAsk.TypeValue": {
+      "ai_agent_ask": "aiAgentAsk"
+    },
+    "Box.AiStudioAgentAskResponse.TypeValue": {
+      "ai_agent_ask": "aiAgentAsk"
+    },
+    "Box.AiStudioAgentExtract.TypeValue": {
+      "ai_agent_extract": "aiAgentExtract"
+    },
+    "Box.AiStudioAgentExtractResponse.TypeValue": {
+      "ai_agent_extract": "aiAgentExtract"
+    },
+    "Box.AiStudioAgentTextGen.TypeValue": {
+      "ai_agent_text_gen": "aiAgentTextGen"
+    },
+    "Box.AiStudioAgentTextGenResponse.TypeValue": {
+      "ai_agent_text_gen": "aiAgentTextGen"
+    },
+    "Box.AiTaxonomySource": {
+      "AiTaxonomyFileReference": "aiTaxonomyFileReference",
+      "AiTaxonomyReference": "aiTaxonomyReference"
+    },
+    "Box.AppItem.TypeValue": {
+      "app_item": "appItem"
+    },
+    "Box.AppItemAssociatedItem": {
+      "File--Base": "fileBase",
+      "Folder--Base": "folderBase",
+      "WebLink--Base": "webLinkBase"
+    },
+    "Box.AppItemAssociation.AppItem.TypeValue": {
+      "app_item": "appItem"
+    },
+    "Box.AppItemAssociation.TypeValue": {
+      "app_item_association": "appItemAssociation"
+    },
+    "Box.AppItemEventSource.Group.GroupType": {
+      "all_users_group": "allUsersGroup",
+      "managed_group": "managedGroup"
+    },
+    "Box.AppItemEventSource.Group.TypeValue": {
+      "group": "group"
+    },
+    "Box.AppItemEventSource.TypeValue": {
+      "app_item": "appItem"
+    },
+    "Box.AppItemEventSource.User.TypeValue": {
+      "user": "user"
+    },
+    "Box.Collaboration.AcceptanceRequirementsStatus.TermsOfServiceRequirement.TermsOfService.TypeValue": {
+      "terms_of_service": "termsOfService"
+    },
+    "Box.Collaboration.AppItem.TypeValue": {
+      "app_item": "appItem"
+    },
+    "Box.Collaboration.CreatedBy.TypeValue": {
+      "user": "user"
+    },
+    "Box.Collaboration.Item": {
+      "File--Mini": "fileMini",
+      "Folder--Mini": "folderMini",
+      "WebLink--Mini": "webLinkMini"
+    },
+    "Box.Collaboration.Role": {
+      "co-owner": "coOwner",
+      "editor": "editor",
+      "owner": "owner",
+      "previewer": "previewer",
+      "previewer uploader": "previewerUploader",
+      "uploader": "uploader",
+      "viewer": "viewer",
+      "viewer uploader": "viewerUploader"
+    },
+    "Box.Collaboration.Status": {
+      "accepted": "accepted",
+      "pending": "pending",
+      "rejected": "rejected"
+    },
+    "Box.Collaboration.TypeValue": {
+      "collaboration": "collaboration"
+    },
+    "Box.CollaborationAccessGrantee": {
+      "Group--Mini": "groupMini",
+      "User--Collaborations": "userCollaborations"
+    },
+    "Box.CollaborationAllowlistEntry.Direction": {
+      "both": "both",
+      "inbound": "inbound",
+      "outbound": "outbound"
+    },
+    "Box.CollaborationAllowlistExemptTarget.User.TypeValue": {
+      "user": "user"
+    },
+    "Box.Collections.Order.Direction": {
+      "ASC": "asc",
+      "DESC": "desc"
+    },
+    "Box.CommentFull.CreatedBy.TypeValue": {
+      "user": "user"
+    },
+    "Box.Comments.Order.Direction": {
+      "ASC": "asc",
+      "DESC": "desc"
+    },
+    "Box.DevicePinner.OwnedBy.TypeValue": {
+      "user": "user"
+    },
+    "Box.DevicePinners.Order.Direction": {
+      "asc": "asc",
+      "desc": "desc"
+    },
+    "Box.Event.CreatedBy.TypeValue": {
+      "user": "user"
+    },
+    "Box.Event.Source": {
+      "AppItemEventSource": "appItemEventSource",
+      "EventSource": "eventSource",
+      "File": "file",
+      "Folder": "folder",
+      "GenericSource": "genericSource",
+      "User": "user"
+    },
+    "Box.EventSource.ItemType": {
+      "file": "file",
+      "folder": "folder"
+    },
+    "Box.EventSource.OwnedBy.TypeValue": {
+      "user": "user"
+    },
+    "Box.EventSource.Parent.TypeValue": {
+      "folder": "folder"
+    },
+    "Box.Events.NextStreamPosition": {
+      "integer": "integer",
+      "string": "text"
+    },
+    "Box.File.CreatedBy.TypeValue": {
+      "user": "user"
+    },
+    "Box.File.FileVersion.TypeValue": {
+      "file_version": "fileVersion"
+    },
+    "Box.File.ItemStatus": {
+      "active": "active",
+      "deleted": "deleted",
+      "trashed": "trashed"
+    },
+    "Box.File.ModifiedBy.TypeValue": {
+      "user": "user"
+    },
+    "Box.File.OwnedBy.TypeValue": {
+      "user": "user"
+    },
+    "Box.File.Parent.TypeValue": {
+      "folder": "folder"
+    },
+    "Box.File.SharedLink.Access": {
+      "collaborators": "collaborators",
+      "company": "company",
+      "open": "open"
+    },
+    "Box.File.SharedLink.EffectiveAccess": {
+      "collaborators": "collaborators",
+      "company": "company",
+      "open": "open"
+    },
+    "Box.File.SharedLink.EffectivePermission": {
+      "can_download": "canDownload",
+      "can_edit": "canEdit",
+      "can_preview": "canPreview",
+      "no_access": "noAccess"
+    },
+    "Box.File.TypeValue": {
+      "file": "file"
+    },
+    "Box.FileBase.TypeValue": {
+      "file": "file"
+    },
+    "Box.FileFull.AllowedInviteeRoles": {
+      "co-owner": "coOwner",
+      "editor": "editor",
+      "previewer": "previewer",
+      "previewer uploader": "previewerUploader",
+      "uploader": "uploader",
+      "viewer": "viewer",
+      "viewer uploader": "viewerUploader"
+    },
+    "Box.FileFull.AllowedSharedLinkAccessLevels": {
+      "collaborators": "collaborators",
+      "company": "company",
+      "open": "open"
+    },
+    "Box.FileFull.CreatedBy.TypeValue": {
+      "user": "user"
+    },
+    "Box.FileFull.FileVersion.TypeValue": {
+      "file_version": "fileVersion"
+    },
+    "Box.FileFull.ItemStatus": {
+      "active": "active",
+      "deleted": "deleted",
+      "trashed": "trashed"
+    },
+    "Box.FileFull.Lock.AppType": {
+      "gsuite": "gsuite",
+      "office_wopi": "officeWopi",
+      "office_wopiplus": "officeWopiplus",
+      "other": "other"
+    },
+    "Box.FileFull.Lock.CreatedBy.TypeValue": {
+      "user": "user"
+    },
+    "Box.FileFull.ModifiedBy.TypeValue": {
+      "user": "user"
+    },
+    "Box.FileFull.OwnedBy.TypeValue": {
+      "user": "user"
+    },
+    "Box.FileFull.Parent.TypeValue": {
+      "folder": "folder"
+    },
+    "Box.FileFull.Representations.Entries.Status.State": {
+      "none": "none",
+      "pending": "pending",
+      "success": "success",
+      "viewable": "viewable"
+    },
+    "Box.FileFull.SharedLink.Access": {
+      "collaborators": "collaborators",
+      "company": "company",
+      "open": "open"
+    },
+    "Box.FileFull.SharedLink.EffectiveAccess": {
+      "collaborators": "collaborators",
+      "company": "company",
+      "open": "open"
+    },
+    "Box.FileFull.SharedLink.EffectivePermission": {
+      "can_download": "canDownload",
+      "can_edit": "canEdit",
+      "can_preview": "canPreview",
+      "no_access": "noAccess"
+    },
+    "Box.FileFull.SharedLinkPermissionOptions": {
+      "can_download": "canDownload",
+      "can_edit": "canEdit",
+      "can_preview": "canPreview"
+    },
+    "Box.FileFull.TypeValue": {
+      "file": "file"
+    },
+    "Box.FileMini.FileVersion.TypeValue": {
+      "file_version": "fileVersion"
+    },
+    "Box.FileMini.TypeValue": {
+      "file": "file"
+    },
+    "Box.FileRequest.CreatedBy.TypeValue": {
+      "user": "user"
+    },
+    "Box.FileRequest.Folder.TypeValue": {
+      "folder": "folder"
+    },
+    "Box.FileRequest.Status": {
+      "active": "active",
+      "inactive": "inactive"
+    },
+    "Box.FileRequest.TypeValue": {
+      "file_request": "fileRequest"
+    },
+    "Box.FileRequest.UpdatedBy.TypeValue": {
+      "user": "user"
+    },
+    "Box.FileVersion.ModifiedBy.TypeValue": {
+      "user": "user"
+    },
+    "Box.FileVersion.RestoredBy.TypeValue": {
+      "user": "user"
+    },
+    "Box.FileVersion.TrashedBy.TypeValue": {
+      "user": "user"
+    },
+    "Box.FileVersion.TypeValue": {
+      "file_version": "fileVersion"
+    },
+    "Box.FileVersionFull.ModifiedBy.TypeValue": {
+      "user": "user"
+    },
+    "Box.FileVersionFull.RestoredBy.TypeValue": {
+      "user": "user"
+    },
+    "Box.FileVersionFull.TrashedBy.TypeValue": {
+      "user": "user"
+    },
+    "Box.FileVersionFull.TypeValue": {
+      "file_version": "fileVersion"
+    },
+    "Box.FileVersionLegalHold.File.FileVersion.TypeValue": {
+      "file_version": "fileVersion"
+    },
+    "Box.FileVersionLegalHold.File.TypeValue": {
+      "file": "file"
+    },
+    "Box.FileVersionLegalHold.FileVersion.TypeValue": {
+      "file_version": "fileVersion"
+    },
+    "Box.FileVersionRetention.File.FileVersion.TypeValue": {
+      "file_version": "fileVersion"
+    },
+    "Box.FileVersionRetention.File.TypeValue": {
+      "file": "file"
+    },
+    "Box.FileVersionRetention.FileVersion.TypeValue": {
+      "file_version": "fileVersion"
+    },
+    "Box.FileVersionRetention.WinningRetentionPolicy.DispositionAction": {
+      "permanently_delete": "permanentlyDelete",
+      "remove_retention": "removeRetention"
+    },
+    "Box.FileVersionRetention.WinningRetentionPolicy.TypeValue": {
+      "retention_policy": "retentionPolicy"
+    },
+    "Box.FileVersions.Order.Direction": {
+      "ASC": "asc",
+      "DESC": "desc"
+    },
+    "Box.Folder.CreatedBy.TypeValue": {
+      "user": "user"
+    },
+    "Box.Folder.FolderUploadEmail.Access": {
+      "collaborators": "collaborators",
+      "open": "open"
+    },
+    "Box.Folder.ItemCollection.Order.Direction": {
+      "ASC": "asc",
+      "DESC": "desc"
+    },
+    "Box.Folder.ItemStatus": {
+      "active": "active",
+      "deleted": "deleted",
+      "trashed": "trashed"
+    },
+    "Box.Folder.ModifiedBy.TypeValue": {
+      "user": "user"
+    },
+    "Box.Folder.OwnedBy.TypeValue": {
+      "user": "user"
+    },
+    "Box.Folder.Parent.TypeValue": {
+      "folder": "folder"
+    },
+    "Box.Folder.SharedLink.Access": {
+      "collaborators": "collaborators",
+      "company": "company",
+      "open": "open"
+    },
+    "Box.Folder.SharedLink.EffectiveAccess": {
+      "collaborators": "collaborators",
+      "company": "company",
+      "open": "open"
+    },
+    "Box.Folder.SharedLink.EffectivePermission": {
+      "can_download": "canDownload",
+      "can_edit": "canEdit",
+      "can_preview": "canPreview",
+      "no_access": "noAccess"
+    },
+    "Box.Folder.TypeValue": {
+      "folder": "folder"
+    },
+    "Box.FolderBase.TypeValue": {
+      "folder": "folder"
+    },
+    "Box.FolderFull.AllowedInviteeRoles": {
+      "co-owner": "coOwner",
+      "editor": "editor",
+      "previewer": "previewer",
+      "previewer uploader": "previewerUploader",
+      "uploader": "uploader",
+      "viewer": "viewer",
+      "viewer uploader": "viewerUploader"
+    },
+    "Box.FolderFull.AllowedSharedLinkAccessLevels": {
+      "collaborators": "collaborators",
+      "company": "company",
+      "open": "open"
+    },
+    "Box.FolderFull.CreatedBy.TypeValue": {
+      "user": "user"
+    },
+    "Box.FolderFull.FolderUploadEmail.Access": {
+      "collaborators": "collaborators",
+      "open": "open"
+    },
+    "Box.FolderFull.ItemCollection.Order.Direction": {
+      "ASC": "asc",
+      "DESC": "desc"
+    },
+    "Box.FolderFull.ItemStatus": {
+      "active": "active",
+      "deleted": "deleted",
+      "trashed": "trashed"
+    },
+    "Box.FolderFull.ModifiedBy.TypeValue": {
+      "user": "user"
+    },
+    "Box.FolderFull.OwnedBy.TypeValue": {
+      "user": "user"
+    },
+    "Box.FolderFull.Parent.TypeValue": {
+      "folder": "folder"
+    },
+    "Box.FolderFull.SharedLink.Access": {
+      "collaborators": "collaborators",
+      "company": "company",
+      "open": "open"
+    },
+    "Box.FolderFull.SharedLink.EffectiveAccess": {
+      "collaborators": "collaborators",
+      "company": "company",
+      "open": "open"
+    },
+    "Box.FolderFull.SharedLink.EffectivePermission": {
+      "can_download": "canDownload",
+      "can_edit": "canEdit",
+      "can_preview": "canPreview",
+      "no_access": "noAccess"
+    },
+    "Box.FolderFull.TypeValue": {
+      "folder": "folder"
+    },
+    "Box.FolderLock.CreatedBy.TypeValue": {
+      "user": "user"
+    },
+    "Box.FolderLock.Folder.TypeValue": {
+      "folder": "folder"
+    },
+    "Box.FolderMini.TypeValue": {
+      "folder": "folder"
+    },
+    "Box.GroupBase.TypeValue": {
+      "group": "group"
+    },
+    "Box.GroupFull.GroupType": {
+      "all_users_group": "allUsersGroup",
+      "managed_group": "managedGroup"
+    },
+    "Box.GroupFull.InvitabilityLevel": {
+      "admins_and_members": "adminsAndMembers",
+      "admins_only": "adminsOnly",
+      "all_managed_users": "allManagedUsers"
+    },
+    "Box.GroupFull.MemberViewabilityLevel": {
+      "admins_and_members": "adminsAndMembers",
+      "admins_only": "adminsOnly",
+      "all_managed_users": "allManagedUsers"
+    },
+    "Box.GroupFull.TypeValue": {
+      "group": "group"
+    },
+    "Box.GroupMembership.Group.GroupType": {
+      "all_users_group": "allUsersGroup",
+      "managed_group": "managedGroup"
+    },
+    "Box.GroupMembership.Group.TypeValue": {
+      "group": "group"
+    },
+    "Box.GroupMembership.Role": {
+      "admin": "admin",
+      "member": "member"
+    },
+    "Box.GroupMembership.User.TypeValue": {
+      "user": "user"
+    },
+    "Box.GroupMemberships.Order.Direction": {
+      "ASC": "asc",
+      "DESC": "desc"
+    },
+    "Box.GroupMini.GroupType": {
+      "all_users_group": "allUsersGroup",
+      "managed_group": "managedGroup"
+    },
+    "Box.GroupMini.TypeValue": {
+      "group": "group"
+    },
+    "Box.Groups.Order.Direction": {
+      "ASC": "asc",
+      "DESC": "desc"
+    },
+    "Box.IntegrationMapping.TypeValue": {
+      "integration_mapping": "integrationMapping"
+    },
+    "Box.IntegrationMappingBoxItemSlack.TypeValue": {
+      "folder": "folder"
+    },
+    "Box.IntegrationMappingPartnerItemSlack.TypeValue": {
+      "channel": "channel"
+    },
+    "Box.IntegrationMappingPartnerItemTeams.TypeValue": {
+      "channel": "channel",
+      "team": "team"
+    },
+    "Box.IntegrationMappingPartnerItemTeamsCreateRequest.TypeValue": {
+      "channel": "channel",
+      "team": "team"
+    },
+    "Box.IntegrationMappingTeams.BoxItem.TypeValue": {
+      "folder": "folder"
+    },
+    "Box.IntegrationMappingTeams.TypeValue": {
+      "integration_mapping": "integrationMapping"
+    },
+    "Box.Invite.TypeValue": {
+      "invite": "invite"
+    },
+    "Box.Item": {
+      "File--Full": "fileFull",
+      "Folder--Mini": "folderMini",
+      "WebLink": "webLink"
+    },
+    "Box.Items.Order.Direction": {
+      "ASC": "asc",
+      "DESC": "desc"
+    },
+    "Box.ItemsOffsetPaginated.Order.Direction": {
+      "ASC": "asc",
+      "DESC": "desc"
+    },
+    "Box.KeywordSkillCard.Invocation.TypeValue": {
+      "skill_invocation": "skillInvocation"
+    },
+    "Box.KeywordSkillCard.Skill.TypeValue": {
+      "service": "service"
+    },
+    "Box.KeywordSkillCard.SkillCardType": {
+      "keyword": "keyword"
+    },
+    "Box.KeywordSkillCard.TypeValue": {
+      "skill_card": "skillCard"
+    },
+    "Box.LegalHoldPolicy.CreatedBy.TypeValue": {
+      "user": "user"
+    },
+    "Box.LegalHoldPolicy.Status": {
+      "active": "active",
+      "applying": "applying",
+      "released": "released",
+      "releasing": "releasing"
+    },
+    "Box.LegalHoldPolicy.TypeValue": {
+      "legal_hold_policy": "legalHoldPolicy"
+    },
+    "Box.LegalHoldPolicyAssignment.AssignedBy.TypeValue": {
+      "user": "user"
+    },
+    "Box.LegalHoldPolicyAssignment.AssignedTo.TypeValue": {
+      "file": "file",
+      "file_version": "fileVersion",
+      "folder": "folder",
+      "interactions": "interactions",
+      "metadata_template": "metadataTemplate",
+      "ownership": "ownership",
+      "user": "user"
+    },
+    "Box.LegalHoldPolicyAssignment.LegalHoldPolicy.TypeValue": {
+      "legal_hold_policy": "legalHoldPolicy"
+    },
+    "Box.MetadataCascadePolicy.TypeValue": {
+      "metadata_cascade_policy": "metadataCascadePolicy"
+    },
+    "Box.MetadataFilterForm.Filters": {
+      "MetadataFieldFilterDateRange": "metadataFieldFilterDateRange",
+      "MetadataFieldFilterFloatRange": "metadataFieldFilterFloatRange",
+      "number": "number",
+      "string": "text",
+      "string[]": "list"
+    },
+    "Box.MetadataFilterForm.Scope": {
+      "enterprise": "enterprise",
+      "enterprise_{enterprise_id}": "enterpriseEnterpriseId",
+      "global": "global"
+    },
+    "Box.MetadataInstanceValue": {
+      "integer": "integer",
+      "number": "number",
+      "string": "text",
+      "string[]": "list"
+    },
+    "Box.MetadataQueryResultItem": {
+      "File--Full": "fileFull",
+      "Folder--Full": "folderFull"
+    },
+    "Box.MetadataTemplate.Fields.TypeValue": {
+      "date": "date",
+      "enum": "enum",
+      "float": "float",
+      "integer": "integer",
+      "multiSelect": "multiSelect",
+      "string": "string",
+      "taxonomy": "taxonomy"
+    },
+    "Box.MetadataTemplate.TypeValue": {
+      "metadata_template": "metadataTemplate"
+    },
+    "Box.Outcome.Collaborators.TypeValue": {
+      "variable": "variable"
+    },
+    "Box.Outcome.Collaborators.VariableType": {
+      "user_list": "userList"
+    },
+    "Box.Outcome.Collaborators.VariableValue.TypeValue": {
+      "user": "user"
+    },
+    "Box.Outcome.CompletionRule.TypeValue": {
+      "variable": "variable"
+    },
+    "Box.Outcome.CompletionRule.VariableType": {
+      "task_completion_rule": "taskCompletionRule"
+    },
+    "Box.Outcome.CompletionRule.VariableValue": {
+      "all_assignees": "allAssignees",
+      "any_assignees": "anyAssignees"
+    },
+    "Box.Outcome.FileCollaboratorRole.TypeValue": {
+      "variable": "variable"
+    },
+    "Box.Outcome.FileCollaboratorRole.VariableType": {
+      "collaborator_role": "collaboratorRole"
+    },
+    "Box.Outcome.Role.TypeValue": {
+      "variable": "variable"
+    },
+    "Box.Outcome.Role.VariableType": {
+      "collaborator_role": "collaboratorRole"
+    },
+    "Box.Outcome.TaskCollaborators.TypeValue": {
+      "variable": "variable"
+    },
+    "Box.Outcome.TaskCollaborators.VariableType": {
+      "user_list": "userList"
+    },
+    "Box.Outcome.TaskCollaborators.VariableValue.TypeValue": {
+      "user": "user"
+    },
+    "Box.RecentItem.InteractionType": {
+      "item_comment": "itemComment",
+      "item_modify": "itemModify",
+      "item_open": "itemOpen",
+      "item_preview": "itemPreview",
+      "item_upload": "itemUpload"
+    },
+    "Box.RecentItem.Item": {
+      "File--Full": "fileFull",
+      "Folder--Full": "folderFull",
+      "WebLink": "webLink"
+    },
+    "Box.Resource": {
+      "File--Mini": "fileMini",
+      "Folder--Mini": "folderMini"
+    },
+    "Box.ResourceScope.Scope": {
+      "annotation_edit": "annotationEdit",
+      "annotation_view_all": "annotationViewAll",
+      "annotation_view_self": "annotationViewSelf",
+      "base_explorer": "baseExplorer",
+      "base_picker": "basePicker",
+      "base_preview": "basePreview",
+      "base_upload": "baseUpload",
+      "item_delete": "itemDelete",
+      "item_download": "itemDownload",
+      "item_preview": "itemPreview",
+      "item_read": "itemRead",
+      "item_rename": "itemRename",
+      "item_share": "itemShare",
+      "item_upload": "itemUpload"
+    },
+    "Box.RetentionPolicy.CreatedBy.TypeValue": {
+      "user": "user"
+    },
+    "Box.RetentionPolicy.DispositionAction": {
+      "permanently_delete": "permanentlyDelete",
+      "remove_retention": "removeRetention"
+    },
+    "Box.RetentionPolicy.PolicyType": {
+      "finite": "finite",
+      "indefinite": "indefinite"
+    },
+    "Box.RetentionPolicy.RetentionType": {
+      "modifiable": "modifiable",
+      "non_modifiable": "nonModifiable"
+    },
+    "Box.RetentionPolicy.Status": {
+      "active": "active",
+      "retired": "retired"
+    },
+    "Box.RetentionPolicy.TypeValue": {
+      "retention_policy": "retentionPolicy"
+    },
+    "Box.RetentionPolicyAssignment.AssignedBy.TypeValue": {
+      "user": "user"
+    },
+    "Box.RetentionPolicyAssignment.AssignedTo.TypeValue": {
+      "enterprise": "enterprise",
+      "folder": "folder",
+      "metadata_template": "metadataTemplate"
+    },
+    "Box.RetentionPolicyAssignment.RetentionPolicy.DispositionAction": {
+      "permanently_delete": "permanentlyDelete",
+      "remove_retention": "removeRetention"
+    },
+    "Box.RetentionPolicyAssignment.RetentionPolicy.TypeValue": {
+      "retention_policy": "retentionPolicy"
+    },
+    "Box.RetentionPolicyAssignment.TypeValue": {
+      "retention_policy_assignment": "retentionPolicyAssignment"
+    },
+    "Box.RetentionPolicyMaxExtensionLengthRequest": {
+      "integer": "integer",
+      "string(int32)": "int32",
+      "string(none)": "none"
+    },
+    "Box.RetentionPolicyMaxExtensionLengthResponse": {
+      "string(int32)": "int32",
+      "string(none)": "none"
+    },
+    "Box.SearchResultItem": {
+      "File--Full": "fileFull",
+      "Folder--Full": "folderFull",
+      "WebLink": "webLink"
+    },
+    "Box.SearchResultWithSharedLink.Item": {
+      "File--Full": "fileFull",
+      "Folder--Full": "folderFull",
+      "WebLink": "webLink"
+    },
+    "Box.SearchResults.TypeValue": {
+      "search_results_items": "searchResultsItems"
+    },
+    "Box.SearchResultsResponse": {
+      "SearchResults": "searchResults",
+      "SearchResultsWithSharedLinks": "searchResultsWithSharedLinks"
+    },
+    "Box.SearchResultsWithSharedLinks.TypeValue": {
+      "search_results_with_shared_links": "searchResultsWithSharedLinks"
+    },
+    "Box.SharedLinkOtpAllowlistEntry.CreatedBy.TypeValue": {
+      "user": "user"
+    },
+    "Box.SharedLinkOtpAllowlistEntry.TypeValue": {
+      "domain": "domain",
+      "email": "email"
+    },
+    "Box.SharedLinkOtpAllowlistEntryWritable.TypeValue": {
+      "domain": "domain",
+      "email": "email"
+    },
+    "Box.SharedLinkOtpWritableAllowlist.Mode": {
+      "allowlist": "allowlist"
+    },
+    "Box.SharedLinkOtpWritableNone.Mode": {
+      "none": "none"
+    },
+    "Box.SharedLinkOtpWritableOpen.Mode": {
+      "open": "open"
+    },
+    "Box.ShieldInformationBarrier.EnabledBy.TypeValue": {
+      "user": "user"
+    },
+    "Box.ShieldInformationBarrier.Status": {
+      "disabled": "disabled",
+      "draft": "draft",
+      "enabled": "enabled",
+      "invalid": "invalid",
+      "pending": "pending"
+    },
+    "Box.ShieldInformationBarrierReport.CreatedBy.TypeValue": {
+      "user": "user"
+    },
+    "Box.ShieldInformationBarrierReport.Status": {
+      "cancelled": "cancelled",
+      "done": "done",
+      "error": "error",
+      "pending": "pending"
+    },
+    "Box.ShieldInformationBarrierSegment.CreatedBy.TypeValue": {
+      "user": "user"
+    },
+    "Box.ShieldInformationBarrierSegment.UpdatedBy.TypeValue": {
+      "user": "user"
+    },
+    "Box.ShieldInformationBarrierSegmentMember.CreatedBy.TypeValue": {
+      "user": "user"
+    },
+    "Box.ShieldInformationBarrierSegmentMember.UpdatedBy.TypeValue": {
+      "user": "user"
+    },
+    "Box.ShieldInformationBarrierSegmentMember.User.TypeValue": {
+      "user": "user"
+    },
+    "Box.ShieldInformationBarrierSegmentRestriction.CreatedBy.TypeValue": {
+      "user": "user"
+    },
+    "Box.ShieldInformationBarrierSegmentRestriction.UpdatedBy.TypeValue": {
+      "user": "user"
+    },
+    "Box.SignRequest.ParentFolder.TypeValue": {
+      "folder": "folder"
+    },
+    "Box.SignRequest.SigningLog.FileVersion.TypeValue": {
+      "file_version": "fileVersion"
+    },
+    "Box.SignRequest.SigningLog.TypeValue": {
+      "file": "file"
+    },
+    "Box.SignRequest.Status": {
+      "cancelled": "cancelled",
+      "converting": "converting",
+      "created": "created",
+      "declined": "declined",
+      "error": "error",
+      "error_converting": "errorConverting",
+      "error_finalizing": "errorFinalizing",
+      "error_sending": "errorSending",
+      "expired": "expired",
+      "finalizing": "finalizing",
+      "sent": "sent",
+      "signed": "signed",
+      "viewed": "viewed"
+    },
+    "Box.SignRequestCreateSigner.Role": {
+      "approver": "approver",
+      "final_copy_reader": "finalCopyReader",
+      "signer": "signer"
+    },
+    "Box.SignRequestCreateSigner.VerificationMethod": {
+      "SignRequestSignerVerificationMethod": "any",
+      "object": "openApi30NullSchemaType"
+    },
+    "Box.SignRequestSigner.Role": {
+      "approver": "approver",
+      "final_copy_reader": "finalCopyReader",
+      "signer": "signer"
+    },
+    "Box.SignRequestSigner.SignerDecision.TypeValue": {
+      "declined": "declined",
+      "signed": "signed"
+    },
+    "Box.SignRequestSigner.VerificationMethod": {
+      "SignRequestSignerVerificationMethod": "any",
+      "object": "openApi30NullSchemaType"
+    },
+    "Box.SignRequestSignerInput.ContentType": {
+      "attachment": "attachment",
+      "checkbox": "checkbox",
+      "company": "company",
+      "date": "date",
+      "dropdown": "dropdown",
+      "email": "email",
+      "first_name": "firstName",
+      "full_name": "fullName",
+      "initial": "initial",
+      "last_name": "lastName",
+      "radio": "radio",
+      "signature": "signature",
+      "stamp": "stamp",
+      "text": "text",
+      "title": "title"
+    },
+    "Box.SignRequestSignerInput.TypeValue": {
+      "checkbox": "checkbox",
+      "date": "date",
+      "dropdown": "dropdown",
+      "radio": "radio",
+      "signature": "signature",
+      "text": "text"
+    },
+    "Box.SignRequestSignerInput.Validation": {
+      "SignRequestSignerInputValidation": "any",
+      "object": "openApi30NullSchemaType"
+    },
+    "Box.SignRequestSignerInputCustomValidation.ValidationType": {
+      "custom": "custom"
+    },
+    "Box.SignRequestSignerInputEmailValidation.ValidationType": {
+      "email": "email"
+    },
+    "Box.SignRequestSignerInputSSNValidation.ValidationType": {
+      "ssn": "ssn"
+    },
+    "Box.SignRequestSignerInputValidation": {
+      "SignRequestSignerInputCustomValidation": "signRequestSignerInputCustomValidation",
+      "SignRequestSignerInputDateAsiaValidation": "signRequestSignerInputDateAsiaValidation",
+      "SignRequestSignerInputDateEUValidation": "signRequestSignerInputDateEuValidation",
+      "SignRequestSignerInputDateISOValidation": "signRequestSignerInputDateIsoValidation",
+      "SignRequestSignerInputDateUSValidation": "signRequestSignerInputDateUsValidation",
+      "SignRequestSignerInputEmailValidation": "signRequestSignerInputEmailValidation",
+      "SignRequestSignerInputNumberWithCommaValidation": "signRequestSignerInputNumberWithCommaValidation",
+      "SignRequestSignerInputNumberWithPeriodValidation": "signRequestSignerInputNumberWithPeriodValidation",
+      "SignRequestSignerInputSSNValidation": "signRequestSignerInputSsnValidation",
+      "SignRequestSignerInputZIP4Validation": "signRequestSignerInputZip4Validation",
+      "SignRequestSignerInputZIPJPValidation": "signRequestSignerInputZipjpValidation",
+      "SignRequestSignerInputZIPValidation": "signRequestSignerInputZipValidation"
+    },
+    "Box.SignRequestSignerInputZIP4Validation.ValidationType": {
+      "zip_4": "zip4"
+    },
+    "Box.SignRequestSignerInputZIPJPValidation.ValidationType": {
+      "zip_jp": "zipJp"
+    },
+    "Box.SignRequestSignerInputZIPValidation.ValidationType": {
+      "zip": "zip"
+    },
+    "Box.SignRequestSignerVerificationMethod": {
+      "SignRequestSignerVerificationMethodCacPiv": "signRequestSignerVerificationMethodCacPiv",
+      "SignRequestSignerVerificationMethodLogin": "signRequestSignerVerificationMethodLogin",
+      "SignRequestSignerVerificationMethodPhoneSMS": "signRequestSignerVerificationMethodPhoneSms"
+    },
+    "Box.SignRequestSignerVerificationMethodCacPiv.TypeValue": {
+      "cac_piv": "cacPiv"
+    },
+    "Box.SignRequestSignerVerificationMethodLogin.TypeValue": {
+      "login": "login"
+    },
+    "Box.SignRequestSignerVerificationMethodPhoneSMS.TypeValue": {
+      "phone": "phone"
+    },
+    "Box.SignTemplate.AdditionalInfo.NonEditable": {
+      "days_valid": "daysValid",
+      "email_message": "emailMessage",
+      "email_subject": "emailSubject",
+      "name": "name",
+      "signers": "signers",
+      "source_files": "sourceFiles"
+    },
+    "Box.SignTemplate.ParentFolder.TypeValue": {
+      "folder": "folder"
+    },
+    "Box.SkillCard": {
+      "KeywordSkillCard": "keywordSkillCard",
+      "StatusSkillCard": "statusSkillCard",
+      "TimelineSkillCard": "timelineSkillCard",
+      "TranscriptSkillCard": "transcriptSkillCard"
+    },
+    "Box.StatusSkillCard.Invocation.TypeValue": {
+      "skill_invocation": "skillInvocation"
+    },
+    "Box.StatusSkillCard.Skill.TypeValue": {
+      "service": "service"
+    },
+    "Box.StatusSkillCard.SkillCardType": {
+      "status": "status"
+    },
+    "Box.StatusSkillCard.Status.Code": {
+      "invoked": "invoked",
+      "permanent_failure": "permanentFailure",
+      "processing": "processing",
+      "success": "success",
+      "transient_failure": "transientFailure"
+    },
+    "Box.StatusSkillCard.TypeValue": {
+      "skill_card": "skillCard"
+    },
+    "Box.StoragePolicy.TypeValue": {
+      "storage_policy": "storagePolicy"
+    },
+    "Box.StoragePolicyAssignment.StoragePolicy.TypeValue": {
+      "storage_policy": "storagePolicy"
+    },
+    "Box.StoragePolicyAssignment.TypeValue": {
+      "storage_policy_assignment": "storagePolicyAssignment"
+    },
+    "Box.Task.Action": {
+      "complete": "complete",
+      "review": "review"
+    },
+    "Box.Task.CompletionRule": {
+      "all_assignees": "allAssignees",
+      "any_assignee": "anyAssignee"
+    },
+    "Box.Task.CreatedBy.TypeValue": {
+      "user": "user"
+    },
+    "Box.Task.Item.FileVersion.TypeValue": {
+      "file_version": "fileVersion"
+    },
+    "Box.Task.Item.TypeValue": {
+      "file": "file"
+    },
+    "Box.TaskAssignment.AssignedBy.TypeValue": {
+      "user": "user"
+    },
+    "Box.TaskAssignment.AssignedTo.TypeValue": {
+      "user": "user"
+    },
+    "Box.TaskAssignment.Item.FileVersion.TypeValue": {
+      "file_version": "fileVersion"
+    },
+    "Box.TaskAssignment.Item.TypeValue": {
+      "file": "file"
+    },
+    "Box.TaskAssignment.ResolutionState": {
+      "approved": "approved",
+      "completed": "completed",
+      "incomplete": "incomplete",
+      "rejected": "rejected"
+    },
+    "Box.TemplateSigner.Role": {
+      "approver": "approver",
+      "final_copy_reader": "finalCopyReader",
+      "signer": "signer"
+    },
+    "Box.TemplateSigner.VerificationMethod": {
+      "TemplateSignerVerificationMethod": "any",
+      "object": "openApi30NullSchemaType"
+    },
+    "Box.TemplateSignerInput.ContentType": {
+      "attachment": "attachment",
+      "checkbox": "checkbox",
+      "company": "company",
+      "date": "date",
+      "dropdown": "dropdown",
+      "email": "email",
+      "first_name": "firstName",
+      "full_name": "fullName",
+      "initial": "initial",
+      "last_name": "lastName",
+      "radio": "radio",
+      "signature": "signature",
+      "stamp": "stamp",
+      "text": "text",
+      "title": "title"
+    },
+    "Box.TemplateSignerInput.TypeValue": {
+      "attachment": "attachment",
+      "checkbox": "checkbox",
+      "date": "date",
+      "dropdown": "dropdown",
+      "radio": "radio",
+      "signature": "signature",
+      "text": "text"
+    },
+    "Box.TemplateSignerInput.Validation": {
+      "SignRequestSignerInputValidation": "any",
+      "object": "openApi30NullSchemaType"
+    },
+    "Box.TemplateSignerVerificationMethod": {
+      "TemplateSignerVerificationMethodCacPiv": "templateSignerVerificationMethodCacPiv",
+      "TemplateSignerVerificationMethodLogin": "templateSignerVerificationMethodLogin",
+      "TemplateSignerVerificationMethodPhoneSMS": "templateSignerVerificationMethodPhoneSms"
+    },
+    "Box.TemplateSignerVerificationMethodCacPiv.TypeValue": {
+      "cac_piv": "cacPiv"
+    },
+    "Box.TemplateSignerVerificationMethodLogin.TypeValue": {
+      "login": "login"
+    },
+    "Box.TemplateSignerVerificationMethodPhoneSMS.TypeValue": {
+      "phone": "phone"
+    },
+    "Box.TermsOfService.Status": {
+      "disabled": "disabled",
+      "enabled": "enabled"
+    },
+    "Box.TermsOfService.TosType": {
+      "external": "external",
+      "managed": "managed"
+    },
+    "Box.TermsOfService.TypeValue": {
+      "terms_of_service": "termsOfService"
+    },
+    "Box.TermsOfServiceUserStatus.Tos.TypeValue": {
+      "terms_of_service": "termsOfService"
+    },
+    "Box.TermsOfServiceUserStatus.TypeValue": {
+      "terms_of_service_user_status": "termsOfServiceUserStatus"
+    },
+    "Box.TermsOfServiceUserStatus.User.TypeValue": {
+      "user": "user"
+    },
+    "Box.TimelineSkillCard.Invocation.TypeValue": {
+      "skill_invocation": "skillInvocation"
+    },
+    "Box.TimelineSkillCard.Skill.TypeValue": {
+      "service": "service"
+    },
+    "Box.TimelineSkillCard.SkillCardType": {
+      "timeline": "timeline"
+    },
+    "Box.TimelineSkillCard.TypeValue": {
+      "skill_card": "skillCard"
+    },
+    "Box.TranscriptSkillCard.Invocation.TypeValue": {
+      "skill_invocation": "skillInvocation"
+    },
+    "Box.TranscriptSkillCard.Skill.TypeValue": {
+      "service": "service"
+    },
+    "Box.TranscriptSkillCard.SkillCardType": {
+      "transcript": "transcript"
+    },
+    "Box.TranscriptSkillCard.TypeValue": {
+      "skill_card": "skillCard"
+    },
+    "Box.TrashFile.CreatedBy.TypeValue": {
+      "user": "user"
+    },
+    "Box.TrashFile.FileVersion.TypeValue": {
+      "file_version": "fileVersion"
+    },
+    "Box.TrashFile.ItemStatus": {
+      "active": "active",
+      "deleted": "deleted",
+      "trashed": "trashed"
+    },
+    "Box.TrashFile.ModifiedBy.TypeValue": {
+      "user": "user"
+    },
+    "Box.TrashFile.OwnedBy.TypeValue": {
+      "user": "user"
+    },
+    "Box.TrashFile.Parent.TypeValue": {
+      "folder": "folder"
+    },
+    "Box.TrashFile.TypeValue": {
+      "file": "file"
+    },
+    "Box.TrashFileRestored.CreatedBy.TypeValue": {
+      "user": "user"
+    },
+    "Box.TrashFileRestored.FileVersion.TypeValue": {
+      "file_version": "fileVersion"
+    },
+    "Box.TrashFileRestored.ItemStatus": {
+      "active": "active",
+      "deleted": "deleted",
+      "trashed": "trashed"
+    },
+    "Box.TrashFileRestored.ModifiedBy.TypeValue": {
+      "user": "user"
+    },
+    "Box.TrashFileRestored.OwnedBy.TypeValue": {
+      "user": "user"
+    },
+    "Box.TrashFileRestored.Parent.TypeValue": {
+      "folder": "folder"
+    },
+    "Box.TrashFileRestored.TypeValue": {
+      "file": "file"
+    },
+    "Box.TrashFolder.CreatedBy.TypeValue": {
+      "user": "user"
+    },
+    "Box.TrashFolder.ItemStatus": {
+      "active": "active",
+      "deleted": "deleted",
+      "trashed": "trashed"
+    },
+    "Box.TrashFolder.ModifiedBy.TypeValue": {
+      "user": "user"
+    },
+    "Box.TrashFolder.OwnedBy.TypeValue": {
+      "user": "user"
+    },
+    "Box.TrashFolder.Parent.TypeValue": {
+      "folder": "folder"
+    },
+    "Box.TrashFolder.TypeValue": {
+      "folder": "folder"
+    },
+    "Box.TrashFolderRestored.CreatedBy.TypeValue": {
+      "user": "user"
+    },
+    "Box.TrashFolderRestored.ItemStatus": {
+      "active": "active",
+      "deleted": "deleted",
+      "trashed": "trashed"
+    },
+    "Box.TrashFolderRestored.ModifiedBy.TypeValue": {
+      "user": "user"
+    },
+    "Box.TrashFolderRestored.OwnedBy.TypeValue": {
+      "user": "user"
+    },
+    "Box.TrashFolderRestored.Parent.TypeValue": {
+      "folder": "folder"
+    },
+    "Box.TrashWebLink.CreatedBy.TypeValue": {
+      "user": "user"
+    },
+    "Box.TrashWebLink.ItemStatus": {
+      "active": "active",
+      "deleted": "deleted",
+      "trashed": "trashed"
+    },
+    "Box.TrashWebLink.ModifiedBy.TypeValue": {
+      "user": "user"
+    },
+    "Box.TrashWebLink.OwnedBy.TypeValue": {
+      "user": "user"
+    },
+    "Box.TrashWebLink.Parent.TypeValue": {
+      "folder": "folder"
+    },
+    "Box.TrashWebLinkRestored.CreatedBy.TypeValue": {
+      "user": "user"
+    },
+    "Box.TrashWebLinkRestored.ItemStatus": {
+      "active": "active",
+      "deleted": "deleted",
+      "trashed": "trashed"
+    },
+    "Box.TrashWebLinkRestored.ModifiedBy.TypeValue": {
+      "user": "user"
+    },
+    "Box.TrashWebLinkRestored.OwnedBy.TypeValue": {
+      "user": "user"
+    },
+    "Box.TrashWebLinkRestored.Parent.TypeValue": {
+      "folder": "folder"
+    },
+    "Box.UploadParts.Order.Direction": {
+      "ASC": "asc",
+      "DESC": "desc"
+    },
+    "Box.User.Status": {
+      "active": "active",
+      "cannot_delete_edit": "cannotDeleteEdit",
+      "cannot_delete_edit_upload": "cannotDeleteEditUpload",
+      "inactive": "inactive"
+    },
+    "Box.User.TypeValue": {
+      "user": "user"
+    },
+    "Box.UserBase.TypeValue": {
+      "user": "user"
+    },
+    "Box.UserCollaborations.TypeValue": {
+      "user": "user"
+    },
+    "Box.UserFull.Role": {
+      "admin": "admin",
+      "coadmin": "coadmin",
+      "user": "user"
+    },
+    "Box.UserFull.Status": {
+      "active": "active",
+      "cannot_delete_edit": "cannotDeleteEdit",
+      "cannot_delete_edit_upload": "cannotDeleteEditUpload",
+      "inactive": "inactive"
+    },
+    "Box.UserFull.TypeValue": {
+      "user": "user"
+    },
+    "Box.UserIntegrationMappings.TypeValue": {
+      "user": "user"
+    },
+    "Box.UserMini.TypeValue": {
+      "user": "user"
+    },
+    "Box.Users.Order.Direction": {
+      "ASC": "asc",
+      "DESC": "desc"
+    },
+    "Box.WebLink.AllowedSharedLinkAccessLevels": {
+      "collaborators": "collaborators",
+      "company": "company",
+      "open": "open"
+    },
+    "Box.WebLink.CreatedBy.TypeValue": {
+      "user": "user"
+    },
+    "Box.WebLink.ItemStatus": {
+      "active": "active",
+      "deleted": "deleted",
+      "trashed": "trashed"
+    },
+    "Box.WebLink.ModifiedBy.TypeValue": {
+      "user": "user"
+    },
+    "Box.WebLink.OwnedBy.TypeValue": {
+      "user": "user"
+    },
+    "Box.WebLink.Parent.TypeValue": {
+      "folder": "folder"
+    },
+    "Box.WebLink.SharedLink.Access": {
+      "collaborators": "collaborators",
+      "company": "company",
+      "open": "open"
+    },
+    "Box.WebLink.SharedLink.EffectiveAccess": {
+      "collaborators": "collaborators",
+      "company": "company",
+      "open": "open"
+    },
+    "Box.WebLink.SharedLink.EffectivePermission": {
+      "can_download": "canDownload",
+      "can_edit": "canEdit",
+      "can_preview": "canPreview",
+      "no_access": "noAccess"
+    },
+    "Box.WebLink.TypeValue": {
+      "web_link": "webLink"
+    },
+    "Box.WebLinkBase.TypeValue": {
+      "web_link": "webLink"
+    },
+    "Box.WebLinkMini.TypeValue": {
+      "web_link": "webLink"
+    },
+    "Box.Webhook.CreatedBy.TypeValue": {
+      "user": "user"
+    },
+    "Box.Webhook.Target.TypeValue": {
+      "file": "file",
+      "folder": "folder"
+    },
+    "Box.Webhook.Triggers": {
+      "COLLABORATION.ACCEPTED": "collaborationAccepted",
+      "COLLABORATION.CREATED": "collaborationCreated",
+      "COLLABORATION.REJECTED": "collaborationRejected",
+      "COLLABORATION.REMOVED": "collaborationRemoved",
+      "COLLABORATION.UPDATED": "collaborationUpdated",
+      "COMMENT.CREATED": "commentCreated",
+      "COMMENT.DELETED": "commentDeleted",
+      "COMMENT.UPDATED": "commentUpdated",
+      "FILE.COPIED": "fileCopied",
+      "FILE.DELETED": "fileDeleted",
+      "FILE.DOWNLOADED": "fileDownloaded",
+      "FILE.LOCKED": "fileLocked",
+      "FILE.MOVED": "fileMoved",
+      "FILE.PREVIEWED": "filePreviewed",
+      "FILE.RENAMED": "fileRenamed",
+      "FILE.RESTORED": "fileRestored",
+      "FILE.TRASHED": "fileTrashed",
+      "FILE.UNLOCKED": "fileUnlocked",
+      "FILE.UPLOADED": "fileUploaded",
+      "FOLDER.COPIED": "folderCopied",
+      "FOLDER.CREATED": "folderCreated",
+      "FOLDER.DELETED": "folderDeleted",
+      "FOLDER.DOWNLOADED": "folderDownloaded",
+      "FOLDER.MOVED": "folderMoved",
+      "FOLDER.RENAMED": "folderRenamed",
+      "FOLDER.RESTORED": "folderRestored",
+      "FOLDER.TRASHED": "folderTrashed",
+      "METADATA_INSTANCE.CREATED": "metadataInstanceCreated",
+      "METADATA_INSTANCE.DELETED": "metadataInstanceDeleted",
+      "METADATA_INSTANCE.UPDATED": "metadataInstanceUpdated",
+      "SHARED_LINK.CREATED": "sharedLinkCreated",
+      "SHARED_LINK.DELETED": "sharedLinkDeleted",
+      "SHARED_LINK.UPDATED": "sharedLinkUpdated",
+      "SIGN_REQUEST.COMPLETED": "signRequestCompleted",
+      "SIGN_REQUEST.DECLINED": "signRequestDeclined",
+      "SIGN_REQUEST.EXPIRED": "signRequestExpired",
+      "SIGN_REQUEST.SIGNER_EMAIL_BOUNCED": "signRequestSignerEmailBounced",
+      "SIGN_REQUEST.SIGN_DOCUMENT_CREATED": "signRequestSignDocumentCreated",
+      "SIGN_REQUEST.SIGN_ERROR_FINALIZING": "signRequestSignErrorFinalizing",
+      "SIGN_REQUEST.SIGN_SIGNER_SIGNED": "signRequestSignSignerSigned",
+      "TASK_ASSIGNMENT.CREATED": "taskAssignmentCreated",
+      "TASK_ASSIGNMENT.UPDATED": "taskAssignmentUpdated",
+      "WEBHOOK.DELETED": "webhookDeleted"
+    },
+    "Box.WebhookMini.Target.TypeValue": {
+      "file": "file",
+      "folder": "folder"
+    },
+    "Box.Workflow.Flows.CreatedBy.TypeValue": {
+      "user": "user"
+    },
+    "Box.ZipDownload.NameConflicts.TypeValue": {
+      "file": "file",
+      "folder": "folder"
+    },
+    "Box.ZipDownloadStatus.State": {
+      "failed": "failed",
+      "in_progress": "inProgress",
+      "succeeded": "succeeded"
+    }
+  },
+  "nested": [
+    "Box.API.Ai.Ask.Request.Create",
+    "Box.API.Ai.Ask.Request.Create.AiAgent",
+    "Box.API.Ai.Ask.Request.Create.Mode",
+    "Box.API.Ai.Extract.Request.Create",
+    "Box.API.Ai.Extract.Request.Create.AiAgent",
+    "Box.API.Ai.ExtractStructured.Request.Create",
+    "Box.API.Ai.ExtractStructured.Request.Create.AiAgent",
+    "Box.API.Ai.ExtractStructured.Request.Create.Fields",
+    "Box.API.Ai.ExtractStructured.Request.Create.Fields.Options",
+    "Box.API.Ai.ExtractStructured.Request.Create.MetadataTemplate",
+    "Box.API.Ai.TextGen.Request.Create",
+    "Box.API.Ai.TextGen.Request.Create.AiAgent",
+    "Box.API.Ai.TextGen.Request.Create.Items",
+    "Box.API.Ai.TextGen.Request.Create.Items.TypeValue",
+    "Box.API.AiAgentDefault.Request.GetQuery",
+    "Box.API.AiAgentDefault.Request.GetQuery.Mode",
+    "Box.API.AiAgents.Request.Create",
+    "Box.API.AiAgents.Request.Create.TypeValue",
+    "Box.API.AiAgents.Request.GetAgentIdQuery",
+    "Box.API.AiAgents.Request.GetQuery",
+    "Box.API.AiAgents.Request.Update",
+    "Box.API.AiAgents.Request.Update.TypeValue",
+    "Box.API.Authorize.Request.GetQuery",
+    "Box.API.Authorize.Request.GetQuery.ResponseType",
+    "Box.API.CollaborationWhitelistEntries.Request.Create",
+    "Box.API.CollaborationWhitelistEntries.Request.Create.Direction",
+    "Box.API.CollaborationWhitelistEntries.Request.GetQuery",
+    "Box.API.CollaborationWhitelistExemptTargets.Request.Create",
+    "Box.API.CollaborationWhitelistExemptTargets.Request.Create.User",
+    "Box.API.CollaborationWhitelistExemptTargets.Request.GetQuery",
+    "Box.API.Collaborations.Request.Create",
+    "Box.API.Collaborations.Request.Create.AccessibleBy",
+    "Box.API.Collaborations.Request.Create.AccessibleBy.TypeValue",
+    "Box.API.Collaborations.Request.Create.Item",
+    "Box.API.Collaborations.Request.Create.Item.TypeValue",
+    "Box.API.Collaborations.Request.Create.Role",
+    "Box.API.Collaborations.Request.CreateQuery",
+    "Box.API.Collaborations.Request.GetQuery",
+    "Box.API.Collaborations.Request.ListQuery",
+    "Box.API.Collaborations.Request.ListQuery.Status",
+    "Box.API.Collaborations.Request.Update",
+    "Box.API.Collaborations.Request.Update.Role",
+    "Box.API.Collaborations.Request.Update.Status",
+    "Box.API.Collections.Items.Request.ListQuery",
+    "Box.API.Collections.Request.ListQuery",
+    "Box.API.Comments.Request.Create",
+    "Box.API.Comments.Request.Create.Item",
+    "Box.API.Comments.Request.Create.Item.TypeValue",
+    "Box.API.Comments.Request.CreateQuery",
+    "Box.API.Comments.Request.GetQuery",
+    "Box.API.Comments.Request.Update",
+    "Box.API.Comments.Request.UpdateQuery",
+    "Box.API.Enterprises.DevicePinners.Request.GetQuery",
+    "Box.API.Enterprises.DevicePinners.Request.GetQuery.Direction",
+    "Box.API.Events.Request.GetQuery",
+    "Box.API.Events.Request.GetQuery.EventType",
+    "Box.API.Events.Request.GetQuery.StreamType",
+    "Box.API.FileRequests.Request.Copy",
+    "Box.API.FileRequests.Request.Copy.Folder",
+    "Box.API.FileRequests.Request.Copy.Status",
+    "Box.API.FileRequests.Request.Update",
+    "Box.API.FileRequests.Request.Update.Status",
+    "Box.API.FileRequests.Request.UpdateHeaders",
+    "Box.API.FileRequests.Request.UpdateHeaders.Values",
+    "Box.API.FileVersionLegalHolds.Request.GetQuery",
+    "Box.API.FileVersionRetentions.Request.GetQuery",
+    "Box.API.FileVersionRetentions.Request.GetQuery.DispositionAction",
+    "Box.API.Files.AppItemAssociations.Request.GetQuery",
+    "Box.API.Files.Collaborations.Request.GetQuery",
+    "Box.API.Files.Comments.Request.ListQuery",
+    "Box.API.Files.Content.Reply.GetHeaders",
+    "Box.API.Files.Content.Reply.GetHeaders.Values",
+    "Box.API.Files.Content.Reply.GetReply",
+    "Box.API.Files.Content.Request.GetHeaders",
+    "Box.API.Files.Content.Request.GetHeaders.Values",
+    "Box.API.Files.Content.Request.GetQuery",
+    "Box.API.Files.Content.Request.Options",
+    "Box.API.Files.Content.Request.Options.Parent",
+    "Box.API.Files.Content.Request.Upload",
+    "Box.API.Files.Content.Request.Upload.Values",
+    "Box.API.Files.Content.Request.Upload.Values.Attributes",
+    "Box.API.Files.Content.Request.Upload.Values.Attributes.Parent",
+    "Box.API.Files.Content.Request.UploadHeaders",
+    "Box.API.Files.Content.Request.UploadHeaders.Values",
+    "Box.API.Files.Content.Request.UploadQuery",
+    "Box.API.Files.Content.Request.UploadVersion",
+    "Box.API.Files.Content.Request.UploadVersion.Values",
+    "Box.API.Files.Content.Request.UploadVersion.Values.Attributes",
+    "Box.API.Files.Content.Request.UploadVersionHeaders",
+    "Box.API.Files.Content.Request.UploadVersionHeaders.Values",
+    "Box.API.Files.Content.Request.UploadVersionQuery",
+    "Box.API.Files.Metadata.Global.BoxSkillsCards.Request.Create",
+    "Box.API.Files.Metadata.Global.BoxSkillsCards.Request.UpdateBody",
+    "Box.API.Files.Metadata.Global.BoxSkillsCards.Request.UpdateBody.Value",
+    "Box.API.Files.Metadata.Request.GetFileIdQuery",
+    "Box.API.Files.Metadata.Request.GetFileIdScopeQuery",
+    "Box.API.Files.Metadata.Request.UpdateBody",
+    "Box.API.Files.Metadata.Request.UpdateBody.Op",
+    "Box.API.Files.Request.Copy",
+    "Box.API.Files.Request.Copy.Parent",
+    "Box.API.Files.Request.CopyQuery",
+    "Box.API.Files.Request.DeleteHeaders",
+    "Box.API.Files.Request.DeleteHeaders.Values",
+    "Box.API.Files.Request.GetHeaders",
+    "Box.API.Files.Request.GetHeaders.Values",
+    "Box.API.Files.Request.GetQuery",
+    "Box.API.Files.Request.Restore",
+    "Box.API.Files.Request.Restore.Parent",
+    "Box.API.Files.Request.RestoreQuery",
+    "Box.API.Files.Request.Update",
+    "Box.API.Files.Request.Update.Collections",
+    "Box.API.Files.Request.Update.Lock",
+    "Box.API.Files.Request.Update.Parent",
+    "Box.API.Files.Request.Update.Permissions",
+    "Box.API.Files.Request.Update.Permissions.CanDownload",
+    "Box.API.Files.Request.Update.SharedLink",
+    "Box.API.Files.Request.Update.SharedLink.Access",
+    "Box.API.Files.Request.Update.SharedLink.OneTimePasscode",
+    "Box.API.Files.Request.Update.SharedLink.Permissions",
+    "Box.API.Files.Request.UpdateHeaders",
+    "Box.API.Files.Request.UpdateHeaders.Values",
+    "Box.API.Files.Request.UpdateQuery",
+    "Box.API.Files.Request.UpdateSharedLink",
+    "Box.API.Files.Request.UpdateSharedLink.SharedLink",
+    "Box.API.Files.Request.UpdateSharedLink.SharedLink.Access",
+    "Box.API.Files.Request.UpdateSharedLink.SharedLink.OneTimePasscode",
+    "Box.API.Files.Request.UpdateSharedLink.SharedLink.Permissions",
+    "Box.API.Files.Request.UploadSessionsFileId",
+    "Box.API.Files.ThumbnailJpg.Reply.GetHeaders",
+    "Box.API.Files.ThumbnailJpg.Reply.GetHeaders.Values",
+    "Box.API.Files.ThumbnailJpg.Reply.GetReply",
+    "Box.API.Files.ThumbnailJpg.Request.GetQuery",
+    "Box.API.Files.ThumbnailPng.Reply.GetHeaders",
+    "Box.API.Files.ThumbnailPng.Reply.GetHeaders.Values",
+    "Box.API.Files.ThumbnailPng.Reply.GetReply",
+    "Box.API.Files.ThumbnailPng.Request.GetQuery",
+    "Box.API.Files.Trash.Request.GetQuery",
+    "Box.API.Files.UploadSessions.Parts.Request.ListQuery",
+    "Box.API.Files.UploadSessions.Reply.CommitHeaders",
+    "Box.API.Files.UploadSessions.Reply.CommitHeaders.Values",
+    "Box.API.Files.UploadSessions.Reply.CommitReply",
+    "Box.API.Files.UploadSessions.Request.Commit",
+    "Box.API.Files.UploadSessions.Request.CommitHeaders",
+    "Box.API.Files.UploadSessions.Request.CommitHeaders.Values",
+    "Box.API.Files.UploadSessions.Request.Create",
+    "Box.API.Files.UploadSessions.Request.Plan",
+    "Box.API.Files.UploadSessions.Request.UploadPartHeaders",
+    "Box.API.Files.UploadSessions.Request.UploadPartHeaders.Values",
+    "Box.API.Files.Versions.Current.Request.Create",
+    "Box.API.Files.Versions.Current.Request.CreateQuery",
+    "Box.API.Files.Versions.Request.DeleteHeaders",
+    "Box.API.Files.Versions.Request.DeleteHeaders.Values",
+    "Box.API.Files.Versions.Request.GetQuery",
+    "Box.API.Files.Versions.Request.ListQuery",
+    "Box.API.Files.Versions.Request.Update",
+    "Box.API.Files.Watermark.Request.Update",
+    "Box.API.Files.Watermark.Request.Update.Watermark",
+    "Box.API.Files.Watermark.Request.Update.Watermark.Imprint",
+    "Box.API.FolderLocks.Request.Create",
+    "Box.API.FolderLocks.Request.Create.Folder",
+    "Box.API.FolderLocks.Request.Create.LockedOperations",
+    "Box.API.FolderLocks.Request.GetQuery",
+    "Box.API.Folders.AppItemAssociations.Request.GetQuery",
+    "Box.API.Folders.Collaborations.Request.GetQuery",
+    "Box.API.Folders.Items.Request.ListHeaders",
+    "Box.API.Folders.Items.Request.ListHeaders.Values",
+    "Box.API.Folders.Items.Request.ListQuery",
+    "Box.API.Folders.Items.Request.ListQuery.Direction",
+    "Box.API.Folders.Items.Request.ListQuery.Sort",
+    "Box.API.Folders.Metadata.Request.GetFolderIdQuery",
+    "Box.API.Folders.Metadata.Request.UpdateBody",
+    "Box.API.Folders.Metadata.Request.UpdateBody.Op",
+    "Box.API.Folders.Request.Copy",
+    "Box.API.Folders.Request.Copy.Parent",
+    "Box.API.Folders.Request.CopyQuery",
+    "Box.API.Folders.Request.Create",
+    "Box.API.Folders.Request.Create.FolderUploadEmail",
+    "Box.API.Folders.Request.Create.FolderUploadEmail.Access",
+    "Box.API.Folders.Request.Create.Parent",
+    "Box.API.Folders.Request.Create.SyncState",
+    "Box.API.Folders.Request.CreateQuery",
+    "Box.API.Folders.Request.DeleteHeaders",
+    "Box.API.Folders.Request.DeleteHeaders.Values",
+    "Box.API.Folders.Request.DeleteQuery",
+    "Box.API.Folders.Request.GetHeaders",
+    "Box.API.Folders.Request.GetHeaders.Values",
+    "Box.API.Folders.Request.GetQuery",
+    "Box.API.Folders.Request.GetQuery.Direction",
+    "Box.API.Folders.Request.GetQuery.Sort",
+    "Box.API.Folders.Request.Restore",
+    "Box.API.Folders.Request.Restore.Parent",
+    "Box.API.Folders.Request.RestoreQuery",
+    "Box.API.Folders.Request.Update",
+    "Box.API.Folders.Request.Update.Collections",
+    "Box.API.Folders.Request.Update.FolderUploadEmail",
+    "Box.API.Folders.Request.Update.FolderUploadEmail.Access",
+    "Box.API.Folders.Request.Update.Parent",
+    "Box.API.Folders.Request.Update.SharedLink",
+    "Box.API.Folders.Request.Update.SharedLink.Access",
+    "Box.API.Folders.Request.Update.SharedLink.OneTimePasscode",
+    "Box.API.Folders.Request.Update.SharedLink.Permissions",
+    "Box.API.Folders.Request.Update.SyncState",
+    "Box.API.Folders.Request.UpdateHeaders",
+    "Box.API.Folders.Request.UpdateHeaders.Values",
+    "Box.API.Folders.Request.UpdateQuery",
+    "Box.API.Folders.Request.UpdateSharedLink",
+    "Box.API.Folders.Request.UpdateSharedLink.SharedLink",
+    "Box.API.Folders.Request.UpdateSharedLink.SharedLink.Access",
+    "Box.API.Folders.Request.UpdateSharedLink.SharedLink.OneTimePasscode",
+    "Box.API.Folders.Request.UpdateSharedLink.SharedLink.Permissions",
+    "Box.API.Folders.Trash.Items.Request.ListQuery",
+    "Box.API.Folders.Trash.Items.Request.ListQuery.Direction",
+    "Box.API.Folders.Trash.Items.Request.ListQuery.Sort",
+    "Box.API.Folders.Trash.Request.GetQuery",
+    "Box.API.Folders.Watermark.Request.Update",
+    "Box.API.Folders.Watermark.Request.Update.Watermark",
+    "Box.API.Folders.Watermark.Request.Update.Watermark.Imprint",
+    "Box.API.GroupMemberships.Request.Create",
+    "Box.API.GroupMemberships.Request.Create.Group",
+    "Box.API.GroupMemberships.Request.Create.Role",
+    "Box.API.GroupMemberships.Request.Create.User",
+    "Box.API.GroupMemberships.Request.CreateQuery",
+    "Box.API.GroupMemberships.Request.GetQuery",
+    "Box.API.GroupMemberships.Request.Update",
+    "Box.API.GroupMemberships.Request.Update.Role",
+    "Box.API.GroupMemberships.Request.UpdateQuery",
+    "Box.API.Groups.Collaborations.Request.ListQuery",
+    "Box.API.Groups.Memberships.Request.ListQuery",
+    "Box.API.Groups.Request.Create",
+    "Box.API.Groups.Request.Create.InvitabilityLevel",
+    "Box.API.Groups.Request.Create.MemberViewabilityLevel",
+    "Box.API.Groups.Request.CreateQuery",
+    "Box.API.Groups.Request.GetQuery",
+    "Box.API.Groups.Request.ListQuery",
+    "Box.API.Groups.Request.Update",
+    "Box.API.Groups.Request.Update.InvitabilityLevel",
+    "Box.API.Groups.Request.Update.MemberViewabilityLevel",
+    "Box.API.Groups.Request.UpdateQuery",
+    "Box.API.Groups.TerminateSessions.Request.Create",
+    "Box.API.IntegrationMappings.Slack.Request.Create",
+    "Box.API.IntegrationMappings.Slack.Request.GetQuery",
+    "Box.API.IntegrationMappings.Slack.Request.Update",
+    "Box.API.IntegrationMappings.Teams.Request.Create",
+    "Box.API.IntegrationMappings.Teams.Request.Create.BoxItem",
+    "Box.API.IntegrationMappings.Teams.Request.Create.BoxItem.TypeValue",
+    "Box.API.IntegrationMappings.Teams.Request.GetQuery",
+    "Box.API.IntegrationMappings.Teams.Request.GetQuery.PartnerItemType",
+    "Box.API.IntegrationMappings.Teams.Request.Update",
+    "Box.API.IntegrationMappings.Teams.Request.Update.BoxItem",
+    "Box.API.IntegrationMappings.Teams.Request.Update.BoxItem.TypeValue",
+    "Box.API.Invites.Request.Create",
+    "Box.API.Invites.Request.Create.ActionableBy",
+    "Box.API.Invites.Request.Create.Enterprise",
+    "Box.API.Invites.Request.CreateQuery",
+    "Box.API.Invites.Request.GetQuery",
+    "Box.API.LegalHoldPolicies.Request.Create",
+    "Box.API.LegalHoldPolicies.Request.GetQuery",
+    "Box.API.LegalHoldPolicies.Request.Update",
+    "Box.API.LegalHoldPolicyAssignments.FileVersionsOnHold.Request.GetQuery",
+    "Box.API.LegalHoldPolicyAssignments.FilesOnHold.Request.GetQuery",
+    "Box.API.LegalHoldPolicyAssignments.Request.Create",
+    "Box.API.LegalHoldPolicyAssignments.Request.Create.AssignTo",
+    "Box.API.LegalHoldPolicyAssignments.Request.Create.AssignTo.TypeValue",
+    "Box.API.LegalHoldPolicyAssignments.Request.GetQuery",
+    "Box.API.LegalHoldPolicyAssignments.Request.GetQuery.AssignToType",
+    "Box.API.MetadataCascadePolicies.Request.Apply",
+    "Box.API.MetadataCascadePolicies.Request.Apply.ConflictResolution",
+    "Box.API.MetadataCascadePolicies.Request.Create",
+    "Box.API.MetadataCascadePolicies.Request.Create.Scope",
+    "Box.API.MetadataCascadePolicies.Request.GetQuery",
+    "Box.API.MetadataQueries.ExecuteRead.Request.Create",
+    "Box.API.MetadataQueries.ExecuteRead.Request.Create.OrderBy",
+    "Box.API.MetadataQueries.ExecuteRead.Request.Create.OrderBy.Direction",
+    "Box.API.MetadataTaxonomies.Levels.Request.Update",
+    "Box.API.MetadataTaxonomies.Nodes.Request.Create",
+    "Box.API.MetadataTaxonomies.Nodes.Request.GetNamespaceTaxonomyKeyQuery",
+    "Box.API.MetadataTaxonomies.Nodes.Request.Update",
+    "Box.API.MetadataTaxonomies.Request.Create",
+    "Box.API.MetadataTaxonomies.Request.GetNamespaceQuery",
+    "Box.API.MetadataTaxonomies.Request.LevelsAppend",
+    "Box.API.MetadataTaxonomies.Request.Update",
+    "Box.API.MetadataTemplates.Enterprise.Request.GetQuery",
+    "Box.API.MetadataTemplates.Fields.Options.Request.GetQuery",
+    "Box.API.MetadataTemplates.Global.Request.GetQuery",
+    "Box.API.MetadataTemplates.Request.GetQuery",
+    "Box.API.MetadataTemplates.Schema.Request.Create",
+    "Box.API.MetadataTemplates.Schema.Request.Create.Fields",
+    "Box.API.MetadataTemplates.Schema.Request.Create.Fields.Options",
+    "Box.API.MetadataTemplates.Schema.Request.Create.Fields.OptionsRules",
+    "Box.API.MetadataTemplates.Schema.Request.Create.Fields.TypeValue",
+    "Box.API.MetadataTemplates.Schema.Request.UpdateBody",
+    "Box.API.MetadataTemplates.Schema.Request.UpdateBody.Op",
+    "Box.API.Oauth2.Revoke.Request.Create",
+    "Box.API.Oauth2.Token.Request.Create",
+    "Box.API.Oauth2.Token.Request.Create.BoxSubjectType",
+    "Box.API.Oauth2.Token.Request.Create.GrantType",
+    "Box.API.RecentItems.Request.GetQuery",
+    "Box.API.RetentionPolicies.Assignments.Request.GetQuery",
+    "Box.API.RetentionPolicies.Assignments.Request.GetQuery.TypeValue",
+    "Box.API.RetentionPolicies.Request.Create",
+    "Box.API.RetentionPolicies.Request.Create.DispositionAction",
+    "Box.API.RetentionPolicies.Request.Create.PolicyType",
+    "Box.API.RetentionPolicies.Request.Create.RetentionLength",
+    "Box.API.RetentionPolicies.Request.Create.RetentionType",
+    "Box.API.RetentionPolicies.Request.GetQuery",
+    "Box.API.RetentionPolicies.Request.GetQuery.PolicyType",
+    "Box.API.RetentionPolicies.Request.GetRetentionPolicyIdQuery",
+    "Box.API.RetentionPolicies.Request.Update",
+    "Box.API.RetentionPolicies.Request.Update.DispositionAction",
+    "Box.API.RetentionPolicies.Request.Update.DispositionAction.Choice",
+    "Box.API.RetentionPolicies.Request.Update.RetentionLength",
+    "Box.API.RetentionPolicyAssignments.FileVersionsUnderRetention.Request.GetQuery",
+    "Box.API.RetentionPolicyAssignments.FilesUnderRetention.Request.GetQuery",
+    "Box.API.RetentionPolicyAssignments.Request.Create",
+    "Box.API.RetentionPolicyAssignments.Request.Create.AssignTo",
+    "Box.API.RetentionPolicyAssignments.Request.Create.AssignTo.TypeValue",
+    "Box.API.RetentionPolicyAssignments.Request.Create.FilterFields",
+    "Box.API.RetentionPolicyAssignments.Request.GetQuery",
+    "Box.API.Search.Request.GetQuery",
+    "Box.API.Search.Request.GetQuery.ContentTypes",
+    "Box.API.Search.Request.GetQuery.Direction",
+    "Box.API.Search.Request.GetQuery.Scope",
+    "Box.API.Search.Request.GetQuery.Sort",
+    "Box.API.Search.Request.GetQuery.TrashContent",
+    "Box.API.Search.Request.GetQuery.TypeValue",
+    "Box.API.SharedItems.Reply.Get",
+    "Box.API.SharedItems.Request.GetHeaders",
+    "Box.API.SharedItems.Request.GetHeaders.Values",
+    "Box.API.SharedItems.Request.GetQuery",
+    "Box.API.ShieldInformationBarrierReports.Request.Create",
+    "Box.API.ShieldInformationBarrierReports.Request.GetQuery",
+    "Box.API.ShieldInformationBarrierSegmentMembers.Request.Create",
+    "Box.API.ShieldInformationBarrierSegmentMembers.Request.Create.ShieldInformationBarrierSegment",
+    "Box.API.ShieldInformationBarrierSegmentMembers.Request.GetQuery",
+    "Box.API.ShieldInformationBarrierSegmentRestrictions.Request.Create",
+    "Box.API.ShieldInformationBarrierSegmentRestrictions.Request.Create.RestrictedSegment",
+    "Box.API.ShieldInformationBarrierSegmentRestrictions.Request.Create.ShieldInformationBarrierSegment",
+    "Box.API.ShieldInformationBarrierSegmentRestrictions.Request.Create.TypeValue",
+    "Box.API.ShieldInformationBarrierSegmentRestrictions.Request.GetQuery",
+    "Box.API.ShieldInformationBarrierSegments.Request.Create",
+    "Box.API.ShieldInformationBarrierSegments.Request.GetQuery",
+    "Box.API.ShieldInformationBarrierSegments.Request.Update",
+    "Box.API.ShieldInformationBarriers.ChangeStatus.Request.Create",
+    "Box.API.ShieldInformationBarriers.ChangeStatus.Request.Create.Status",
+    "Box.API.ShieldInformationBarriers.Request.Create",
+    "Box.API.ShieldInformationBarriers.Request.GetQuery",
+    "Box.API.SignRequests.Request.Cancel",
+    "Box.API.SignRequests.Request.Create",
+    "Box.API.SignRequests.Request.Create.ParentFolder",
+    "Box.API.SignRequests.Request.Create.ParentFolder.TypeValue",
+    "Box.API.SignRequests.Request.Create.SignatureColor",
+    "Box.API.SignRequests.Request.GetQuery",
+    "Box.API.SignTemplates.Request.GetQuery",
+    "Box.API.SkillInvocations.Request.Update",
+    "Box.API.SkillInvocations.Request.Update.File",
+    "Box.API.SkillInvocations.Request.Update.FileVersion",
+    "Box.API.SkillInvocations.Request.Update.Metadata",
+    "Box.API.SkillInvocations.Request.Update.Status",
+    "Box.API.SkillInvocations.Request.Update.Usage",
+    "Box.API.StoragePolicies.Request.GetQuery",
+    "Box.API.StoragePolicyAssignments.Request.Create",
+    "Box.API.StoragePolicyAssignments.Request.Create.AssignedTo",
+    "Box.API.StoragePolicyAssignments.Request.Create.AssignedTo.TypeValue",
+    "Box.API.StoragePolicyAssignments.Request.Create.StoragePolicy",
+    "Box.API.StoragePolicyAssignments.Request.Create.StoragePolicy.TypeValue",
+    "Box.API.StoragePolicyAssignments.Request.GetQuery",
+    "Box.API.StoragePolicyAssignments.Request.GetQuery.ResolvedForType",
+    "Box.API.StoragePolicyAssignments.Request.Update",
+    "Box.API.StoragePolicyAssignments.Request.Update.StoragePolicy",
+    "Box.API.StoragePolicyAssignments.Request.Update.StoragePolicy.TypeValue",
+    "Box.API.TaskAssignments.Request.Create",
+    "Box.API.TaskAssignments.Request.Create.AssignTo",
+    "Box.API.TaskAssignments.Request.Create.Task",
+    "Box.API.TaskAssignments.Request.Create.Task.TypeValue",
+    "Box.API.TaskAssignments.Request.Update",
+    "Box.API.TaskAssignments.Request.Update.ResolutionState",
+    "Box.API.Tasks.Request.Create",
+    "Box.API.Tasks.Request.Create.Action",
+    "Box.API.Tasks.Request.Create.CompletionRule",
+    "Box.API.Tasks.Request.Create.Item",
+    "Box.API.Tasks.Request.Update",
+    "Box.API.Tasks.Request.Update.Action",
+    "Box.API.Tasks.Request.Update.CompletionRule",
+    "Box.API.TermsOfServiceUserStatuses.Request.Create",
+    "Box.API.TermsOfServiceUserStatuses.Request.Create.Tos",
+    "Box.API.TermsOfServiceUserStatuses.Request.Create.Tos.TypeValue",
+    "Box.API.TermsOfServiceUserStatuses.Request.Create.User",
+    "Box.API.TermsOfServiceUserStatuses.Request.Create.User.TypeValue",
+    "Box.API.TermsOfServiceUserStatuses.Request.ListQuery",
+    "Box.API.TermsOfServiceUserStatuses.Request.Update",
+    "Box.API.TermsOfServices.Request.Create",
+    "Box.API.TermsOfServices.Request.Create.Status",
+    "Box.API.TermsOfServices.Request.Create.TosType",
+    "Box.API.TermsOfServices.Request.ListQuery",
+    "Box.API.TermsOfServices.Request.ListQuery.TosType",
+    "Box.API.TermsOfServices.Request.Update",
+    "Box.API.TermsOfServices.Request.Update.Status",
+    "Box.API.Users.Avatar.Request.Create",
+    "Box.API.Users.Avatar.Request.Create.Values",
+    "Box.API.Users.EmailAliases.Request.Create",
+    "Box.API.Users.Folders.Request.Update",
+    "Box.API.Users.Folders.Request.Update.OwnedBy",
+    "Box.API.Users.Folders.Request.UpdateQuery",
+    "Box.API.Users.Me.Request.GetQuery",
+    "Box.API.Users.Memberships.Request.ListQuery",
+    "Box.API.Users.Request.Create",
+    "Box.API.Users.Request.Create.Role",
+    "Box.API.Users.Request.Create.Status",
+    "Box.API.Users.Request.CreateQuery",
+    "Box.API.Users.Request.DeleteQuery",
+    "Box.API.Users.Request.GetQuery",
+    "Box.API.Users.Request.ListQuery",
+    "Box.API.Users.Request.ListQuery.UserType",
+    "Box.API.Users.Request.Update",
+    "Box.API.Users.Request.Update.NotificationEmail",
+    "Box.API.Users.Request.Update.Role",
+    "Box.API.Users.Request.Update.Status",
+    "Box.API.Users.Request.UpdateQuery",
+    "Box.API.Users.TerminateSessions.Request.Create",
+    "Box.API.WebLinks.Request.Create",
+    "Box.API.WebLinks.Request.Create.Parent",
+    "Box.API.WebLinks.Request.GetHeaders",
+    "Box.API.WebLinks.Request.GetHeaders.Values",
+    "Box.API.WebLinks.Request.Restore",
+    "Box.API.WebLinks.Request.Restore.Parent",
+    "Box.API.WebLinks.Request.RestoreQuery",
+    "Box.API.WebLinks.Request.Update",
+    "Box.API.WebLinks.Request.Update.Parent",
+    "Box.API.WebLinks.Request.Update.SharedLink",
+    "Box.API.WebLinks.Request.Update.SharedLink.Access",
+    "Box.API.WebLinks.Request.Update.SharedLink.OneTimePasscode",
+    "Box.API.WebLinks.Request.UpdateSharedLink",
+    "Box.API.WebLinks.Request.UpdateSharedLink.SharedLink",
+    "Box.API.WebLinks.Request.UpdateSharedLink.SharedLink.Access",
+    "Box.API.WebLinks.Request.UpdateSharedLink.SharedLink.OneTimePasscode",
+    "Box.API.WebLinks.Request.UpdateSharedLink.SharedLink.Permissions",
+    "Box.API.WebLinks.Trash.Request.GetQuery",
+    "Box.API.Webhooks.Request.Create",
+    "Box.API.Webhooks.Request.Create.Target",
+    "Box.API.Webhooks.Request.Create.Target.TypeValue",
+    "Box.API.Webhooks.Request.Create.Triggers",
+    "Box.API.Webhooks.Request.GetQuery",
+    "Box.API.Webhooks.Request.Update",
+    "Box.API.Webhooks.Request.Update.Target",
+    "Box.API.Webhooks.Request.Update.Target.TypeValue",
+    "Box.API.Webhooks.Request.Update.Triggers",
+    "Box.API.Workflows.Request.GetQuery",
+    "Box.API.Workflows.Request.Start",
+    "Box.API.Workflows.Request.Start.Files",
+    "Box.API.Workflows.Request.Start.Flow",
+    "Box.API.Workflows.Request.Start.Folder",
+    "Box.API.ZipDownloads.Content.Reply.GetHeaders",
+    "Box.API.ZipDownloads.Content.Reply.GetHeaders.Values",
+    "Box.API.ZipDownloads.Request.Create",
+    "Box.API.ZipDownloads.Request.Create.Items",
+    "Box.API.ZipDownloads.Request.Create.Items.TypeValue",
+    "Box.AiAgentAsk.TypeValue",
+    "Box.AiAgentBasicGenTool.Embeddings",
+    "Box.AiAgentBasicGenTool.Embeddings.Strategy",
+    "Box.AiAgentExtract.TypeValue",
+    "Box.AiAgentExtractStructured.TypeValue",
+    "Box.AiAgentInfo.Models",
+    "Box.AiAgentLongTextTool.Embeddings",
+    "Box.AiAgentLongTextTool.Embeddings.Strategy",
+    "Box.AiAgentReference.TypeValue",
+    "Box.AiAgentTextGen.TypeValue",
+    "Box.AiItemAsk.TypeValue",
+    "Box.AiItemBase.TypeValue",
+    "Box.AiLlmEndpointParamsAWS.TypeValue",
+    "Box.AiLlmEndpointParamsGoogle.TypeValue",
+    "Box.AiLlmEndpointParamsIBM.TypeValue",
+    "Box.AiLlmEndpointParamsOpenAi.TypeValue",
+    "Box.AiStudioAgentAsk.TypeValue",
+    "Box.AiStudioAgentAskResponse.TypeValue",
+    "Box.AiStudioAgentBasicGenTool.Embeddings",
+    "Box.AiStudioAgentBasicGenTool.Embeddings.Strategy",
+    "Box.AiStudioAgentBasicGenToolResponse.Embeddings",
+    "Box.AiStudioAgentBasicGenToolResponse.Embeddings.Strategy",
+    "Box.AiStudioAgentExtract.TypeValue",
+    "Box.AiStudioAgentExtractResponse.TypeValue",
+    "Box.AiStudioAgentLongTextTool.Embeddings",
+    "Box.AiStudioAgentLongTextTool.Embeddings.Strategy",
+    "Box.AiStudioAgentLongTextToolResponse.Embeddings",
+    "Box.AiStudioAgentLongTextToolResponse.Embeddings.Strategy",
+    "Box.AiStudioAgentTextGen.TypeValue",
+    "Box.AiStudioAgentTextGenResponse.TypeValue",
+    "Box.AppItem.TypeValue",
+    "Box.AppItemAssociation.AppItem",
+    "Box.AppItemAssociation.AppItem.TypeValue",
+    "Box.AppItemAssociation.TypeValue",
+    "Box.AppItemEventSource.Group",
+    "Box.AppItemEventSource.Group.GroupType",
+    "Box.AppItemEventSource.Group.TypeValue",
+    "Box.AppItemEventSource.TypeValue",
+    "Box.AppItemEventSource.User",
+    "Box.AppItemEventSource.User.TypeValue",
+    "Box.Collaboration.AcceptanceRequirementsStatus",
+    "Box.Collaboration.AcceptanceRequirementsStatus.StrongPasswordRequirement",
+    "Box.Collaboration.AcceptanceRequirementsStatus.TermsOfServiceRequirement",
+    "Box.Collaboration.AcceptanceRequirementsStatus.TermsOfServiceRequirement.TermsOfService",
+    "Box.Collaboration.AcceptanceRequirementsStatus.TermsOfServiceRequirement.TermsOfService.TypeValue",
+    "Box.Collaboration.AcceptanceRequirementsStatus.TwoFactorAuthenticationRequirement",
+    "Box.Collaboration.AppItem",
+    "Box.Collaboration.AppItem.TypeValue",
+    "Box.Collaboration.CreatedBy",
+    "Box.Collaboration.CreatedBy.TypeValue",
+    "Box.Collaboration.Item",
+    "Box.Collaboration.Role",
+    "Box.Collaboration.Status",
+    "Box.Collaboration.TypeValue",
+    "Box.CollaborationAllowlistEntry.Direction",
+    "Box.CollaborationAllowlistEntry.Enterprise",
+    "Box.CollaborationAllowlistExemptTarget.Enterprise",
+    "Box.CollaborationAllowlistExemptTarget.User",
+    "Box.CollaborationAllowlistExemptTarget.User.TypeValue",
+    "Box.Collections.Order",
+    "Box.Collections.Order.Direction",
+    "Box.CommentFull.CreatedBy",
+    "Box.CommentFull.CreatedBy.TypeValue",
+    "Box.CommentFull.Item",
+    "Box.Comments.Order",
+    "Box.Comments.Order.Direction",
+    "Box.DevicePinner.OwnedBy",
+    "Box.DevicePinner.OwnedBy.TypeValue",
+    "Box.DevicePinners.Order",
+    "Box.DevicePinners.Order.Direction",
+    "Box.Event.CreatedBy",
+    "Box.Event.CreatedBy.TypeValue",
+    "Box.Event.Source",
+    "Box.EventSource.Classification",
+    "Box.EventSource.ItemType",
+    "Box.EventSource.OwnedBy",
+    "Box.EventSource.OwnedBy.TypeValue",
+    "Box.EventSource.Parent",
+    "Box.EventSource.Parent.TypeValue",
+    "Box.Events.NextStreamPosition",
+    "Box.File.CreatedBy",
+    "Box.File.CreatedBy.TypeValue",
+    "Box.File.FileVersion",
+    "Box.File.FileVersion.TypeValue",
+    "Box.File.ItemStatus",
+    "Box.File.ModifiedBy",
+    "Box.File.ModifiedBy.TypeValue",
+    "Box.File.OwnedBy",
+    "Box.File.OwnedBy.TypeValue",
+    "Box.File.Parent",
+    "Box.File.Parent.TypeValue",
+    "Box.File.PathCollection",
+    "Box.File.SharedLink",
+    "Box.File.SharedLink.Access",
+    "Box.File.SharedLink.EffectiveAccess",
+    "Box.File.SharedLink.EffectivePermission",
+    "Box.File.SharedLink.OneTimePasscode",
+    "Box.File.SharedLink.Permissions",
+    "Box.File.TypeValue",
+    "Box.FileBase.TypeValue",
+    "Box.FileFull.AllowedInviteeRoles",
+    "Box.FileFull.AllowedSharedLinkAccessLevels",
+    "Box.FileFull.Classification",
+    "Box.FileFull.CreatedBy",
+    "Box.FileFull.CreatedBy.TypeValue",
+    "Box.FileFull.ExpiringEmbedLink",
+    "Box.FileFull.FileVersion",
+    "Box.FileFull.FileVersion.TypeValue",
+    "Box.FileFull.ItemStatus",
+    "Box.FileFull.Lock",
+    "Box.FileFull.Lock.AppType",
+    "Box.FileFull.Lock.CreatedBy",
+    "Box.FileFull.Lock.CreatedBy.TypeValue",
+    "Box.FileFull.ModifiedBy",
+    "Box.FileFull.ModifiedBy.TypeValue",
+    "Box.FileFull.OwnedBy",
+    "Box.FileFull.OwnedBy.TypeValue",
+    "Box.FileFull.Parent",
+    "Box.FileFull.Parent.TypeValue",
+    "Box.FileFull.PathCollection",
+    "Box.FileFull.Permissions",
+    "Box.FileFull.Representations",
+    "Box.FileFull.Representations.Entries",
+    "Box.FileFull.Representations.Entries.Content",
+    "Box.FileFull.Representations.Entries.Info",
+    "Box.FileFull.Representations.Entries.Properties",
+    "Box.FileFull.Representations.Entries.Status",
+    "Box.FileFull.Representations.Entries.Status.State",
+    "Box.FileFull.SharedLink",
+    "Box.FileFull.SharedLink.Access",
+    "Box.FileFull.SharedLink.EffectiveAccess",
+    "Box.FileFull.SharedLink.EffectivePermission",
+    "Box.FileFull.SharedLink.OneTimePasscode",
+    "Box.FileFull.SharedLink.Permissions",
+    "Box.FileFull.SharedLinkPermissionOptions",
+    "Box.FileFull.TypeValue",
+    "Box.FileFull.WatermarkInfo",
+    "Box.FileMini.FileVersion",
+    "Box.FileMini.FileVersion.TypeValue",
+    "Box.FileMini.TypeValue",
+    "Box.FileRequest.CreatedBy",
+    "Box.FileRequest.CreatedBy.TypeValue",
+    "Box.FileRequest.Folder",
+    "Box.FileRequest.Folder.TypeValue",
+    "Box.FileRequest.Status",
+    "Box.FileRequest.TypeValue",
+    "Box.FileRequest.UpdatedBy",
+    "Box.FileRequest.UpdatedBy.TypeValue",
+    "Box.FileVersion.ModifiedBy",
+    "Box.FileVersion.ModifiedBy.TypeValue",
+    "Box.FileVersion.RestoredBy",
+    "Box.FileVersion.RestoredBy.TypeValue",
+    "Box.FileVersion.TrashedBy",
+    "Box.FileVersion.TrashedBy.TypeValue",
+    "Box.FileVersion.TypeValue",
+    "Box.FileVersionFull.ModifiedBy",
+    "Box.FileVersionFull.ModifiedBy.TypeValue",
+    "Box.FileVersionFull.RestoredBy",
+    "Box.FileVersionFull.RestoredBy.TypeValue",
+    "Box.FileVersionFull.TrashedBy",
+    "Box.FileVersionFull.TrashedBy.TypeValue",
+    "Box.FileVersionFull.TypeValue",
+    "Box.FileVersionLegalHold.File",
+    "Box.FileVersionLegalHold.File.FileVersion",
+    "Box.FileVersionLegalHold.File.FileVersion.TypeValue",
+    "Box.FileVersionLegalHold.File.TypeValue",
+    "Box.FileVersionLegalHold.FileVersion",
+    "Box.FileVersionLegalHold.FileVersion.TypeValue",
+    "Box.FileVersionRetention.File",
+    "Box.FileVersionRetention.File.FileVersion",
+    "Box.FileVersionRetention.File.FileVersion.TypeValue",
+    "Box.FileVersionRetention.File.TypeValue",
+    "Box.FileVersionRetention.FileVersion",
+    "Box.FileVersionRetention.FileVersion.TypeValue",
+    "Box.FileVersionRetention.WinningRetentionPolicy",
+    "Box.FileVersionRetention.WinningRetentionPolicy.DispositionAction",
+    "Box.FileVersionRetention.WinningRetentionPolicy.TypeValue",
+    "Box.FileVersions.Order",
+    "Box.FileVersions.Order.Direction",
+    "Box.Folder.CreatedBy",
+    "Box.Folder.CreatedBy.TypeValue",
+    "Box.Folder.FolderUploadEmail",
+    "Box.Folder.FolderUploadEmail.Access",
+    "Box.Folder.ItemCollection",
+    "Box.Folder.ItemCollection.Order",
+    "Box.Folder.ItemCollection.Order.Direction",
+    "Box.Folder.ItemStatus",
+    "Box.Folder.ModifiedBy",
+    "Box.Folder.ModifiedBy.TypeValue",
+    "Box.Folder.OwnedBy",
+    "Box.Folder.OwnedBy.TypeValue",
+    "Box.Folder.Parent",
+    "Box.Folder.Parent.TypeValue",
+    "Box.Folder.PathCollection",
+    "Box.Folder.SharedLink",
+    "Box.Folder.SharedLink.Access",
+    "Box.Folder.SharedLink.EffectiveAccess",
+    "Box.Folder.SharedLink.EffectivePermission",
+    "Box.Folder.SharedLink.OneTimePasscode",
+    "Box.Folder.SharedLink.Permissions",
+    "Box.Folder.TypeValue",
+    "Box.FolderBase.TypeValue",
+    "Box.FolderFull.AllowedInviteeRoles",
+    "Box.FolderFull.AllowedSharedLinkAccessLevels",
+    "Box.FolderFull.Classification",
+    "Box.FolderFull.CreatedBy",
+    "Box.FolderFull.CreatedBy.TypeValue",
+    "Box.FolderFull.FolderUploadEmail",
+    "Box.FolderFull.FolderUploadEmail.Access",
+    "Box.FolderFull.ItemCollection",
+    "Box.FolderFull.ItemCollection.Order",
+    "Box.FolderFull.ItemCollection.Order.Direction",
+    "Box.FolderFull.ItemStatus",
+    "Box.FolderFull.ModifiedBy",
+    "Box.FolderFull.ModifiedBy.TypeValue",
+    "Box.FolderFull.OwnedBy",
+    "Box.FolderFull.OwnedBy.TypeValue",
+    "Box.FolderFull.Parent",
+    "Box.FolderFull.Parent.TypeValue",
+    "Box.FolderFull.PathCollection",
+    "Box.FolderFull.Permissions",
+    "Box.FolderFull.SharedLink",
+    "Box.FolderFull.SharedLink.Access",
+    "Box.FolderFull.SharedLink.EffectiveAccess",
+    "Box.FolderFull.SharedLink.EffectivePermission",
+    "Box.FolderFull.SharedLink.OneTimePasscode",
+    "Box.FolderFull.SharedLink.Permissions",
+    "Box.FolderFull.TypeValue",
+    "Box.FolderFull.WatermarkInfo",
+    "Box.FolderLock.CreatedBy",
+    "Box.FolderLock.CreatedBy.TypeValue",
+    "Box.FolderLock.Folder",
+    "Box.FolderLock.Folder.TypeValue",
+    "Box.FolderLock.LockedOperations",
+    "Box.FolderMini.TypeValue",
+    "Box.GroupBase.TypeValue",
+    "Box.GroupFull.GroupType",
+    "Box.GroupFull.InvitabilityLevel",
+    "Box.GroupFull.MemberViewabilityLevel",
+    "Box.GroupFull.Permissions",
+    "Box.GroupFull.TypeValue",
+    "Box.GroupMembership.Group",
+    "Box.GroupMembership.Group.GroupType",
+    "Box.GroupMembership.Group.TypeValue",
+    "Box.GroupMembership.Role",
+    "Box.GroupMembership.User",
+    "Box.GroupMembership.User.TypeValue",
+    "Box.GroupMemberships.Order",
+    "Box.GroupMemberships.Order.Direction",
+    "Box.GroupMini.GroupType",
+    "Box.GroupMini.TypeValue",
+    "Box.Groups.Order",
+    "Box.Groups.Order.Direction",
+    "Box.IntegrationMapping.TypeValue",
+    "Box.IntegrationMappingBoxItemSlack.TypeValue",
+    "Box.IntegrationMappingPartnerItemSlack.TypeValue",
+    "Box.IntegrationMappingPartnerItemTeams.TypeValue",
+    "Box.IntegrationMappingPartnerItemTeamsCreateRequest.TypeValue",
+    "Box.IntegrationMappingTeams.BoxItem",
+    "Box.IntegrationMappingTeams.BoxItem.TypeValue",
+    "Box.IntegrationMappingTeams.TypeValue",
+    "Box.Invite.InvitedTo",
+    "Box.Invite.TypeValue",
+    "Box.Items.Order",
+    "Box.Items.Order.Direction",
+    "Box.ItemsOffsetPaginated.Order",
+    "Box.ItemsOffsetPaginated.Order.Direction",
+    "Box.KeywordSkillCard.Entries",
+    "Box.KeywordSkillCard.Invocation",
+    "Box.KeywordSkillCard.Invocation.TypeValue",
+    "Box.KeywordSkillCard.Skill",
+    "Box.KeywordSkillCard.Skill.TypeValue",
+    "Box.KeywordSkillCard.SkillCardTitle",
+    "Box.KeywordSkillCard.SkillCardType",
+    "Box.KeywordSkillCard.TypeValue",
+    "Box.LegalHoldPolicy.AssignmentCounts",
+    "Box.LegalHoldPolicy.CreatedBy",
+    "Box.LegalHoldPolicy.CreatedBy.TypeValue",
+    "Box.LegalHoldPolicy.Status",
+    "Box.LegalHoldPolicy.TypeValue",
+    "Box.LegalHoldPolicyAssignment.AssignedBy",
+    "Box.LegalHoldPolicyAssignment.AssignedBy.TypeValue",
+    "Box.LegalHoldPolicyAssignment.AssignedTo",
+    "Box.LegalHoldPolicyAssignment.AssignedTo.TypeValue",
+    "Box.LegalHoldPolicyAssignment.LegalHoldPolicy",
+    "Box.LegalHoldPolicyAssignment.LegalHoldPolicy.TypeValue",
+    "Box.MetadataCascadePolicy.OwnerEnterprise",
+    "Box.MetadataCascadePolicy.Parent",
+    "Box.MetadataCascadePolicy.TypeValue",
+    "Box.MetadataFilterForm.Filters",
+    "Box.MetadataFilterForm.Scope",
+    "Box.MetadataTemplate.Fields",
+    "Box.MetadataTemplate.Fields.Options",
+    "Box.MetadataTemplate.Fields.OptionsRules",
+    "Box.MetadataTemplate.Fields.TypeValue",
+    "Box.MetadataTemplate.TypeValue",
+    "Box.Outcome.Collaborators",
+    "Box.Outcome.Collaborators.TypeValue",
+    "Box.Outcome.Collaborators.VariableType",
+    "Box.Outcome.Collaborators.VariableValue",
+    "Box.Outcome.Collaborators.VariableValue.TypeValue",
+    "Box.Outcome.CompletionRule",
+    "Box.Outcome.CompletionRule.TypeValue",
+    "Box.Outcome.CompletionRule.VariableType",
+    "Box.Outcome.CompletionRule.VariableValue",
+    "Box.Outcome.FileCollaboratorRole",
+    "Box.Outcome.FileCollaboratorRole.TypeValue",
+    "Box.Outcome.FileCollaboratorRole.VariableType",
+    "Box.Outcome.Role",
+    "Box.Outcome.Role.TypeValue",
+    "Box.Outcome.Role.VariableType",
+    "Box.Outcome.TaskCollaborators",
+    "Box.Outcome.TaskCollaborators.TypeValue",
+    "Box.Outcome.TaskCollaborators.VariableType",
+    "Box.Outcome.TaskCollaborators.VariableValue",
+    "Box.Outcome.TaskCollaborators.VariableValue.TypeValue",
+    "Box.RecentItem.InteractionType",
+    "Box.RecentItem.Item",
+    "Box.ResourceScope.Scope",
+    "Box.RetentionPolicy.AssignmentCounts",
+    "Box.RetentionPolicy.CreatedBy",
+    "Box.RetentionPolicy.CreatedBy.TypeValue",
+    "Box.RetentionPolicy.DispositionAction",
+    "Box.RetentionPolicy.PolicyType",
+    "Box.RetentionPolicy.RetentionType",
+    "Box.RetentionPolicy.Status",
+    "Box.RetentionPolicy.TypeValue",
+    "Box.RetentionPolicyAssignment.AssignedBy",
+    "Box.RetentionPolicyAssignment.AssignedBy.TypeValue",
+    "Box.RetentionPolicyAssignment.AssignedTo",
+    "Box.RetentionPolicyAssignment.AssignedTo.TypeValue",
+    "Box.RetentionPolicyAssignment.FilterFields",
+    "Box.RetentionPolicyAssignment.RetentionPolicy",
+    "Box.RetentionPolicyAssignment.RetentionPolicy.DispositionAction",
+    "Box.RetentionPolicyAssignment.RetentionPolicy.TypeValue",
+    "Box.RetentionPolicyAssignment.TypeValue",
+    "Box.SearchResultWithSharedLink.Item",
+    "Box.SearchResults.TypeValue",
+    "Box.SearchResultsWithSharedLinks.TypeValue",
+    "Box.SharedLinkOtpAllowlistEntry.CreatedBy",
+    "Box.SharedLinkOtpAllowlistEntry.CreatedBy.TypeValue",
+    "Box.SharedLinkOtpAllowlistEntry.TypeValue",
+    "Box.SharedLinkOtpAllowlistEntryWritable.TypeValue",
+    "Box.SharedLinkOtpWritableAllowlist.Mode",
+    "Box.SharedLinkOtpWritableNone.Mode",
+    "Box.SharedLinkOtpWritableOpen.Mode",
+    "Box.ShieldInformationBarrier.EnabledBy",
+    "Box.ShieldInformationBarrier.EnabledBy.TypeValue",
+    "Box.ShieldInformationBarrier.Status",
+    "Box.ShieldInformationBarrierReport.CreatedBy",
+    "Box.ShieldInformationBarrierReport.CreatedBy.TypeValue",
+    "Box.ShieldInformationBarrierReport.Status",
+    "Box.ShieldInformationBarrierReportDetails.Details",
+    "Box.ShieldInformationBarrierSegment.CreatedBy",
+    "Box.ShieldInformationBarrierSegment.CreatedBy.TypeValue",
+    "Box.ShieldInformationBarrierSegment.UpdatedBy",
+    "Box.ShieldInformationBarrierSegment.UpdatedBy.TypeValue",
+    "Box.ShieldInformationBarrierSegmentMember.CreatedBy",
+    "Box.ShieldInformationBarrierSegmentMember.CreatedBy.TypeValue",
+    "Box.ShieldInformationBarrierSegmentMember.ShieldInformationBarrierSegment",
+    "Box.ShieldInformationBarrierSegmentMember.UpdatedBy",
+    "Box.ShieldInformationBarrierSegmentMember.UpdatedBy.TypeValue",
+    "Box.ShieldInformationBarrierSegmentMember.User",
+    "Box.ShieldInformationBarrierSegmentMember.User.TypeValue",
+    "Box.ShieldInformationBarrierSegmentRestriction.CreatedBy",
+    "Box.ShieldInformationBarrierSegmentRestriction.CreatedBy.TypeValue",
+    "Box.ShieldInformationBarrierSegmentRestriction.RestrictedSegment",
+    "Box.ShieldInformationBarrierSegmentRestriction.ShieldInformationBarrierSegment",
+    "Box.ShieldInformationBarrierSegmentRestriction.UpdatedBy",
+    "Box.ShieldInformationBarrierSegmentRestriction.UpdatedBy.TypeValue",
+    "Box.SignRequest.ParentFolder",
+    "Box.SignRequest.ParentFolder.TypeValue",
+    "Box.SignRequest.SignFiles",
+    "Box.SignRequest.SigningLog",
+    "Box.SignRequest.SigningLog.FileVersion",
+    "Box.SignRequest.SigningLog.FileVersion.TypeValue",
+    "Box.SignRequest.SigningLog.TypeValue",
+    "Box.SignRequest.Status",
+    "Box.SignRequestCreateSigner.Role",
+    "Box.SignRequestCreateSigner.VerificationMethod",
+    "Box.SignRequestSigner.Role",
+    "Box.SignRequestSigner.SignerDecision",
+    "Box.SignRequestSigner.SignerDecision.TypeValue",
+    "Box.SignRequestSigner.VerificationMethod",
+    "Box.SignRequestSignerInput.ContentType",
+    "Box.SignRequestSignerInput.TypeValue",
+    "Box.SignRequestSignerInput.Validation",
+    "Box.SignRequestSignerInputCustomValidation.ValidationType",
+    "Box.SignRequestSignerInputEmailValidation.ValidationType",
+    "Box.SignRequestSignerInputSSNValidation.ValidationType",
+    "Box.SignRequestSignerInputZIP4Validation.ValidationType",
+    "Box.SignRequestSignerInputZIPJPValidation.ValidationType",
+    "Box.SignRequestSignerInputZIPValidation.ValidationType",
+    "Box.SignRequestSignerVerificationMethodCacPiv.TypeValue",
+    "Box.SignRequestSignerVerificationMethodLogin.TypeValue",
+    "Box.SignRequestSignerVerificationMethodPhoneSMS.TypeValue",
+    "Box.SignTemplate.AdditionalInfo",
+    "Box.SignTemplate.AdditionalInfo.NonEditable",
+    "Box.SignTemplate.AdditionalInfo.Required",
+    "Box.SignTemplate.CustomBranding",
+    "Box.SignTemplate.ParentFolder",
+    "Box.SignTemplate.ParentFolder.TypeValue",
+    "Box.SignTemplate.ReadySignLink",
+    "Box.StatusSkillCard.Invocation",
+    "Box.StatusSkillCard.Invocation.TypeValue",
+    "Box.StatusSkillCard.Skill",
+    "Box.StatusSkillCard.Skill.TypeValue",
+    "Box.StatusSkillCard.SkillCardTitle",
+    "Box.StatusSkillCard.SkillCardType",
+    "Box.StatusSkillCard.Status",
+    "Box.StatusSkillCard.Status.Code",
+    "Box.StatusSkillCard.TypeValue",
+    "Box.StoragePolicy.TypeValue",
+    "Box.StoragePolicyAssignment.AssignedTo",
+    "Box.StoragePolicyAssignment.StoragePolicy",
+    "Box.StoragePolicyAssignment.StoragePolicy.TypeValue",
+    "Box.StoragePolicyAssignment.TypeValue",
+    "Box.Task.Action",
+    "Box.Task.CompletionRule",
+    "Box.Task.CreatedBy",
+    "Box.Task.CreatedBy.TypeValue",
+    "Box.Task.Item",
+    "Box.Task.Item.FileVersion",
+    "Box.Task.Item.FileVersion.TypeValue",
+    "Box.Task.Item.TypeValue",
+    "Box.Task.TaskAssignmentCollection",
+    "Box.TaskAssignment.AssignedBy",
+    "Box.TaskAssignment.AssignedBy.TypeValue",
+    "Box.TaskAssignment.AssignedTo",
+    "Box.TaskAssignment.AssignedTo.TypeValue",
+    "Box.TaskAssignment.Item",
+    "Box.TaskAssignment.Item.FileVersion",
+    "Box.TaskAssignment.Item.FileVersion.TypeValue",
+    "Box.TaskAssignment.Item.TypeValue",
+    "Box.TaskAssignment.ResolutionState",
+    "Box.TemplateSigner.Role",
+    "Box.TemplateSigner.VerificationMethod",
+    "Box.TemplateSignerInput.ContentType",
+    "Box.TemplateSignerInput.Coordinates",
+    "Box.TemplateSignerInput.Dimensions",
+    "Box.TemplateSignerInput.TypeValue",
+    "Box.TemplateSignerInput.Validation",
+    "Box.TemplateSignerVerificationMethodCacPiv.TypeValue",
+    "Box.TemplateSignerVerificationMethodLogin.TypeValue",
+    "Box.TemplateSignerVerificationMethodPhoneSMS.TypeValue",
+    "Box.TermsOfService.Enterprise",
+    "Box.TermsOfService.Status",
+    "Box.TermsOfService.TosType",
+    "Box.TermsOfService.TypeValue",
+    "Box.TermsOfServiceUserStatus.Tos",
+    "Box.TermsOfServiceUserStatus.Tos.TypeValue",
+    "Box.TermsOfServiceUserStatus.TypeValue",
+    "Box.TermsOfServiceUserStatus.User",
+    "Box.TermsOfServiceUserStatus.User.TypeValue",
+    "Box.TimelineSkillCard.Entries",
+    "Box.TimelineSkillCard.Entries.Appears",
+    "Box.TimelineSkillCard.Invocation",
+    "Box.TimelineSkillCard.Invocation.TypeValue",
+    "Box.TimelineSkillCard.Skill",
+    "Box.TimelineSkillCard.Skill.TypeValue",
+    "Box.TimelineSkillCard.SkillCardTitle",
+    "Box.TimelineSkillCard.SkillCardType",
+    "Box.TimelineSkillCard.TypeValue",
+    "Box.TranscriptSkillCard.Entries",
+    "Box.TranscriptSkillCard.Entries.Appears",
+    "Box.TranscriptSkillCard.Invocation",
+    "Box.TranscriptSkillCard.Invocation.TypeValue",
+    "Box.TranscriptSkillCard.Skill",
+    "Box.TranscriptSkillCard.Skill.TypeValue",
+    "Box.TranscriptSkillCard.SkillCardTitle",
+    "Box.TranscriptSkillCard.SkillCardType",
+    "Box.TranscriptSkillCard.TypeValue",
+    "Box.TrashFile.CreatedBy",
+    "Box.TrashFile.CreatedBy.TypeValue",
+    "Box.TrashFile.FileVersion",
+    "Box.TrashFile.FileVersion.TypeValue",
+    "Box.TrashFile.ItemStatus",
+    "Box.TrashFile.ModifiedBy",
+    "Box.TrashFile.ModifiedBy.TypeValue",
+    "Box.TrashFile.OwnedBy",
+    "Box.TrashFile.OwnedBy.TypeValue",
+    "Box.TrashFile.Parent",
+    "Box.TrashFile.Parent.TypeValue",
+    "Box.TrashFile.PathCollection",
+    "Box.TrashFile.PathCollection.Entries",
+    "Box.TrashFile.TypeValue",
+    "Box.TrashFileRestored.CreatedBy",
+    "Box.TrashFileRestored.CreatedBy.TypeValue",
+    "Box.TrashFileRestored.FileVersion",
+    "Box.TrashFileRestored.FileVersion.TypeValue",
+    "Box.TrashFileRestored.ItemStatus",
+    "Box.TrashFileRestored.ModifiedBy",
+    "Box.TrashFileRestored.ModifiedBy.TypeValue",
+    "Box.TrashFileRestored.OwnedBy",
+    "Box.TrashFileRestored.OwnedBy.TypeValue",
+    "Box.TrashFileRestored.Parent",
+    "Box.TrashFileRestored.Parent.TypeValue",
+    "Box.TrashFileRestored.PathCollection",
+    "Box.TrashFileRestored.TypeValue",
+    "Box.TrashFolder.CreatedBy",
+    "Box.TrashFolder.CreatedBy.TypeValue",
+    "Box.TrashFolder.ItemStatus",
+    "Box.TrashFolder.ModifiedBy",
+    "Box.TrashFolder.ModifiedBy.TypeValue",
+    "Box.TrashFolder.OwnedBy",
+    "Box.TrashFolder.OwnedBy.TypeValue",
+    "Box.TrashFolder.Parent",
+    "Box.TrashFolder.Parent.TypeValue",
+    "Box.TrashFolder.PathCollection",
+    "Box.TrashFolder.PathCollection.Entries",
+    "Box.TrashFolder.TypeValue",
+    "Box.TrashFolderRestored.CreatedBy",
+    "Box.TrashFolderRestored.CreatedBy.TypeValue",
+    "Box.TrashFolderRestored.ItemStatus",
+    "Box.TrashFolderRestored.ModifiedBy",
+    "Box.TrashFolderRestored.ModifiedBy.TypeValue",
+    "Box.TrashFolderRestored.OwnedBy",
+    "Box.TrashFolderRestored.OwnedBy.TypeValue",
+    "Box.TrashFolderRestored.Parent",
+    "Box.TrashFolderRestored.Parent.TypeValue",
+    "Box.TrashFolderRestored.PathCollection",
+    "Box.TrashWebLink.CreatedBy",
+    "Box.TrashWebLink.CreatedBy.TypeValue",
+    "Box.TrashWebLink.ItemStatus",
+    "Box.TrashWebLink.ModifiedBy",
+    "Box.TrashWebLink.ModifiedBy.TypeValue",
+    "Box.TrashWebLink.OwnedBy",
+    "Box.TrashWebLink.OwnedBy.TypeValue",
+    "Box.TrashWebLink.Parent",
+    "Box.TrashWebLink.Parent.TypeValue",
+    "Box.TrashWebLink.PathCollection",
+    "Box.TrashWebLink.PathCollection.Entries",
+    "Box.TrashWebLinkRestored.CreatedBy",
+    "Box.TrashWebLinkRestored.CreatedBy.TypeValue",
+    "Box.TrashWebLinkRestored.ItemStatus",
+    "Box.TrashWebLinkRestored.ModifiedBy",
+    "Box.TrashWebLinkRestored.ModifiedBy.TypeValue",
+    "Box.TrashWebLinkRestored.OwnedBy",
+    "Box.TrashWebLinkRestored.OwnedBy.TypeValue",
+    "Box.TrashWebLinkRestored.Parent",
+    "Box.TrashWebLinkRestored.Parent.TypeValue",
+    "Box.TrashWebLinkRestored.PathCollection",
+    "Box.UploadParts.Order",
+    "Box.UploadParts.Order.Direction",
+    "Box.UploadSession.SessionEndpoints",
+    "Box.User.NotificationEmail",
+    "Box.User.Status",
+    "Box.User.TypeValue",
+    "Box.UserAvatar.PicUrls",
+    "Box.UserBase.TypeValue",
+    "Box.UserCollaborations.TypeValue",
+    "Box.UserFull.Enterprise",
+    "Box.UserFull.NotificationEmail",
+    "Box.UserFull.Role",
+    "Box.UserFull.Status",
+    "Box.UserFull.TypeValue",
+    "Box.UserIntegrationMappings.TypeValue",
+    "Box.UserMini.TypeValue",
+    "Box.Users.Order",
+    "Box.Users.Order.Direction",
+    "Box.Watermark.WatermarkValue",
+    "Box.WebLink.AllowedSharedLinkAccessLevels",
+    "Box.WebLink.CreatedBy",
+    "Box.WebLink.CreatedBy.TypeValue",
+    "Box.WebLink.ItemStatus",
+    "Box.WebLink.ModifiedBy",
+    "Box.WebLink.ModifiedBy.TypeValue",
+    "Box.WebLink.OwnedBy",
+    "Box.WebLink.OwnedBy.TypeValue",
+    "Box.WebLink.Parent",
+    "Box.WebLink.Parent.TypeValue",
+    "Box.WebLink.PathCollection",
+    "Box.WebLink.SharedLink",
+    "Box.WebLink.SharedLink.Access",
+    "Box.WebLink.SharedLink.EffectiveAccess",
+    "Box.WebLink.SharedLink.EffectivePermission",
+    "Box.WebLink.SharedLink.OneTimePasscode",
+    "Box.WebLink.SharedLink.Permissions",
+    "Box.WebLink.TypeValue",
+    "Box.WebLinkBase.TypeValue",
+    "Box.WebLinkMini.TypeValue",
+    "Box.Webhook.CreatedBy",
+    "Box.Webhook.CreatedBy.TypeValue",
+    "Box.Webhook.Target",
+    "Box.Webhook.Target.TypeValue",
+    "Box.Webhook.Triggers",
+    "Box.WebhookMini.Target",
+    "Box.WebhookMini.Target.TypeValue",
+    "Box.Workflow.Flows",
+    "Box.Workflow.Flows.CreatedBy",
+    "Box.Workflow.Flows.CreatedBy.TypeValue",
+    "Box.Workflow.Flows.Outcomes",
+    "Box.Workflow.Flows.Outcomes.IfRejected",
+    "Box.Workflow.Flows.Trigger",
+    "Box.Workflow.Flows.Trigger.Scope",
+    "Box.Workflow.Flows.Trigger.Scope.Object",
+    "Box.ZipDownload.NameConflicts",
+    "Box.ZipDownload.NameConflicts.TypeValue",
+    "Box.ZipDownloadStatus.State"
+  ],
+  "operations": {
+    "DELETE /ai_agents/{agent_id}": "aiAgents.delete(agentId:)",
+    "DELETE /collaboration_whitelist_entries/{collaboration_whitelist_entry_id}": "collaborationWhitelistEntries.delete(collaborationWhitelistEntryId:)",
+    "DELETE /collaboration_whitelist_exempt_targets/{collaboration_whitelist_exempt_target_id}": "collaborationWhitelistExemptTargets.delete(collaborationWhitelistExemptTargetId:)",
+    "DELETE /collaborations/{collaboration_id}": "collaborations.delete(collaborationId:)",
+    "DELETE /comments/{comment_id}": "comments.delete(commentId:)",
+    "DELETE /device_pinners/{device_pinner_id}": "devicePinners.delete(devicePinnerId:)",
+    "DELETE /file_requests/{file_request_id}": "fileRequests.delete(fileRequestId:)",
+    "DELETE /files/upload_sessions/{upload_session_id}": "files.uploadSessions.delete(uploadSessionId:)",
+    "DELETE /files/{file_id}": "files.delete(fileId:_:)",
+    "DELETE /files/{file_id}/metadata/global/boxSkillsCards": "files.metadata.global.boxSkillsCards.delete(fileId:)",
+    "DELETE /files/{file_id}/metadata/{scope}/{template_key}": "files.metadata.delete(fileId:scope:templateKey:)",
+    "DELETE /files/{file_id}/trash": "files.trash.delete(fileId:)",
+    "DELETE /files/{file_id}/versions/{file_version_id}": "files.versions.delete(fileId:fileVersionId:_:)",
+    "DELETE /files/{file_id}/watermark": "files.watermark.delete(fileId:)",
+    "DELETE /folder_locks/{folder_lock_id}": "folderLocks.delete(folderLockId:)",
+    "DELETE /folders/{folder_id}": "folders.delete(folderId:_:_:)",
+    "DELETE /folders/{folder_id}/metadata/{scope}/{template_key}": "folders.metadata.delete(folderId:scope:templateKey:)",
+    "DELETE /folders/{folder_id}/trash": "folders.trash.delete(folderId:)",
+    "DELETE /folders/{folder_id}/watermark": "folders.watermark.delete(folderId:)",
+    "DELETE /group_memberships/{group_membership_id}": "groupMemberships.delete(groupMembershipId:)",
+    "DELETE /groups/{group_id}": "groups.delete(groupId:)",
+    "DELETE /integration_mappings/slack/{integration_mapping_id}": "integrationMappings.slack.delete(integrationMappingId:)",
+    "DELETE /integration_mappings/teams/{integration_mapping_id}": "integrationMappings.teams.delete(integrationMappingId:)",
+    "DELETE /legal_hold_policies/{legal_hold_policy_id}": "legalHoldPolicies.delete(legalHoldPolicyId:)",
+    "DELETE /legal_hold_policy_assignments/{legal_hold_policy_assignment_id}": "legalHoldPolicyAssignments.delete(legalHoldPolicyAssignmentId:)",
+    "DELETE /metadata_cascade_policies/{metadata_cascade_policy_id}": "metadataCascadePolicies.delete(metadataCascadePolicyId:)",
+    "DELETE /metadata_taxonomies/{namespace}/{taxonomy_key}": "metadataTaxonomies.delete(namespace:taxonomyKey:)",
+    "DELETE /metadata_taxonomies/{namespace}/{taxonomy_key}/nodes/{node_id}": "metadataTaxonomies.nodes.delete(namespace:taxonomyKey:nodeId:)",
+    "DELETE /metadata_templates/{scope}/{template_key}/schema": "metadataTemplates.schema.delete(scope:templateKey:)",
+    "DELETE /retention_policies/{retention_policy_id}": "retentionPolicies.delete(retentionPolicyId:)",
+    "DELETE /retention_policy_assignments/{retention_policy_assignment_id}": "retentionPolicyAssignments.delete(retentionPolicyAssignmentId:)",
+    "DELETE /shield_information_barrier_segment_members/{shield_information_barrier_segment_member_id}": "shieldInformationBarrierSegmentMembers.delete(shieldInformationBarrierSegmentMemberId:)",
+    "DELETE /shield_information_barrier_segment_restrictions/{shield_information_barrier_segment_restriction_id}": "shieldInformationBarrierSegmentRestrictions.delete(shieldInformationBarrierSegmentRestrictionId:)",
+    "DELETE /shield_information_barrier_segments/{shield_information_barrier_segment_id}": "shieldInformationBarrierSegments.delete(shieldInformationBarrierSegmentId:)",
+    "DELETE /storage_policy_assignments/{storage_policy_assignment_id}": "storagePolicyAssignments.delete(storagePolicyAssignmentId:)",
+    "DELETE /task_assignments/{task_assignment_id}": "taskAssignments.delete(taskAssignmentId:)",
+    "DELETE /tasks/{task_id}": "tasks.delete(taskId:)",
+    "DELETE /users/{user_id}": "users.delete(userId:_:)",
+    "DELETE /users/{user_id}/avatar": "users.avatar.delete(userId:)",
+    "DELETE /users/{user_id}/email_aliases/{email_alias_id}": "users.emailAliases.delete(userId:emailAliasId:)",
+    "DELETE /web_links/{web_link_id}": "webLinks.delete(webLinkId:)",
+    "DELETE /web_links/{web_link_id}/trash": "webLinks.trash.delete(webLinkId:)",
+    "DELETE /webhooks/{webhook_id}": "webhooks.delete(webhookId:)",
+    "GET /ai_agent_default": "aiAgentDefault.get(_:)",
+    "GET /ai_agents": "aiAgents.get(_:)",
+    "GET /ai_agents/{agent_id}": "aiAgents.get(agentId:_:)",
+    "GET /authorize": "authorize.get(_:)",
+    "GET /collaboration_whitelist_entries": "collaborationWhitelistEntries.get(_:)",
+    "GET /collaboration_whitelist_entries/{collaboration_whitelist_entry_id}": "collaborationWhitelistEntries.get(collaborationWhitelistEntryId:)",
+    "GET /collaboration_whitelist_exempt_targets": "collaborationWhitelistExemptTargets.get(_:)",
+    "GET /collaboration_whitelist_exempt_targets/{collaboration_whitelist_exempt_target_id}": "collaborationWhitelistExemptTargets.get(collaborationWhitelistExemptTargetId:)",
+    "GET /collaborations": "collaborations.list(_:)",
+    "GET /collaborations/{collaboration_id}": "collaborations.get(collaborationId:_:)",
+    "GET /collections": "collections.list(_:)",
+    "GET /collections/{collection_id}": "collections.get(collectionId:)",
+    "GET /collections/{collection_id}/items": "collections.items.list(collectionId:_:)",
+    "GET /comments/{comment_id}": "comments.get(commentId:_:)",
+    "GET /device_pinners/{device_pinner_id}": "devicePinners.get(devicePinnerId:)",
+    "GET /enterprises/{enterprise_id}/device_pinners": "enterprises.devicePinners.get(enterpriseId:_:)",
+    "GET /events": "events.get(_:)",
+    "GET /file_requests/{file_request_id}": "fileRequests.get(fileRequestId:)",
+    "GET /file_version_legal_holds": "fileVersionLegalHolds.get(_:)",
+    "GET /file_version_legal_holds/{file_version_legal_hold_id}": "fileVersionLegalHolds.get(fileVersionLegalHoldId:)",
+    "GET /file_version_retentions": "fileVersionRetentions.get(_:)",
+    "GET /file_version_retentions/{file_version_retention_id}": "fileVersionRetentions.get(fileVersionRetentionId:)",
+    "GET /files/upload_sessions/{upload_session_id}": "files.uploadSessions.get(uploadSessionId:)",
+    "GET /files/upload_sessions/{upload_session_id}/parts": "files.uploadSessions.parts.list(uploadSessionId:_:)",
+    "GET /files/{file_id}": "files.get(fileId:_:_:)",
+    "GET /files/{file_id}/app_item_associations": "files.appItemAssociations.get(fileId:_:)",
+    "GET /files/{file_id}/collaborations": "files.collaborations.get(fileId:_:)",
+    "GET /files/{file_id}/comments": "files.comments.list(fileId:_:)",
+    "GET /files/{file_id}/content": "files.content.get(fileId:_:_:)",
+    "GET /files/{file_id}/metadata": "files.metadata.get(fileId:_:)",
+    "GET /files/{file_id}/metadata/global/boxSkillsCards": "files.metadata.global.boxSkillsCards.get(fileId:)",
+    "GET /files/{file_id}/metadata/{scope}/{template_key}": "files.metadata.get(fileId:scope:templateKey:_:)",
+    "GET /files/{file_id}/tasks": "files.tasks.list(fileId:)",
+    "GET /files/{file_id}/thumbnail.jpg": "files.thumbnailJpg.get(fileId:_:)",
+    "GET /files/{file_id}/thumbnail.png": "files.thumbnailPng.get(fileId:_:)",
+    "GET /files/{file_id}/trash": "files.trash.get(fileId:_:)",
+    "GET /files/{file_id}/versions": "files.versions.list(fileId:_:)",
+    "GET /files/{file_id}/versions/{file_version_id}": "files.versions.get(fileId:fileVersionId:_:)",
+    "GET /files/{file_id}/watermark": "files.watermark.get(fileId:)",
+    "GET /files/{file_id}?fields=shared_link": "files.getSharedLink(fileId:)",
+    "GET /folder_locks": "folderLocks.get(_:)",
+    "GET /folders/trash/items": "folders.trash.items.list(_:)",
+    "GET /folders/{folder_id}": "folders.get(folderId:_:_:)",
+    "GET /folders/{folder_id}/app_item_associations": "folders.appItemAssociations.get(folderId:_:)",
+    "GET /folders/{folder_id}/collaborations": "folders.collaborations.get(folderId:_:)",
+    "GET /folders/{folder_id}/items": "folders.items.list(folderId:_:_:)",
+    "GET /folders/{folder_id}/metadata": "folders.metadata.get(folderId:_:)",
+    "GET /folders/{folder_id}/metadata/{scope}/{template_key}": "folders.metadata.get(folderId:scope:templateKey:)",
+    "GET /folders/{folder_id}/trash": "folders.trash.get(folderId:_:)",
+    "GET /folders/{folder_id}/watermark": "folders.watermark.get(folderId:)",
+    "GET /folders/{folder_id}?fields=shared_link": "folders.getSharedLink(folderId:)",
+    "GET /group_memberships/{group_membership_id}": "groupMemberships.get(groupMembershipId:_:)",
+    "GET /groups": "groups.list(_:)",
+    "GET /groups/{group_id}": "groups.get(groupId:_:)",
+    "GET /groups/{group_id}/collaborations": "groups.collaborations.list(groupId:_:)",
+    "GET /groups/{group_id}/memberships": "groups.memberships.list(groupId:_:)",
+    "GET /integration_mappings/slack": "integrationMappings.slack.get(_:)",
+    "GET /integration_mappings/teams": "integrationMappings.teams.get(_:)",
+    "GET /invites/{invite_id}": "invites.get(inviteId:_:)",
+    "GET /legal_hold_policies": "legalHoldPolicies.get(_:)",
+    "GET /legal_hold_policies/{legal_hold_policy_id}": "legalHoldPolicies.get(legalHoldPolicyId:)",
+    "GET /legal_hold_policy_assignments": "legalHoldPolicyAssignments.get(_:)",
+    "GET /legal_hold_policy_assignments/{legal_hold_policy_assignment_id}": "legalHoldPolicyAssignments.get(legalHoldPolicyAssignmentId:)",
+    "GET /legal_hold_policy_assignments/{legal_hold_policy_assignment_id}/file_versions_on_hold": "legalHoldPolicyAssignments.fileVersionsOnHold.get(legalHoldPolicyAssignmentId:_:)",
+    "GET /legal_hold_policy_assignments/{legal_hold_policy_assignment_id}/files_on_hold": "legalHoldPolicyAssignments.filesOnHold.get(legalHoldPolicyAssignmentId:_:)",
+    "GET /metadata_cascade_policies": "metadataCascadePolicies.get(_:)",
+    "GET /metadata_cascade_policies/{metadata_cascade_policy_id}": "metadataCascadePolicies.get(metadataCascadePolicyId:)",
+    "GET /metadata_taxonomies/{namespace}": "metadataTaxonomies.get(namespace:_:)",
+    "GET /metadata_taxonomies/{namespace}/{taxonomy_key}": "metadataTaxonomies.get(namespace:taxonomyKey:)",
+    "GET /metadata_taxonomies/{namespace}/{taxonomy_key}/nodes": "metadataTaxonomies.nodes.get(namespace:taxonomyKey:_:)",
+    "GET /metadata_taxonomies/{namespace}/{taxonomy_key}/nodes/{node_id}": "metadataTaxonomies.nodes.get(namespace:taxonomyKey:nodeId:)",
+    "GET /metadata_templates": "metadataTemplates.get(_:)",
+    "GET /metadata_templates/enterprise": "metadataTemplates.enterprise.get(_:)",
+    "GET /metadata_templates/global": "metadataTemplates.global.get(_:)",
+    "GET /metadata_templates/{namespace}/{template_key}/fields/{field_key}/options": "metadataTemplates.fields.options.get(namespace:templateKey:fieldKey:_:)",
+    "GET /metadata_templates/{scope}/{template_key}/schema": "metadataTemplates.schema.get(scope:templateKey:)",
+    "GET /metadata_templates/{template_id}": "metadataTemplates.get(templateId:)",
+    "GET /recent_items": "recentItems.get(_:)",
+    "GET /retention_policies": "retentionPolicies.get(_:)",
+    "GET /retention_policies/{retention_policy_id}": "retentionPolicies.get(retentionPolicyId:_:)",
+    "GET /retention_policies/{retention_policy_id}/assignments": "retentionPolicies.assignments.get(retentionPolicyId:_:)",
+    "GET /retention_policy_assignments/{retention_policy_assignment_id}": "retentionPolicyAssignments.get(retentionPolicyAssignmentId:_:)",
+    "GET /retention_policy_assignments/{retention_policy_assignment_id}/file_versions_under_retention": "retentionPolicyAssignments.fileVersionsUnderRetention.get(retentionPolicyAssignmentId:_:)",
+    "GET /retention_policy_assignments/{retention_policy_assignment_id}/files_under_retention": "retentionPolicyAssignments.filesUnderRetention.get(retentionPolicyAssignmentId:_:)",
+    "GET /search": "search.get(_:)",
+    "GET /shared_items": "sharedItems.get(_:_:)",
+    "GET /shield_information_barrier_reports": "shieldInformationBarrierReports.get(_:)",
+    "GET /shield_information_barrier_reports/{shield_information_barrier_report_id}": "shieldInformationBarrierReports.get(shieldInformationBarrierReportId:)",
+    "GET /shield_information_barrier_segment_members": "shieldInformationBarrierSegmentMembers.get(_:)",
+    "GET /shield_information_barrier_segment_members/{shield_information_barrier_segment_member_id}": "shieldInformationBarrierSegmentMembers.get(shieldInformationBarrierSegmentMemberId:)",
+    "GET /shield_information_barrier_segment_restrictions": "shieldInformationBarrierSegmentRestrictions.get(_:)",
+    "GET /shield_information_barrier_segment_restrictions/{shield_information_barrier_segment_restriction_id}": "shieldInformationBarrierSegmentRestrictions.get(shieldInformationBarrierSegmentRestrictionId:)",
+    "GET /shield_information_barrier_segments": "shieldInformationBarrierSegments.get(_:)",
+    "GET /shield_information_barrier_segments/{shield_information_barrier_segment_id}": "shieldInformationBarrierSegments.get(shieldInformationBarrierSegmentId:)",
+    "GET /shield_information_barriers": "shieldInformationBarriers.get(_:)",
+    "GET /shield_information_barriers/{shield_information_barrier_id}": "shieldInformationBarriers.get(shieldInformationBarrierId:)",
+    "GET /sign_requests": "signRequests.get(_:)",
+    "GET /sign_requests/{sign_request_id}": "signRequests.get(signRequestId:)",
+    "GET /sign_templates": "signTemplates.get(_:)",
+    "GET /sign_templates/{template_id}": "signTemplates.get(templateId:)",
+    "GET /storage_policies": "storagePolicies.get(_:)",
+    "GET /storage_policies/{storage_policy_id}": "storagePolicies.get(storagePolicyId:)",
+    "GET /storage_policy_assignments": "storagePolicyAssignments.get(_:)",
+    "GET /storage_policy_assignments/{storage_policy_assignment_id}": "storagePolicyAssignments.get(storagePolicyAssignmentId:)",
+    "GET /task_assignments/{task_assignment_id}": "taskAssignments.get(taskAssignmentId:)",
+    "GET /tasks/{task_id}": "tasks.get(taskId:)",
+    "GET /tasks/{task_id}/assignments": "tasks.assignments.list(taskId:)",
+    "GET /terms_of_service_user_statuses": "termsOfServiceUserStatuses.list(_:)",
+    "GET /terms_of_services": "termsOfServices.list(_:)",
+    "GET /terms_of_services/{terms_of_service_id}": "termsOfServices.get(termsOfServiceId:)",
+    "GET /users": "users.list(_:)",
+    "GET /users/me": "users.me.get(_:)",
+    "GET /users/{user_id}": "users.get(userId:_:)",
+    "GET /users/{user_id}/avatar": "users.avatar.get(userId:)",
+    "GET /users/{user_id}/email_aliases": "users.emailAliases.list(userId:)",
+    "GET /users/{user_id}/memberships": "users.memberships.list(userId:_:)",
+    "GET /web_links/{web_link_id}": "webLinks.get(webLinkId:_:)",
+    "GET /web_links/{web_link_id}/trash": "webLinks.trash.get(webLinkId:_:)",
+    "GET /web_links/{web_link_id}?fields=shared_link": "webLinks.getSharedLink(webLinkId:)",
+    "GET /webhooks": "webhooks.get(_:)",
+    "GET /webhooks/{webhook_id}": "webhooks.get(webhookId:)",
+    "GET /workflows": "workflows.get(_:)",
+    "GET /zip_downloads/{zip_download_id}/content": "zipDownloads.content.get(zipDownloadId:)",
+    "GET /zip_downloads/{zip_download_id}/status": "zipDownloads.status.get(zipDownloadId:)",
+    "OPTIONS /events": "events.options()",
+    "OPTIONS /files/content": "files.content.options(_:)",
+    "PATCH /metadata_taxonomies/{namespace}/{taxonomy_key}": "metadataTaxonomies.update(namespace:taxonomyKey:_:)",
+    "PATCH /metadata_taxonomies/{namespace}/{taxonomy_key}/levels/{level_index}": "metadataTaxonomies.levels.update(namespace:taxonomyKey:levelIndex:_:)",
+    "PATCH /metadata_taxonomies/{namespace}/{taxonomy_key}/nodes/{node_id}": "metadataTaxonomies.nodes.update(namespace:taxonomyKey:nodeId:_:)",
+    "POST /ai/ask": "ai.ask.create(_:)",
+    "POST /ai/extract": "ai.extract.create(_:)",
+    "POST /ai/extract_structured": "ai.extractStructured.create(_:)",
+    "POST /ai/text_gen": "ai.textGen.create(_:)",
+    "POST /ai_agents": "aiAgents.create(_:)",
+    "POST /collaboration_whitelist_entries": "collaborationWhitelistEntries.create(_:)",
+    "POST /collaboration_whitelist_exempt_targets": "collaborationWhitelistExemptTargets.create(_:)",
+    "POST /collaborations": "collaborations.create(_:_:)",
+    "POST /comments": "comments.create(_:_:)",
+    "POST /file_requests/{file_request_id}/copy": "fileRequests.copy(fileRequestId:_:)",
+    "POST /files/content": "files.content.upload(_:_:_:)",
+    "POST /files/upload_sessions": "files.uploadSessions.create(_:)",
+    "POST /files/upload_sessions/{upload_session_id}/commit": "files.uploadSessions.commit(uploadSessionId:_:_:)",
+    "POST /files/upload_sessions/{upload_session_id}/plan": "files.uploadSessions.plan(uploadSessionId:_:)",
+    "POST /files/{file_id}": "files.restore(fileId:_:_:)",
+    "POST /files/{file_id}/content": "files.content.uploadVersion(fileId:_:_:_:)",
+    "POST /files/{file_id}/copy": "files.copy(fileId:_:_:)",
+    "POST /files/{file_id}/metadata/global/boxSkillsCards": "files.metadata.global.boxSkillsCards.create(fileId:_:)",
+    "POST /files/{file_id}/metadata/{scope}/{template_key}": "files.metadata.create(fileId:scope:templateKey:_:)",
+    "POST /files/{file_id}/upload_sessions": "files.uploadSessionsFileId(fileId:_:)",
+    "POST /files/{file_id}/versions/current": "files.versions.current.create(fileId:_:_:)",
+    "POST /folder_locks": "folderLocks.create(_:)",
+    "POST /folders": "folders.create(_:_:)",
+    "POST /folders/{folder_id}": "folders.restore(folderId:_:_:)",
+    "POST /folders/{folder_id}/copy": "folders.copy(folderId:_:_:)",
+    "POST /folders/{folder_id}/metadata/{scope}/{template_key}": "folders.metadata.create(folderId:scope:templateKey:_:)",
+    "POST /group_memberships": "groupMemberships.create(_:_:)",
+    "POST /groups": "groups.create(_:_:)",
+    "POST /groups/terminate_sessions": "groups.terminateSessions.create(_:)",
+    "POST /integration_mappings/slack": "integrationMappings.slack.create(_:)",
+    "POST /integration_mappings/teams": "integrationMappings.teams.create(_:)",
+    "POST /invites": "invites.create(_:_:)",
+    "POST /legal_hold_policies": "legalHoldPolicies.create(_:)",
+    "POST /legal_hold_policy_assignments": "legalHoldPolicyAssignments.create(_:)",
+    "POST /metadata_cascade_policies": "metadataCascadePolicies.create(_:)",
+    "POST /metadata_cascade_policies/{metadata_cascade_policy_id}/apply": "metadataCascadePolicies.apply(metadataCascadePolicyId:_:)",
+    "POST /metadata_queries/execute_read": "metadataQueries.executeRead.create(_:)",
+    "POST /metadata_taxonomies": "metadataTaxonomies.create(_:)",
+    "POST /metadata_taxonomies/{namespace}/{taxonomy_key}/levels": "metadataTaxonomies.levels.create(namespace:taxonomyKey:_:)",
+    "POST /metadata_taxonomies/{namespace}/{taxonomy_key}/levels:append": "metadataTaxonomies.levelsAppend(namespace:taxonomyKey:_:)",
+    "POST /metadata_taxonomies/{namespace}/{taxonomy_key}/levels:trim": "metadataTaxonomies.levelsTrim(namespace:taxonomyKey:)",
+    "POST /metadata_taxonomies/{namespace}/{taxonomy_key}/nodes": "metadataTaxonomies.nodes.create(namespace:taxonomyKey:_:)",
+    "POST /metadata_templates/schema": "metadataTemplates.schema.create(_:)",
+    "POST /oauth2/revoke": "oauth2.revoke.create(_:)",
+    "POST /oauth2/token": "oauth2.token.create(_:)",
+    "POST /retention_policies": "retentionPolicies.create(_:)",
+    "POST /retention_policy_assignments": "retentionPolicyAssignments.create(_:)",
+    "POST /shield_information_barrier_reports": "shieldInformationBarrierReports.create(_:)",
+    "POST /shield_information_barrier_segment_members": "shieldInformationBarrierSegmentMembers.create(_:)",
+    "POST /shield_information_barrier_segment_restrictions": "shieldInformationBarrierSegmentRestrictions.create(_:)",
+    "POST /shield_information_barrier_segments": "shieldInformationBarrierSegments.create(_:)",
+    "POST /shield_information_barriers": "shieldInformationBarriers.create(_:)",
+    "POST /shield_information_barriers/change_status": "shieldInformationBarriers.changeStatus.create(_:)",
+    "POST /sign_requests": "signRequests.create(_:)",
+    "POST /sign_requests/{sign_request_id}/cancel": "signRequests.cancel(signRequestId:_:)",
+    "POST /sign_requests/{sign_request_id}/resend": "signRequests.resend(signRequestId:)",
+    "POST /storage_policy_assignments": "storagePolicyAssignments.create(_:)",
+    "POST /task_assignments": "taskAssignments.create(_:)",
+    "POST /tasks": "tasks.create(_:)",
+    "POST /terms_of_service_user_statuses": "termsOfServiceUserStatuses.create(_:)",
+    "POST /terms_of_services": "termsOfServices.create(_:)",
+    "POST /users": "users.create(_:_:)",
+    "POST /users/terminate_sessions": "users.terminateSessions.create(_:)",
+    "POST /users/{user_id}/avatar": "users.avatar.create(userId:_:)",
+    "POST /users/{user_id}/email_aliases": "users.emailAliases.create(userId:_:)",
+    "POST /web_links": "webLinks.create(_:)",
+    "POST /web_links/{web_link_id}": "webLinks.restore(webLinkId:_:_:)",
+    "POST /webhooks": "webhooks.create(_:)",
+    "POST /workflows/{workflow_id}/start": "workflows.start(workflowId:_:)",
+    "POST /zip_downloads": "zipDownloads.create(_:)",
+    "PUT /ai_agents/{agent_id}": "aiAgents.update(agentId:_:)",
+    "PUT /collaborations/{collaboration_id}": "collaborations.update(collaborationId:_:)",
+    "PUT /comments/{comment_id}": "comments.update(commentId:_:_:)",
+    "PUT /file_requests/{file_request_id}": "fileRequests.update(fileRequestId:_:_:)",
+    "PUT /files/upload_sessions/{upload_session_id}": "files.uploadSessions.uploadPart(uploadSessionId:_:_:)",
+    "PUT /files/{file_id}": "files.update(fileId:_:_:_:)",
+    "PUT /files/{file_id}/metadata/global/boxSkillsCards": "files.metadata.global.boxSkillsCards.update(fileId:_:)",
+    "PUT /files/{file_id}/metadata/{scope}/{template_key}": "files.metadata.update(fileId:scope:templateKey:_:)",
+    "PUT /files/{file_id}/versions/{file_version_id}": "files.versions.update(fileId:fileVersionId:_:)",
+    "PUT /files/{file_id}/watermark": "files.watermark.update(fileId:_:)",
+    "PUT /files/{file_id}?fields=shared_link": "files.updateSharedLink(fileId:_:)",
+    "PUT /folders/{folder_id}": "folders.update(folderId:_:_:_:)",
+    "PUT /folders/{folder_id}/metadata/{scope}/{template_key}": "folders.metadata.update(folderId:scope:templateKey:_:)",
+    "PUT /folders/{folder_id}/watermark": "folders.watermark.update(folderId:_:)",
+    "PUT /folders/{folder_id}?fields=shared_link": "folders.updateSharedLink(folderId:_:)",
+    "PUT /group_memberships/{group_membership_id}": "groupMemberships.update(groupMembershipId:_:_:)",
+    "PUT /groups/{group_id}": "groups.update(groupId:_:_:)",
+    "PUT /integration_mappings/slack/{integration_mapping_id}": "integrationMappings.slack.update(integrationMappingId:_:)",
+    "PUT /integration_mappings/teams/{integration_mapping_id}": "integrationMappings.teams.update(integrationMappingId:_:)",
+    "PUT /legal_hold_policies/{legal_hold_policy_id}": "legalHoldPolicies.update(legalHoldPolicyId:_:)",
+    "PUT /metadata_templates/{scope}/{template_key}/schema": "metadataTemplates.schema.update(scope:templateKey:_:)",
+    "PUT /retention_policies/{retention_policy_id}": "retentionPolicies.update(retentionPolicyId:_:)",
+    "PUT /shield_information_barrier_segments/{shield_information_barrier_segment_id}": "shieldInformationBarrierSegments.update(shieldInformationBarrierSegmentId:_:)",
+    "PUT /skill_invocations/{skill_id}": "skillInvocations.update(skillId:_:)",
+    "PUT /storage_policy_assignments/{storage_policy_assignment_id}": "storagePolicyAssignments.update(storagePolicyAssignmentId:_:)",
+    "PUT /task_assignments/{task_assignment_id}": "taskAssignments.update(taskAssignmentId:_:)",
+    "PUT /tasks/{task_id}": "tasks.update(taskId:_:)",
+    "PUT /terms_of_service_user_statuses/{terms_of_service_user_status_id}": "termsOfServiceUserStatuses.update(termsOfServiceUserStatusId:_:)",
+    "PUT /terms_of_services/{terms_of_service_id}": "termsOfServices.update(termsOfServiceId:_:)",
+    "PUT /users/{user_id}": "users.update(userId:_:_:)",
+    "PUT /users/{user_id}/folders/{folder_id}": "users.folders.update(userId:folderId:_:_:)",
+    "PUT /web_links/{web_link_id}": "webLinks.update(webLinkId:_:)",
+    "PUT /web_links/{web_link_id}?fields=shared_link": "webLinks.updateSharedLink(webLinkId:_:)",
+    "PUT /webhooks/{webhook_id}": "webhooks.update(webhookId:_:)"
+  },
+  "types": {
+    "AccessToken": "AccessToken",
+    "AiAgent": "AiAgent",
+    "AiAgentAllowedEntity": "AiAgentAllowedEntity",
+    "AiAgentAsk": "AiAgentAsk",
+    "AiAgentBasicGenTool": "AiAgentBasicGenTool",
+    "AiAgentBasicTextTool": "AiAgentBasicTextTool",
+    "AiAgentExtract": "AiAgentExtract",
+    "AiAgentExtractStructured": "AiAgentExtractStructured",
+    "AiAgentInfo": "AiAgentInfo",
+    "AiAgentLongTextTool": "AiAgentLongTextTool",
+    "AiAgentReference": "AiAgentReference",
+    "AiAgentSpreadsheetTool": "AiAgentSpreadsheetTool",
+    "AiAgentTextGen": "AiAgentTextGen",
+    "AiCitation": "AiCitation",
+    "AiDialogueHistory": "AiDialogueHistory",
+    "AiExtractFieldOption": "AiExtractFieldOption",
+    "AiExtractStructuredResponse": "AiExtractStructuredResponse",
+    "AiExtractSubField": "AiExtractSubField",
+    "AiItem--Base": "AiItemBase",
+    "AiItemAsk": "AiItemAsk",
+    "AiLlmEndpointParams": "AiLlmEndpointParams",
+    "AiLlmEndpointParamsAWS": "AiLlmEndpointParamsAWS",
+    "AiLlmEndpointParamsGoogle": "AiLlmEndpointParamsGoogle",
+    "AiLlmEndpointParamsIBM": "AiLlmEndpointParamsIBM",
+    "AiLlmEndpointParamsOpenAi": "AiLlmEndpointParamsOpenAi",
+    "AiMultipleAgentResponse": "AiMultipleAgentResponse",
+    "AiOptionsRules": "AiOptionsRules",
+    "AiResponse": "AiResponse",
+    "AiResponse--Full": "AiResponseFull",
+    "AiSingleAgentResponse--Full": "AiSingleAgentResponseFull",
+    "AiStudioAgentAsk": "AiStudioAgentAsk",
+    "AiStudioAgentAskResponse": "AiStudioAgentAskResponse",
+    "AiStudioAgentBasicGenTool": "AiStudioAgentBasicGenTool",
+    "AiStudioAgentBasicGenToolResponse": "AiStudioAgentBasicGenToolResponse",
+    "AiStudioAgentBasicTextTool": "AiStudioAgentBasicTextTool",
+    "AiStudioAgentBasicTextToolResponse": "AiStudioAgentBasicTextToolResponse",
+    "AiStudioAgentExtract": "AiStudioAgentExtract",
+    "AiStudioAgentExtractResponse": "AiStudioAgentExtractResponse",
+    "AiStudioAgentLongTextTool": "AiStudioAgentLongTextTool",
+    "AiStudioAgentLongTextToolResponse": "AiStudioAgentLongTextToolResponse",
+    "AiStudioAgentSpreadsheetTool": "AiStudioAgentSpreadsheetTool",
+    "AiStudioAgentSpreadsheetToolResponse": "AiStudioAgentSpreadsheetToolResponse",
+    "AiStudioAgentTextGen": "AiStudioAgentTextGen",
+    "AiStudioAgentTextGenResponse": "AiStudioAgentTextGenResponse",
+    "AiTaxonomyFileReference": "AiTaxonomyFileReference",
+    "AiTaxonomyReference": "AiTaxonomyReference",
+    "AiTaxonomySource": "AiTaxonomySource",
+    "AppItem": "AppItem",
+    "AppItemAssociatedItem": "AppItemAssociatedItem",
+    "AppItemAssociation": "AppItemAssociation",
+    "AppItemAssociations": "AppItemAssociations",
+    "AppItemEventSource": "AppItemEventSource",
+    "Collaboration": "Collaboration",
+    "CollaborationAccessGrantee": "CollaborationAccessGrantee",
+    "CollaborationAllowlistEntries": "CollaborationAllowlistEntries",
+    "CollaborationAllowlistEntry": "CollaborationAllowlistEntry",
+    "CollaborationAllowlistExemptTarget": "CollaborationAllowlistExemptTarget",
+    "CollaborationAllowlistExemptTargets": "CollaborationAllowlistExemptTargets",
+    "Collaborations": "Collaborations",
+    "CollaborationsOffsetPaginated": "CollaborationsOffsetPaginated",
+    "Collection": "Collection",
+    "Collections": "Collections",
+    "Comment--Full": "CommentFull",
+    "Comments": "Comments",
+    "DevicePinner": "DevicePinner",
+    "DevicePinners": "DevicePinners",
+    "EmailAlias": "EmailAlias",
+    "EmailAliases": "EmailAliases",
+    "Enterprise--Base": "EnterpriseBase",
+    "Event": "Event",
+    "EventSource": "EventSource",
+    "Events": "Events",
+    "File": "File",
+    "File--Base": "FileBase",
+    "File--Full": "FileFull",
+    "File--Mini": "FileMini",
+    "FileRequest": "FileRequest",
+    "FileVersion": "FileVersion",
+    "FileVersion--Full": "FileVersionFull",
+    "FileVersionLegalHold": "FileVersionLegalHold",
+    "FileVersionLegalHolds": "FileVersionLegalHolds",
+    "FileVersionRetention": "FileVersionRetention",
+    "FileVersionRetentions": "FileVersionRetentions",
+    "FileVersions": "FileVersions",
+    "FileVersionsOnHold": "FileVersionsOnHold",
+    "Files": "Files",
+    "FilesOnHold": "FilesOnHold",
+    "FilesUnderRetention": "FilesUnderRetention",
+    "Folder": "Folder",
+    "Folder--Base": "FolderBase",
+    "Folder--Full": "FolderFull",
+    "Folder--Mini": "FolderMini",
+    "FolderLock": "FolderLock",
+    "FolderLocks": "FolderLocks",
+    "Group--Base": "GroupBase",
+    "Group--Full": "GroupFull",
+    "Group--Mini": "GroupMini",
+    "GroupMembership": "GroupMembership",
+    "GroupMemberships": "GroupMemberships",
+    "Groups": "Groups",
+    "IntegrationMapping": "IntegrationMapping",
+    "IntegrationMappingBoxItemSlack": "IntegrationMappingBoxItemSlack",
+    "IntegrationMappingPartnerItemSlack": "IntegrationMappingPartnerItemSlack",
+    "IntegrationMappingPartnerItemTeams": "IntegrationMappingPartnerItemTeams",
+    "IntegrationMappingPartnerItemTeamsCreateRequest": "IntegrationMappingPartnerItemTeamsCreateRequest",
+    "IntegrationMappingSlackOptions": "IntegrationMappingSlackOptions",
+    "IntegrationMappingTeams": "IntegrationMappingTeams",
+    "IntegrationMappings": "IntegrationMappings",
+    "IntegrationMappingsTeams": "IntegrationMappingsTeams",
+    "Invite": "Invite",
+    "Item": "Item",
+    "Items": "Items",
+    "ItemsOffsetPaginated": "ItemsOffsetPaginated",
+    "KeywordSkillCard": "KeywordSkillCard",
+    "LegalHoldPolicies": "LegalHoldPolicies",
+    "LegalHoldPolicy": "LegalHoldPolicy",
+    "LegalHoldPolicyAssignment": "LegalHoldPolicyAssignment",
+    "LegalHoldPolicyAssignmentFilterField": "LegalHoldPolicyAssignmentFilterField",
+    "LegalHoldPolicyAssignments": "LegalHoldPolicyAssignments",
+    "Metadata": "Metadata",
+    "Metadata--Full": "MetadataFull",
+    "MetadataCascadePolicies": "MetadataCascadePolicies",
+    "MetadataCascadePolicy": "MetadataCascadePolicy",
+    "MetadataFieldFilterDateRange (Form)": "MetadataFieldFilterDateRangeForm",
+    "MetadataFieldFilterFloatRange (Form)": "MetadataFieldFilterFloatRangeForm",
+    "MetadataFilter (Form)": "MetadataFilterForm",
+    "MetadataInstanceValue": "MetadataInstanceValue",
+    "MetadataQueryResultItem": "MetadataQueryResultItem",
+    "MetadataQueryResults": "MetadataQueryResults",
+    "MetadataTaxonomies": "MetadataTaxonomies",
+    "MetadataTaxonomy": "MetadataTaxonomy",
+    "MetadataTaxonomyAncestor": "MetadataTaxonomyAncestor",
+    "MetadataTaxonomyLevel": "MetadataTaxonomyLevel",
+    "MetadataTaxonomyLevels": "MetadataTaxonomyLevels",
+    "MetadataTaxonomyNode": "MetadataTaxonomyNode",
+    "MetadataTaxonomyNodes": "MetadataTaxonomyNodes",
+    "MetadataTemplate": "MetadataTemplate",
+    "MetadataTemplates": "MetadataTemplates",
+    "Metadatas": "Metadatas",
+    "Outcome": "Outcome",
+    "RealtimeServer": "RealtimeServer",
+    "RealtimeServers": "RealtimeServers",
+    "RecentItem": "RecentItem",
+    "RecentItems": "RecentItems",
+    "Resource": "Resource",
+    "ResourceScope": "ResourceScope",
+    "RetentionPolicies": "RetentionPolicies",
+    "RetentionPolicy": "RetentionPolicy",
+    "RetentionPolicyAssignment": "RetentionPolicyAssignment",
+    "RetentionPolicyAssignments": "RetentionPolicyAssignments",
+    "RetentionPolicyMaxExtensionLengthRequest": "RetentionPolicyMaxExtensionLengthRequest",
+    "RetentionPolicyMaxExtensionLengthResponse": "RetentionPolicyMaxExtensionLengthResponse",
+    "SearchResultItem": "SearchResultItem",
+    "SearchResultWithSharedLink": "SearchResultWithSharedLink",
+    "SearchResults": "SearchResults",
+    "SearchResultsResponse": "SearchResultsResponse",
+    "SearchResultsWithSharedLinks": "SearchResultsWithSharedLinks",
+    "SessionTerminationMessage": "SessionTerminationMessage",
+    "SharedLinkOtpAllowlistEntry": "SharedLinkOtpAllowlistEntry",
+    "SharedLinkOtpAllowlistEntryWritable": "SharedLinkOtpAllowlistEntryWritable",
+    "SharedLinkOtpWritableAllowlist": "SharedLinkOtpWritableAllowlist",
+    "SharedLinkOtpWritableNone": "SharedLinkOtpWritableNone",
+    "SharedLinkOtpWritableOpen": "SharedLinkOtpWritableOpen",
+    "ShieldInformationBarrier": "ShieldInformationBarrier",
+    "ShieldInformationBarrier--Base": "ShieldInformationBarrierBase",
+    "ShieldInformationBarrierReference": "ShieldInformationBarrierReference",
+    "ShieldInformationBarrierReport": "ShieldInformationBarrierReport",
+    "ShieldInformationBarrierReportDetails": "ShieldInformationBarrierReportDetails",
+    "ShieldInformationBarrierReports": "ShieldInformationBarrierReports",
+    "ShieldInformationBarrierSegment": "ShieldInformationBarrierSegment",
+    "ShieldInformationBarrierSegmentMember": "ShieldInformationBarrierSegmentMember",
+    "ShieldInformationBarrierSegmentMembers": "ShieldInformationBarrierSegmentMembers",
+    "ShieldInformationBarrierSegmentRestriction": "ShieldInformationBarrierSegmentRestriction",
+    "ShieldInformationBarrierSegmentRestrictions": "ShieldInformationBarrierSegmentRestrictions",
+    "ShieldInformationBarrierSegments": "ShieldInformationBarrierSegments",
+    "ShieldInformationBarriers": "ShieldInformationBarriers",
+    "SignRequest": "SignRequest",
+    "SignRequestCreateSigner": "SignRequestCreateSigner",
+    "SignRequestPrefillTag": "SignRequestPrefillTag",
+    "SignRequestSigner": "SignRequestSigner",
+    "SignRequestSignerAttachment": "SignRequestSignerAttachment",
+    "SignRequestSignerInput": "SignRequestSignerInput",
+    "SignRequestSignerInputCustomValidation": "SignRequestSignerInputCustomValidation",
+    "SignRequestSignerInputDateAsiaValidation": "SignRequestSignerInputDateAsiaValidation",
+    "SignRequestSignerInputDateEUValidation": "SignRequestSignerInputDateEUValidation",
+    "SignRequestSignerInputDateISOValidation": "SignRequestSignerInputDateISOValidation",
+    "SignRequestSignerInputDateUSValidation": "SignRequestSignerInputDateUSValidation",
+    "SignRequestSignerInputEmailValidation": "SignRequestSignerInputEmailValidation",
+    "SignRequestSignerInputNumberWithCommaValidation": "SignRequestSignerInputNumberWithCommaValidation",
+    "SignRequestSignerInputNumberWithPeriodValidation": "SignRequestSignerInputNumberWithPeriodValidation",
+    "SignRequestSignerInputSSNValidation": "SignRequestSignerInputSSNValidation",
+    "SignRequestSignerInputValidation": "SignRequestSignerInputValidation",
+    "SignRequestSignerInputZIP4Validation": "SignRequestSignerInputZIP4Validation",
+    "SignRequestSignerInputZIPJPValidation": "SignRequestSignerInputZIPJPValidation",
+    "SignRequestSignerInputZIPValidation": "SignRequestSignerInputZIPValidation",
+    "SignRequestSignerVerificationMethod": "SignRequestSignerVerificationMethod",
+    "SignRequestSignerVerificationMethodCacPiv": "SignRequestSignerVerificationMethodCacPiv",
+    "SignRequestSignerVerificationMethodLogin": "SignRequestSignerVerificationMethodLogin",
+    "SignRequestSignerVerificationMethodPhoneSMS": "SignRequestSignerVerificationMethodPhoneSMS",
+    "SignRequests": "SignRequests",
+    "SignTemplate": "SignTemplate",
+    "SignTemplates": "SignTemplates",
+    "SkillCard": "SkillCard",
+    "SkillCardsMetadata": "SkillCardsMetadata",
+    "StatusSkillCard": "StatusSkillCard",
+    "StoragePolicies": "StoragePolicies",
+    "StoragePolicy": "StoragePolicy",
+    "StoragePolicyAssignment": "StoragePolicyAssignment",
+    "StoragePolicyAssignments": "StoragePolicyAssignments",
+    "Task": "Task",
+    "TaskAssignment": "TaskAssignment",
+    "TaskAssignments": "TaskAssignments",
+    "Tasks": "Tasks",
+    "TemplateSigner": "TemplateSigner",
+    "TemplateSignerInput": "TemplateSignerInput",
+    "TemplateSignerVerificationMethod": "TemplateSignerVerificationMethod",
+    "TemplateSignerVerificationMethodCacPiv": "TemplateSignerVerificationMethodCacPiv",
+    "TemplateSignerVerificationMethodLogin": "TemplateSignerVerificationMethodLogin",
+    "TemplateSignerVerificationMethodPhoneSMS": "TemplateSignerVerificationMethodPhoneSMS",
+    "TermsOfService": "TermsOfService",
+    "TermsOfServiceUserStatus": "TermsOfServiceUserStatus",
+    "TermsOfServiceUserStatuses": "TermsOfServiceUserStatuses",
+    "TermsOfServices": "TermsOfServices",
+    "TimelineSkillCard": "TimelineSkillCard",
+    "TrackingCode": "TrackingCode",
+    "TranscriptSkillCard": "TranscriptSkillCard",
+    "TrashFile": "TrashFile",
+    "TrashFileRestored": "TrashFileRestored",
+    "TrashFolder": "TrashFolder",
+    "TrashFolderRestored": "TrashFolderRestored",
+    "TrashWebLink": "TrashWebLink",
+    "TrashWebLinkRestored": "TrashWebLinkRestored",
+    "UploadPart": "UploadPart",
+    "UploadPartPlan": "UploadPartPlan",
+    "UploadPartPlanHit": "UploadPartPlanHit",
+    "UploadParts": "UploadParts",
+    "UploadSession": "UploadSession",
+    "UploadSessionPlanResponse": "UploadSessionPlanResponse",
+    "UploadUrl": "UploadUrl",
+    "UploadedPart": "UploadedPart",
+    "User": "User",
+    "User--Base": "UserBase",
+    "User--Collaborations": "UserCollaborations",
+    "User--Full": "UserFull",
+    "User--Mini": "UserMini",
+    "UserAvatar": "UserAvatar",
+    "UserIntegrationMappings": "UserIntegrationMappings",
+    "Users": "Users",
+    "Watermark": "Watermark",
+    "WebLink": "WebLink",
+    "WebLink--Base": "WebLinkBase",
+    "WebLink--Mini": "WebLinkMini",
+    "Webhook": "Webhook",
+    "Webhook--Mini": "WebhookMini",
+    "Webhooks": "Webhooks",
+    "Workflow": "Workflow",
+    "Workflows": "Workflows",
+    "ZipDownload": "ZipDownload",
+    "ZipDownloadStatus": "ZipDownloadStatus"
+  }
+}

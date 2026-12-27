@@ -1,0 +1,1813 @@
+{
+  "namespace": "Box",
+  "corrections": {
+    "paths": {
+      "/files/upload_sessions/{upload_session_id}": {
+        "get": {
+          "servers": [
+            {
+              "url": "https://upload.box.com/api/2.0"
+            }
+          ]
+        },
+        "put": {
+          "servers": [
+            {
+              "url": "https://upload.box.com/api/2.0"
+            }
+          ]
+        },
+        "delete": {
+          "servers": [
+            {
+              "url": "https://upload.box.com/api/2.0"
+            }
+          ]
+        }
+      },
+      "/files/upload_sessions/{upload_session_id}/parts": {
+        "get": {
+          "servers": [
+            {
+              "url": "https://upload.box.com/api/2.0"
+            }
+          ]
+        }
+      },
+      "/files/upload_sessions/{upload_session_id}/plan": {
+        "post": {
+          "servers": [
+            {
+              "url": "https://upload.box.com/api/2.0"
+            }
+          ]
+        }
+      },
+      "/files/upload_sessions/{upload_session_id}/commit": {
+        "post": {
+          "servers": [
+            {
+              "url": "https://upload.box.com/api/2.0"
+            }
+          ]
+        }
+      },
+      "/files/{file_id}#get_shared_link": null,
+      "/files/{file_id}#add_shared_link": null,
+      "/files/{file_id}#update_shared_link": null,
+      "/files/{file_id}#remove_shared_link": null,
+      "/files/{file_id}?fields=shared_link": {
+        "get": {
+          "operationId": "get_files_id#get_shared_link",
+          "summary": "Get shared link for file",
+          "description": "Gets the information for a shared link on a file.",
+          "parameters": [
+            {
+              "name": "file_id",
+              "in": "path",
+              "description": "The unique identifier that represents a file.\n\nThe ID for any file can be determined\nby visiting a file in the web application\nand copying the ID from the URL. For example,\nfor the URL `https://*.app.box.com/files/123`\nthe `file_id` is `123`.",
+              "required": true,
+              "schema": {
+                "type": "string"
+              },
+              "example": "12345"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Returns the base representation of a file with the\nadditional shared link information.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/File--Full"
+                  },
+                  "examples": {
+                    "default": {
+                      "value": {
+                        "id": "12345",
+                        "type": "file",
+                        "etag": "1",
+                        "shared_link": {
+                          "url": "https://app.box.com/s/kwio6b4ovt1264rnfbyqo1",
+                          "download_url": "https://app.box.com/shared/static/kwio6b4ovt1264rnfbyqo1.pdf",
+                          "vanity_url": null,
+                          "vanity_name": null,
+                          "effective_access": "open",
+                          "effective_permission": "can_download",
+                          "is_password_enabled": false,
+                          "unshared_at": "2020-09-21T10:34:41-07:00",
+                          "download_count": 0,
+                          "preview_count": 0,
+                          "access": "open",
+                          "permissions": {
+                            "can_preview": true,
+                            "can_download": true,
+                            "can_edit": true
+                          },
+                          "one_time_passcode": {
+                            "mode": "none"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "401": {
+              "description": "Returned when the access token provided in the `Authorization` header\nis not recognized or not provided.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ClientError"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Returned if the file is not found, or the user does not\nhave access to the file.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ClientError"
+                  }
+                }
+              }
+            },
+            "405": {
+              "description": "Returned if the `file_id` is not in a recognized format.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ClientError"
+                  }
+                }
+              }
+            },
+            "default": {
+              "description": "An unexpected client error.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ClientError"
+                  }
+                }
+              }
+            }
+          },
+          "x-box-tag": "shared_links_files",
+          "tags": [
+            "Shared links (Files)"
+          ]
+        },
+        "put": {
+          "operationId": "put_files_id#add_shared_link",
+          "summary": "Add shared link to file",
+          "description": "Adds a shared link to a file.",
+          "parameters": [
+            {
+              "name": "file_id",
+              "in": "path",
+              "description": "The unique identifier that represents a file.\n\nThe ID for any file can be determined\nby visiting a file in the web application\nand copying the ID from the URL. For example,\nfor the URL `https://*.app.box.com/files/123`\nthe `file_id` is `123`.",
+              "required": true,
+              "schema": {
+                "type": "string"
+              },
+              "example": "12345"
+            }
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "shared_link": {
+                      "description": "The settings of the shared link to create or to change; an empty object gives the default settings, and `null` removes the link.",
+                      "type": "object",
+                      "properties": {
+                        "access": {
+                          "description": "The level of access for the shared link. This can be\nrestricted to anyone with the link (`open`), only people\nwithin the company (`company`) and only those who\nhave been invited to the file (`collaborators`).\n\nIf not set, this field defaults to the access level specified\nby the enterprise admin. To create a shared link with this\ndefault setting pass the `shared_link` object with\nno `access` field, for example `{ \"shared_link\": {} }`.\n\nThe `company` access level is only available to paid\naccounts.",
+                          "type": "string",
+                          "example": "open",
+                          "enum": [
+                            "open",
+                            "company",
+                            "collaborators"
+                          ]
+                        },
+                        "password": {
+                          "description": "The password required to access the shared link. Set the\npassword to `null` to remove it.\nPasswords must now be at least eight characters\nlong and include a number, upper case letter, or\na non-numeric or non-alphabetic character.\nA password can only be set when `access` is set to `open`.",
+                          "type": "string",
+                          "example": "do-n8t-use-this-Password",
+                          "nullable": true
+                        },
+                        "vanity_name": {
+                          "description": "Defines a custom vanity name to use in the shared link URL,\nfor example `https://app.box.com/v/my-shared-link`.\n\nCustom URLs should not be used when sharing sensitive content\nas vanity URLs are a lot easier to guess than regular shared\nlinks.",
+                          "type": "string",
+                          "example": "my-shared-link",
+                          "minLength": 12
+                        },
+                        "unshared_at": {
+                          "description": "The timestamp at which this shared link will\nexpire. This field can only be set by\nusers with paid accounts. The value must be greater than the\ncurrent date and time.",
+                          "type": "string",
+                          "format": "date-time",
+                          "example": "2012-12-12T10:53:43-08:00"
+                        },
+                        "permissions": {
+                          "type": "object",
+                          "properties": {
+                            "can_download": {
+                              "description": "If the shared link allows for downloading of files.\nThis can only be set when `access` is set to\n`open` or `company`.",
+                              "type": "boolean",
+                              "example": true
+                            },
+                            "can_preview": {
+                              "description": "If the shared link allows for previewing of files.\nThis value is always `true`. For shared links on folders\nthis also applies to any items in the folder.",
+                              "type": "boolean",
+                              "example": true
+                            },
+                            "can_edit": {
+                              "description": "If the shared link allows for editing of files.\nThis can only be set when `access` is set to\n`open` or `company`.\nThis value can only be `true` is `can_download` is\nalso `true`.",
+                              "type": "boolean",
+                              "example": true
+                            }
+                          }
+                        },
+                        "one_time_passcode": {
+                          "allOf": [
+                            {
+                              "$ref": "#/components/schemas/SharedLinkOtpWritable"
+                            },
+                            {
+                              "description": "One-time-passcode (OTP) settings for the shared link."
+                            }
+                          ]
+                        }
+                      },
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Returns the base representation of a file with a new shared\nlink attached.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/File--Full"
+                  },
+                  "examples": {
+                    "default": {
+                      "value": {
+                        "id": "12345",
+                        "type": "file",
+                        "etag": "1",
+                        "shared_link": {
+                          "url": "https://app.box.com/s/kwio6b4ovt1264rnfbyqo1",
+                          "download_url": "https://app.box.com/shared/static/kwio6b4ovt1264rnfbyqo1.pdf",
+                          "vanity_url": null,
+                          "vanity_name": null,
+                          "effective_access": "open",
+                          "effective_permission": "can_download",
+                          "is_password_enabled": false,
+                          "unshared_at": "2020-09-21T10:34:41-07:00",
+                          "download_count": 0,
+                          "preview_count": 0,
+                          "access": "open",
+                          "permissions": {
+                            "can_preview": true,
+                            "can_download": true,
+                            "can_edit": true
+                          },
+                          "one_time_passcode": {
+                            "mode": "none"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "400": {
+              "description": "Returned when there is an incorrect permission combination.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ClientError"
+                  }
+                }
+              }
+            },
+            "401": {
+              "description": "Returned when the access token provided in the `Authorization` header\nis not recognized or not provided.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ClientError"
+                  }
+                }
+              }
+            },
+            "403": {
+              "description": "Returned if the user does not have all the permissions to complete the\nupdate.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ClientError"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Returned if the file is not found, or the user does not\nhave access to the file.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ClientError"
+                  }
+                }
+              }
+            },
+            "405": {
+              "description": "Returned if the `file_id` is not in a recognized format.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ClientError"
+                  }
+                }
+              }
+            },
+            "412": {
+              "description": "Returns an error when the `If-Match` header does not match\nthe current `etag` value of the file. This indicates that the file\nhas changed since it was last requested.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ClientError"
+                  }
+                }
+              }
+            },
+            "default": {
+              "description": "An unexpected client error.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ClientError"
+                  }
+                }
+              }
+            }
+          },
+          "x-box-tag": "shared_links_files",
+          "tags": [
+            "Shared links (Files)"
+          ]
+        }
+      },
+      "/folders/{folder_id}#get_shared_link": null,
+      "/folders/{folder_id}#add_shared_link": null,
+      "/folders/{folder_id}#update_shared_link": null,
+      "/folders/{folder_id}#remove_shared_link": null,
+      "/folders/{folder_id}?fields=shared_link": {
+        "get": {
+          "operationId": "get_folders_id#get_shared_link",
+          "summary": "Get shared link for folder",
+          "description": "Gets the information for a shared link on a folder.",
+          "parameters": [
+            {
+              "name": "folder_id",
+              "in": "path",
+              "description": "The unique identifier that represent a folder.\n\nThe ID for any folder can be determined\nby visiting this folder in the web application\nand copying the ID from the URL. For example,\nfor the URL `https://*.app.box.com/folder/123`\nthe `folder_id` is `123`.\n\nThe root folder of a Box account is\nalways represented by the ID `0`.",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "nullable": false
+              },
+              "example": "12345"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Returns the base representation of a folder with the\nadditional shared link information.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Folder--Full"
+                  },
+                  "examples": {
+                    "default": {
+                      "value": {
+                        "id": "12345",
+                        "type": "folder",
+                        "etag": "1",
+                        "shared_link": {
+                          "url": "https://app.box.com/s/kwio6b4ovt1264rnfbyqo1",
+                          "download_url": "https://app.box.com/shared/static/kwio6b4ovt1264rnfbyqo1.pdf",
+                          "vanity_url": null,
+                          "vanity_name": null,
+                          "effective_access": "open",
+                          "effective_permission": "can_download",
+                          "is_password_enabled": false,
+                          "unshared_at": "2020-09-21T10:34:41-07:00",
+                          "download_count": 0,
+                          "preview_count": 0,
+                          "access": "open",
+                          "permissions": {
+                            "can_preview": true,
+                            "can_download": true,
+                            "can_edit": false
+                          },
+                          "one_time_passcode": {
+                            "mode": "none"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "401": {
+              "description": "Returned when the access token provided in the `Authorization` header\nis not recognized or not provided.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ClientError"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Returned if the folder is not found, or the user does not\nhave access to the folder.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ClientError"
+                  }
+                }
+              }
+            },
+            "405": {
+              "description": "Returned if the `folder_id` is not in a recognized format.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ClientError"
+                  }
+                }
+              }
+            },
+            "default": {
+              "description": "An unexpected client error.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ClientError"
+                  }
+                }
+              }
+            }
+          },
+          "x-box-tag": "shared_links_folders",
+          "tags": [
+            "Shared links (Folders)"
+          ]
+        },
+        "put": {
+          "operationId": "put_folders_id#add_shared_link",
+          "summary": "Add shared link to folder",
+          "description": "Adds a shared link to a folder.",
+          "parameters": [
+            {
+              "name": "folder_id",
+              "in": "path",
+              "description": "The unique identifier that represent a folder.\n\nThe ID for any folder can be determined\nby visiting this folder in the web application\nand copying the ID from the URL. For example,\nfor the URL `https://*.app.box.com/folder/123`\nthe `folder_id` is `123`.\n\nThe root folder of a Box account is\nalways represented by the ID `0`.",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "nullable": false
+              },
+              "example": "12345"
+            }
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "shared_link": {
+                      "description": "The settings of the shared link to create or to change; an empty object gives the default settings, and `null` removes the link.",
+                      "type": "object",
+                      "properties": {
+                        "access": {
+                          "description": "The level of access for the shared link. This can be\nrestricted to anyone with the link (`open`), only people\nwithin the company (`company`) and only those who\nhave been invited to the folder (`collaborators`).\n\nIf not set, this field defaults to the access level specified\nby the enterprise admin. To create a shared link with this\ndefault setting pass the `shared_link` object with\nno `access` field, for example `{ \"shared_link\": {} }`.\n\nThe `company` access level is only available to paid\naccounts.",
+                          "type": "string",
+                          "example": "open",
+                          "enum": [
+                            "open",
+                            "company",
+                            "collaborators"
+                          ]
+                        },
+                        "password": {
+                          "description": "The password required to access the shared link. Set the\npassword to `null` to remove it.\nPasswords must now be at least eight characters\nlong and include a number, upper case letter, or\na non-numeric or non-alphabetic character.\nA password can only be set when `access` is set to `open`.",
+                          "type": "string",
+                          "example": "do-n8t-use-this-Password",
+                          "nullable": true
+                        },
+                        "vanity_name": {
+                          "description": "Defines a custom vanity name to use in the shared link URL,\nfor example `https://app.box.com/v/my-shared-link`.\n\nCustom URLs should not be used when sharing sensitive content\nas vanity URLs are a lot easier to guess than regular shared\nlinks.",
+                          "type": "string",
+                          "example": "my-shared-link",
+                          "minLength": 12
+                        },
+                        "unshared_at": {
+                          "description": "The timestamp at which this shared link will\nexpire. This field can only be set by\nusers with paid accounts. The value must be greater than the\ncurrent date and time.",
+                          "type": "string",
+                          "format": "date-time",
+                          "example": "2012-12-12T10:53:43-08:00"
+                        },
+                        "permissions": {
+                          "type": "object",
+                          "properties": {
+                            "can_download": {
+                              "description": "If the shared link allows for downloading of files.\nThis can only be set when `access` is set to\n`open` or `company`.",
+                              "type": "boolean",
+                              "example": true
+                            },
+                            "can_preview": {
+                              "description": "If the shared link allows for previewing of files.\nThis value is always `true`. For shared links on folders\nthis also applies to any items in the folder.",
+                              "type": "boolean",
+                              "example": true
+                            },
+                            "can_edit": {
+                              "description": "This value can only be `false` for items\nwith a `type` of `folder`.",
+                              "type": "boolean",
+                              "example": false
+                            }
+                          }
+                        },
+                        "one_time_passcode": {
+                          "allOf": [
+                            {
+                              "$ref": "#/components/schemas/SharedLinkOtpWritable"
+                            },
+                            {
+                              "description": "One-time-passcode (OTP) settings for the shared link."
+                            }
+                          ]
+                        }
+                      },
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Returns the base representation of a folder with a new shared\nlink attached.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Folder--Full"
+                  },
+                  "examples": {
+                    "default": {
+                      "value": {
+                        "id": "12345",
+                        "type": "folder",
+                        "etag": "1",
+                        "shared_link": {
+                          "url": "https://app.box.com/s/kwio6b4ovt1264rnfbyqo1",
+                          "download_url": "https://app.box.com/shared/static/kwio6b4ovt1264rnfbyqo1.pdf",
+                          "vanity_url": null,
+                          "vanity_name": null,
+                          "effective_access": "open",
+                          "effective_permission": "can_download",
+                          "is_password_enabled": false,
+                          "unshared_at": "2020-09-21T10:34:41-07:00",
+                          "download_count": 0,
+                          "preview_count": 0,
+                          "access": "open",
+                          "permissions": {
+                            "can_preview": true,
+                            "can_download": true,
+                            "can_edit": false
+                          },
+                          "one_time_passcode": {
+                            "mode": "none"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "400": {
+              "description": "Returned when there is an incorrect permission combination.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ClientError"
+                  }
+                }
+              }
+            },
+            "401": {
+              "description": "Returned when the access token provided in the `Authorization` header\nis not recognized or not provided.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ClientError"
+                  }
+                }
+              }
+            },
+            "403": {
+              "description": "Returned if the user does not have all the permissions to complete the\nupdate.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ClientError"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Returned if the folder is not found, or the user does not\nhave access to the folder.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ClientError"
+                  }
+                }
+              }
+            },
+            "405": {
+              "description": "Returned if the `folder_id` is not in a recognized format.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ClientError"
+                  }
+                }
+              }
+            },
+            "412": {
+              "description": "Returns an error when the `If-Match` header does not match\nthe current `etag` value of the folder. This indicates that the folder\nhas changed since it was last requested.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ClientError"
+                  }
+                }
+              }
+            },
+            "default": {
+              "description": "An unexpected client error.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ClientError"
+                  }
+                }
+              }
+            }
+          },
+          "x-box-tag": "shared_links_folders",
+          "tags": [
+            "Shared links (Folders)"
+          ]
+        }
+      },
+      "/web_links/{web_link_id}#get_shared_link": null,
+      "/web_links/{web_link_id}#add_shared_link": null,
+      "/web_links/{web_link_id}#update_shared_link": null,
+      "/web_links/{web_link_id}#remove_shared_link": null,
+      "/web_links/{web_link_id}?fields=shared_link": {
+        "get": {
+          "operationId": "get_web_links_id#get_shared_link",
+          "summary": "Get shared link for web link",
+          "description": "Gets the information for a shared link on a web link.",
+          "parameters": [
+            {
+              "name": "web_link_id",
+              "in": "path",
+              "description": "The ID of the web link.",
+              "required": true,
+              "schema": {
+                "type": "string"
+              },
+              "example": "12345"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Returns the base representation of a web link with the\nadditional shared link information.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/WebLink"
+                  },
+                  "examples": {
+                    "default": {
+                      "value": {
+                        "id": "12345",
+                        "type": "web_link",
+                        "etag": "1",
+                        "shared_link": {
+                          "url": "https://app.box.com/s/kwio6b4ovt1264rnfbyqo1",
+                          "download_url": "https://app.box.com/shared/static/kwio6b4ovt1264rnfbyqo1.pdf",
+                          "vanity_url": null,
+                          "vanity_name": null,
+                          "effective_access": "open",
+                          "effective_permission": "can_download",
+                          "is_password_enabled": false,
+                          "unshared_at": "2020-09-21T10:34:41-07:00",
+                          "download_count": 0,
+                          "preview_count": 0,
+                          "access": "open",
+                          "permissions": {
+                            "can_preview": true,
+                            "can_download": true,
+                            "can_edit": false
+                          },
+                          "one_time_passcode": {
+                            "mode": "none"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "401": {
+              "description": "Returned when the access token provided in the `Authorization` header\nis not recognized or not provided.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ClientError"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Returned if the file is not found, or the user does not\nhave access to the file.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ClientError"
+                  }
+                }
+              }
+            },
+            "405": {
+              "description": "Returned if the `file_id` is not in a recognized format.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ClientError"
+                  }
+                }
+              }
+            },
+            "default": {
+              "description": "An unexpected client error.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ClientError"
+                  }
+                }
+              }
+            }
+          },
+          "x-box-tag": "shared_links_web_links",
+          "tags": [
+            "Shared links (Web Links)"
+          ]
+        },
+        "put": {
+          "operationId": "put_web_links_id#add_shared_link",
+          "summary": "Add shared link to web link",
+          "description": "Adds a shared link to a web link.",
+          "parameters": [
+            {
+              "name": "web_link_id",
+              "in": "path",
+              "description": "The ID of the web link.",
+              "required": true,
+              "schema": {
+                "type": "string"
+              },
+              "example": "12345"
+            }
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "shared_link": {
+                      "description": "The settings of the shared link to create or to change; an empty object gives the default settings, and `null` removes the link.",
+                      "type": "object",
+                      "properties": {
+                        "access": {
+                          "description": "The level of access for the shared link. This can be\nrestricted to anyone with the link (`open`), only people\nwithin the company (`company`) and only those who\nhave been invited to the file (`collaborators`).\n\nIf not set, this field defaults to the access level specified\nby the enterprise admin. To create a shared link with this\ndefault setting pass the `shared_link` object with\nno `access` field, for example `{ \"shared_link\": {} }`.\n\nThe `company` access level is only available to paid\naccounts.",
+                          "type": "string",
+                          "example": "open",
+                          "enum": [
+                            "open",
+                            "company",
+                            "collaborators"
+                          ]
+                        },
+                        "password": {
+                          "description": "The password required to access the shared link. Set the\npassword to `null` to remove it.\nPasswords must now be at least eight characters\nlong and include a number, upper case letter, or\na non-numeric or non-alphabetic character.\nA password can only be set when `access` is set to `open`.",
+                          "type": "string",
+                          "example": "do-n8t-use-this-Password",
+                          "nullable": true
+                        },
+                        "vanity_name": {
+                          "description": "Defines a custom vanity name to use in the shared link URL,\nfor example `https://app.box.com/v/my-shared-link`.\n\nCustom URLs should not be used when sharing sensitive content\nas vanity URLs are a lot easier to guess than regular shared\nlinks.",
+                          "type": "string",
+                          "example": "my-shared-link",
+                          "minLength": 12
+                        },
+                        "unshared_at": {
+                          "description": "The timestamp at which this shared link will\nexpire. This field can only be set by\nusers with paid accounts. The value must be greater than the\ncurrent date and time.",
+                          "type": "string",
+                          "format": "date-time",
+                          "example": "2012-12-12T10:53:43-08:00"
+                        },
+                        "permissions": {
+                          "type": "object",
+                          "properties": {
+                            "can_download": {
+                              "description": "If the shared link allows for downloading of files.\nThis can only be set when `access` is set to\n`open` or `company`.",
+                              "type": "boolean",
+                              "example": true
+                            },
+                            "can_preview": {
+                              "description": "If the shared link allows for previewing of files.\nThis value is always `true`. For shared links on folders\nthis also applies to any items in the folder.",
+                              "type": "boolean",
+                              "example": true
+                            },
+                            "can_edit": {
+                              "description": "This value can only be `true` is `type` is `file`.",
+                              "type": "boolean",
+                              "example": false
+                            }
+                          }
+                        },
+                        "one_time_passcode": {
+                          "allOf": [
+                            {
+                              "$ref": "#/components/schemas/SharedLinkOtpWritable"
+                            },
+                            {
+                              "description": "One-time-passcode (OTP) settings for the shared link."
+                            }
+                          ]
+                        }
+                      },
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Returns the base representation of a web link with a new shared\nlink attached.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/WebLink"
+                  },
+                  "examples": {
+                    "default": {
+                      "value": {
+                        "id": "12345",
+                        "type": "web_link",
+                        "etag": "1",
+                        "shared_link": {
+                          "url": "https://app.box.com/s/kwio6b4ovt1264rnfbyqo1",
+                          "download_url": "https://app.box.com/shared/static/kwio6b4ovt1264rnfbyqo1.pdf",
+                          "vanity_url": null,
+                          "vanity_name": null,
+                          "effective_access": "open",
+                          "effective_permission": "can_download",
+                          "is_password_enabled": false,
+                          "unshared_at": "2020-09-21T10:34:41-07:00",
+                          "download_count": 0,
+                          "preview_count": 0,
+                          "access": "open",
+                          "permissions": {
+                            "can_preview": true,
+                            "can_download": true,
+                            "can_edit": false
+                          },
+                          "one_time_passcode": {
+                            "mode": "none"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "400": {
+              "description": "Returned when there is an incorrect permission combination.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ClientError"
+                  }
+                }
+              }
+            },
+            "401": {
+              "description": "Returned when the access token provided in the `Authorization` header\nis not recognized or not provided.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ClientError"
+                  }
+                }
+              }
+            },
+            "403": {
+              "description": "Returned if the user does not have all the permissions to complete the\nupdate.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ClientError"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Returned if the file is not found, or the user does not\nhave access to the file.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ClientError"
+                  }
+                }
+              }
+            },
+            "405": {
+              "description": "Returned if the `file_id` is not in a recognized format.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ClientError"
+                  }
+                }
+              }
+            },
+            "412": {
+              "description": "Returns an error when the `If-Match` header does not match\nthe current `etag` value of the file. This indicates that the file\nhas changed since it was last requested.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ClientError"
+                  }
+                }
+              }
+            },
+            "default": {
+              "description": "An unexpected client error.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ClientError"
+                  }
+                }
+              }
+            }
+          },
+          "x-box-tag": "shared_links_web_links",
+          "tags": [
+            "Shared links (Web Links)"
+          ]
+        }
+      },
+      "/shared_items": {
+        "get": {
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": null,
+                    "oneOf": [
+                      {
+                        "$ref": "#/components/schemas/File--Full"
+                      },
+                      {
+                        "$ref": "#/components/schemas/Folder--Full"
+                      },
+                      {
+                        "$ref": "#/components/schemas/WebLink"
+                      },
+                      {
+                        "$ref": "#/components/schemas/AppItem"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/shared_items#folders": null,
+      "/shared_items#web_links": null,
+      "/shared_items#app_items": null,
+      "/metadata_templates/schema#classifications": null,
+      "/metadata_templates/enterprise/securityClassification-6VMVochwUWo/schema#add": null,
+      "/metadata_templates/enterprise/securityClassification-6VMVochwUWo/schema#update": null,
+      "/oauth2/token#refresh": null,
+      "/files/{file_id}/thumbnail.{extension}": null,
+      "/files/{file_id}/thumbnail.png": {
+        "get": {
+          "operationId": "get_files_id_thumbnail_id_png",
+          "summary": "Get file thumbnail",
+          "description": "Retrieves a thumbnail, or smaller image representation, of a file.\n\nSizes of `32x32`,`64x64`, `128x128`, and `256x256` can be returned in\nthe `.png` format and sizes of `32x32`, `160x160`, and `320x320`\ncan be returned in the `.jpg` format.\n\nThumbnails can be generated for the image and video file formats listed\n[found on our community site][1].\n\n[1]: https://community.box.com/t5/Migrating-and-Previewing-Content/File-Types-and-Fonts-Supported-in-Box-Content-Preview/ta-p/327",
+          "parameters": [
+            {
+              "name": "file_id",
+              "in": "path",
+              "description": "The unique identifier that represents a file.\n\nThe ID for any file can be determined\nby visiting a file in the web application\nand copying the ID from the URL. For example,\nfor the URL `https://*.app.box.com/files/123`\nthe `file_id` is `123`.",
+              "required": true,
+              "schema": {
+                "type": "string"
+              },
+              "example": "12345"
+            },
+            {
+              "name": "min_height",
+              "in": "query",
+              "description": "The minimum height of the thumbnail.",
+              "schema": {
+                "type": "integer",
+                "maximum": 320,
+                "minimum": 32
+              },
+              "example": 32
+            },
+            {
+              "name": "min_width",
+              "in": "query",
+              "description": "The minimum width of the thumbnail.",
+              "schema": {
+                "type": "integer",
+                "maximum": 320,
+                "minimum": 32
+              },
+              "example": 32
+            },
+            {
+              "name": "max_height",
+              "in": "query",
+              "description": "The maximum height of the thumbnail.",
+              "required": false,
+              "schema": {
+                "type": "integer",
+                "maximum": 320,
+                "minimum": 32
+              },
+              "example": 320
+            },
+            {
+              "name": "max_width",
+              "in": "query",
+              "description": "The maximum width of the thumbnail.",
+              "required": false,
+              "schema": {
+                "type": "integer",
+                "maximum": 320,
+                "minimum": 32
+              },
+              "example": 320
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "When a thumbnail can be created the thumbnail data will be\nreturned in the body of the response.",
+              "content": {
+                "image/jpg": {
+                  "schema": {
+                    "description": "The thumbnail.",
+                    "type": "string",
+                    "format": "binary"
+                  }
+                },
+                "image/png": {
+                  "schema": {
+                    "description": "The thumbnail.",
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            },
+            "202": {
+              "description": "Sometimes generating a thumbnail can take a few seconds. In these\nsituations the API returns a `Location`-header pointing to a\nplaceholder graphic for this file type.\n\nThe placeholder graphic can be used in a user interface until the\nthumbnail generation has completed. The `Retry-After`-header indicates\nwhen to the thumbnail will be ready. At that time, retry this endpoint\nto retrieve the thumbnail.",
+              "headers": {
+                "Retry-After": {
+                  "description": "The time in seconds after which the thumbnail will be available.\n\nYour application  only attempt to get the thumbnail again after\nthis time.",
+                  "schema": {
+                    "type": "integer",
+                    "format": "int64"
+                  }
+                },
+                "Location": {
+                  "description": "A pointer to a placeholder graphic that can be used until the\nthumbnail has been generated.",
+                  "schema": {
+                    "type": "string",
+                    "format": "url"
+                  }
+                }
+              }
+            },
+            "302": {
+              "description": "Returns an error when Box is not able to create a thumbnail for this\nfile type.\n\nInstead, a `Location`-header pointing to a placeholder graphic for\nthis file type will be returned.",
+              "headers": {
+                "Location": {
+                  "description": "A pointer to a placeholder graphic that can be used for this\nfile type.",
+                  "schema": {
+                    "type": "string",
+                    "format": "url"
+                  }
+                }
+              },
+              "x-success": true
+            },
+            "400": {
+              "description": "Returns an error if some of the parameters are missing or\nnot valid.\n\n* `requested_preview_unavailable` - an incorrect dimension was\n  requested. This will happen if the dimension requested is\n  larger or smaller than the available file sizes for the thumbnail\n  format, or when when any of the size constraints contradict\n  each other.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ClientError"
+                  }
+                }
+              }
+            },
+            "403": {
+              "description": "Returned when the access token provided in the `Authorization` header\nis not recognized or not provided.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ClientError"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Returned if the file is not found, or the user does not\nhave access to the file, or for additional reasons.\n\n* `preview_cannot_be_generated` - Box does not support thumbnails\n  for this type of file.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ClientError"
+                  }
+                }
+              }
+            },
+            "default": {
+              "description": "An unexpected client error.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ClientError"
+                  }
+                }
+              }
+            }
+          },
+          "x-box-tag": "files",
+          "tags": [
+            "Files"
+          ]
+        }
+      },
+      "/files/{file_id}/thumbnail.jpg": {
+        "get": {
+          "operationId": "get_files_id_thumbnail_id_jpg",
+          "summary": "Get file thumbnail",
+          "description": "Retrieves a thumbnail, or smaller image representation, of a file.\n\nSizes of `32x32`,`64x64`, `128x128`, and `256x256` can be returned in\nthe `.png` format and sizes of `32x32`, `160x160`, and `320x320`\ncan be returned in the `.jpg` format.\n\nThumbnails can be generated for the image and video file formats listed\n[found on our community site][1].\n\n[1]: https://community.box.com/t5/Migrating-and-Previewing-Content/File-Types-and-Fonts-Supported-in-Box-Content-Preview/ta-p/327",
+          "parameters": [
+            {
+              "name": "file_id",
+              "in": "path",
+              "description": "The unique identifier that represents a file.\n\nThe ID for any file can be determined\nby visiting a file in the web application\nand copying the ID from the URL. For example,\nfor the URL `https://*.app.box.com/files/123`\nthe `file_id` is `123`.",
+              "required": true,
+              "schema": {
+                "type": "string"
+              },
+              "example": "12345"
+            },
+            {
+              "name": "min_height",
+              "in": "query",
+              "description": "The minimum height of the thumbnail.",
+              "schema": {
+                "type": "integer",
+                "maximum": 320,
+                "minimum": 32
+              },
+              "example": 32
+            },
+            {
+              "name": "min_width",
+              "in": "query",
+              "description": "The minimum width of the thumbnail.",
+              "schema": {
+                "type": "integer",
+                "maximum": 320,
+                "minimum": 32
+              },
+              "example": 32
+            },
+            {
+              "name": "max_height",
+              "in": "query",
+              "description": "The maximum height of the thumbnail.",
+              "required": false,
+              "schema": {
+                "type": "integer",
+                "maximum": 320,
+                "minimum": 32
+              },
+              "example": 320
+            },
+            {
+              "name": "max_width",
+              "in": "query",
+              "description": "The maximum width of the thumbnail.",
+              "required": false,
+              "schema": {
+                "type": "integer",
+                "maximum": 320,
+                "minimum": 32
+              },
+              "example": 320
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "When a thumbnail can be created the thumbnail data will be\nreturned in the body of the response.",
+              "content": {
+                "image/jpg": {
+                  "schema": {
+                    "description": "The thumbnail.",
+                    "type": "string",
+                    "format": "binary"
+                  }
+                },
+                "image/png": {
+                  "schema": {
+                    "description": "The thumbnail.",
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            },
+            "202": {
+              "description": "Sometimes generating a thumbnail can take a few seconds. In these\nsituations the API returns a `Location`-header pointing to a\nplaceholder graphic for this file type.\n\nThe placeholder graphic can be used in a user interface until the\nthumbnail generation has completed. The `Retry-After`-header indicates\nwhen to the thumbnail will be ready. At that time, retry this endpoint\nto retrieve the thumbnail.",
+              "headers": {
+                "Retry-After": {
+                  "description": "The time in seconds after which the thumbnail will be available.\n\nYour application  only attempt to get the thumbnail again after\nthis time.",
+                  "schema": {
+                    "type": "integer",
+                    "format": "int64"
+                  }
+                },
+                "Location": {
+                  "description": "A pointer to a placeholder graphic that can be used until the\nthumbnail has been generated.",
+                  "schema": {
+                    "type": "string",
+                    "format": "url"
+                  }
+                }
+              }
+            },
+            "302": {
+              "description": "Returns an error when Box is not able to create a thumbnail for this\nfile type.\n\nInstead, a `Location`-header pointing to a placeholder graphic for\nthis file type will be returned.",
+              "headers": {
+                "Location": {
+                  "description": "A pointer to a placeholder graphic that can be used for this\nfile type.",
+                  "schema": {
+                    "type": "string",
+                    "format": "url"
+                  }
+                }
+              },
+              "x-success": true
+            },
+            "400": {
+              "description": "Returns an error if some of the parameters are missing or\nnot valid.\n\n* `requested_preview_unavailable` - an incorrect dimension was\n  requested. This will happen if the dimension requested is\n  larger or smaller than the available file sizes for the thumbnail\n  format, or when when any of the size constraints contradict\n  each other.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ClientError"
+                  }
+                }
+              }
+            },
+            "403": {
+              "description": "Returned when the access token provided in the `Authorization` header\nis not recognized or not provided.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ClientError"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Returned if the file is not found, or the user does not\nhave access to the file, or for additional reasons.\n\n* `preview_cannot_be_generated` - Box does not support thumbnails\n  for this type of file.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ClientError"
+                  }
+                }
+              }
+            },
+            "default": {
+              "description": "An unexpected client error.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ClientError"
+                  }
+                }
+              }
+            }
+          },
+          "x-box-tag": "files",
+          "tags": [
+            "Files"
+          ]
+        }
+      },
+      "/files/{file_id}/metadata/enterprise/securityClassification-6VMVochwUWo": null,
+      "/folders/{folder_id}/metadata/enterprise/securityClassification-6VMVochwUWo": null,
+      "/metadata_templates/enterprise/securityClassification-6VMVochwUWo/schema": null,
+      "/users/{user_id}/folders/0": null,
+      "/users/{user_id}/folders/{folder_id}": {
+        "put": {
+          "operationId": "put_users_id_folders_0",
+          "summary": "Transfer owned folders",
+          "description": "Move all of the items (files, folders and workflows) owned by a user into\nanother user's account.\n\nOnly the root folder (`0`) can be transferred.\n\nFolders can only be moved across users by users with administrative\npermissions.\n\nAll existing shared links and folder-level collaborations are transferred\nduring the operation. Please note that while collaborations at the individual\nfile-level are transferred during the operation, the collaborations are\ndeleted when the original user is deleted.\n\nIf the user has a large number of items across all folders, the call will\nbe run asynchronously. If the operation is not completed within 10 minutes,\nthe user will receive a 200 OK response, and the operation will continue running.\n\nIf the destination path has a metadata cascade policy attached to any of\nthe parent folders, a metadata cascade operation will be kicked off\nasynchronously.\n\nThere is currently no way to check for when this operation is finished.\n\nThe destination folder's name will be in the format `{User}'s Files and\nFolders`, where `{User}` is the display name of the user.\n\nTo make this API call your application will need to have the \"Read and write\nall files and folders stored in Box\" scope enabled.\n\nPlease make sure the destination user has access to `Relay` or `Relay Lite`,\nand has access to the files and folders involved in the workflows being\ntransferred.\n\nAdmins will receive an email when the operation is completed.",
+          "parameters": [
+            {
+              "name": "user_id",
+              "in": "path",
+              "description": "The ID of the user.",
+              "required": true,
+              "schema": {
+                "type": "string"
+              },
+              "example": "12345"
+            },
+            {
+              "name": "fields",
+              "in": "query",
+              "description": "A comma-separated list of attributes to include in the\nresponse. This can be used to request fields that are\nnot normally returned in a standard response.\n\nBe aware that specifying this parameter will have the\neffect that none of the standard fields are returned in\nthe response unless explicitly specified, instead only\nfields for the mini representation are returned, additional\nto the fields requested.",
+              "required": false,
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "example": [
+                "id",
+                "type",
+                "name"
+              ],
+              "explode": false
+            },
+            {
+              "name": "notify",
+              "in": "query",
+              "description": "Determines if users should receive email notification\nfor the action performed.",
+              "required": false,
+              "schema": {
+                "type": "boolean"
+              },
+              "example": true
+            },
+            {
+              "name": "folder_id",
+              "in": "path",
+              "required": true,
+              "description": "The folder to move, 0 for the root folder.",
+              "schema": {
+                "type": "string"
+              },
+              "example": "0"
+            }
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "owned_by": {
+                      "description": "The user who the folder will be transferred to.",
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "description": "The ID of the user who the folder will be\ntransferred to.",
+                          "type": "string",
+                          "example": "1232234"
+                        }
+                      },
+                      "required": [
+                        "id"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "owned_by"
+                  ]
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Returns the information for the newly created\ndestination folder.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Folder--Full"
+                  }
+                }
+              }
+            },
+            "403": {
+              "description": "Returns an error when folder ownership cannot be\ntransferred to another user.\n\n* `forbidden_by_policy`: Returned if ownership transfer\n is forbidden due to information barrier restrictions.\n* `Cannot transfer files from/to higher privileged accounts`: You can only transfer content to or from managed users or your own account,\n not other co-admins or admins. Admins can transfer content between any users, including co-admins and managed users.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ClientError"
+                  }
+                }
+              }
+            },
+            "default": {
+              "description": "An unexpected client error.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ClientError"
+                  }
+                }
+              }
+            }
+          },
+          "x-box-tag": "transfer",
+          "tags": [
+            "Transfer folders"
+          ]
+        }
+      },
+      "/files/{file_id}/content": {
+        "get": {
+          "responses": {
+            "302": {
+              "x-success": true
+            }
+          }
+        }
+      }
+    },
+    "components": {
+      "schemas": {
+        "Workflow": {
+          "allOf": [
+            {
+              "$ref": "#/components/schemas/Workflow--Mini"
+            },
+            {
+              "properties": {
+                "flows": {
+                  "description": "A list of flows assigned to a workflow.",
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "description": "A step in a Box Relay Workflow. Each flow contains a `Trigger` and\na collection of Outcomes to perform once the conditions of a\n`Trigger` are met.",
+                    "properties": {
+                      "id": {
+                        "description": "The identifier of the flow.",
+                        "type": "string",
+                        "example": "12345"
+                      },
+                      "type": {
+                        "description": "The flow's resource type.",
+                        "type": "string",
+                        "example": "flow",
+                        "enum": [
+                          "flow"
+                        ]
+                      },
+                      "trigger": {
+                        "allOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "description": "The trigger's resource type.",
+                                "type": "string",
+                                "example": "trigger",
+                                "enum": [
+                                  "trigger"
+                                ]
+                              },
+                              "trigger_type": {
+                                "description": "The type of trigger selected for this flow.",
+                                "type": "string",
+                                "example": "WORKFLOW_MANUAL_START",
+                                "enum": [
+                                  "WORKFLOW_MANUAL_START"
+                                ]
+                              },
+                              "scope": {
+                                "description": "List of trigger scopes.",
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "description": "Object that describes where and how a Trigger condition is met.",
+                                  "properties": {
+                                    "type": {
+                                      "description": "The trigger scope's resource type.",
+                                      "type": "string",
+                                      "example": "trigger_scope",
+                                      "enum": [
+                                        "trigger_scope"
+                                      ]
+                                    },
+                                    "ref": {
+                                      "description": "Indicates the path of the condition value to check.",
+                                      "type": "string",
+                                      "example": "/event/source/parameters/folder"
+                                    },
+                                    "object": {
+                                      "description": "The object the `ref` points to.",
+                                      "type": "object",
+                                      "properties": {
+                                        "type": {
+                                          "description": "The type of the object.",
+                                          "type": "string",
+                                          "example": "folder",
+                                          "enum": [
+                                            "folder"
+                                          ]
+                                        },
+                                        "id": {
+                                          "description": "The id of the object.",
+                                          "type": "string",
+                                          "example": "12345"
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "description": "Trigger that initiates flow."
+                          }
+                        ]
+                      },
+                      "outcomes": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "description": "List of outcomes to perform once the conditions of trigger are met.",
+                          "properties": {
+                            "id": {
+                              "description": "The identifier of the outcome.",
+                              "type": "string",
+                              "example": "12345"
+                            },
+                            "type": {
+                              "description": "The outcomes resource type.",
+                              "type": "string",
+                              "example": "outcome",
+                              "enum": [
+                                "outcome"
+                              ]
+                            },
+                            "name": {
+                              "description": "The name of the outcome.",
+                              "type": "string",
+                              "example": "Task Approval Outcome"
+                            },
+                            "action_type": {
+                              "allOf": [
+                                {
+                                  "title": "Action Type",
+                                  "example": "assign_task",
+                                  "type": "string",
+                                  "description": "The type of outcome.",
+                                  "enum": [
+                                    "add_metadata",
+                                    "assign_task",
+                                    "copy_file",
+                                    "copy_folder",
+                                    "create_folder",
+                                    "delete_file",
+                                    "delete_folder",
+                                    "lock_file",
+                                    "move_file",
+                                    "move_folder",
+                                    "remove_watermark_file",
+                                    "rename_folder",
+                                    "restore_folder",
+                                    "share_file",
+                                    "share_folder",
+                                    "unlock_file",
+                                    "upload_file",
+                                    "wait_for_task",
+                                    "watermark_file",
+                                    "go_back_to_step",
+                                    "apply_file_classification",
+                                    "apply_folder_classification",
+                                    "send_notification"
+                                  ]
+                                },
+                                {
+                                  "description": "The type of outcome."
+                                }
+                              ]
+                            },
+                            "if_rejected": {
+                              "description": "If `action_type` is `assign_task` and the task is rejected, returns a\nlist of outcomes to complete.",
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "description": "The identifier of the outcome.",
+                                    "type": "string",
+                                    "example": "12345"
+                                  },
+                                  "type": {
+                                    "description": "The outcomes resource type.",
+                                    "type": "string",
+                                    "example": "outcome",
+                                    "enum": [
+                                      "outcome"
+                                    ]
+                                  },
+                                  "name": {
+                                    "description": "The name of the outcome.",
+                                    "type": "string",
+                                    "example": "Approval Rejection Outcome"
+                                  },
+                                  "action_type": {
+                                    "allOf": [
+                                      {
+                                        "title": "Action Type",
+                                        "example": "assign_task",
+                                        "type": "string",
+                                        "description": "The type of outcome.",
+                                        "enum": [
+                                          "add_metadata",
+                                          "assign_task",
+                                          "copy_file",
+                                          "copy_folder",
+                                          "create_folder",
+                                          "delete_file",
+                                          "delete_folder",
+                                          "lock_file",
+                                          "move_file",
+                                          "move_folder",
+                                          "remove_watermark_file",
+                                          "rename_folder",
+                                          "restore_folder",
+                                          "share_file",
+                                          "share_folder",
+                                          "unlock_file",
+                                          "upload_file",
+                                          "wait_for_task",
+                                          "watermark_file",
+                                          "go_back_to_step",
+                                          "apply_file_classification",
+                                          "apply_folder_classification",
+                                          "send_notification"
+                                        ]
+                                      },
+                                      {
+                                        "description": "The type of outcome."
+                                      }
+                                    ]
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "created_at": {
+                        "description": "When this flow was created.",
+                        "type": "string",
+                        "format": "date-time",
+                        "example": "2012-12-12T10:53:43-08:00"
+                      },
+                      "created_by": {
+                        "allOf": [
+                          {
+                            "$ref": "#/components/schemas/User--Base"
+                          },
+                          {
+                            "description": "The user who created this flow."
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "operations": {
+    "PUT /files/{file_id}": "update",
+    "PUT /files/upload_sessions/{upload_session_id}": "uploadPart",
+    "PUT /files/{file_id}/versions/{file_version_id}": "update",
+    "PUT /files/{file_id}/metadata/{scope}/{template_key}": "update",
+    "PUT /files/{file_id}/metadata/global/boxSkillsCards": "update",
+    "PUT /files/{file_id}/watermark": "update",
+    "PUT /file_requests/{file_request_id}": "update",
+    "PUT /folders/{folder_id}": "update",
+    "PUT /folders/{folder_id}/metadata/{scope}/{template_key}": "update",
+    "PUT /folders/{folder_id}/watermark": "update",
+    "PUT /metadata_templates/{scope}/{template_key}/schema": "update",
+    "PUT /comments/{comment_id}": "update",
+    "PUT /collaborations/{collaboration_id}": "update",
+    "PUT /tasks/{task_id}": "update",
+    "PUT /task_assignments/{task_assignment_id}": "update",
+    "PUT /web_links/{web_link_id}": "update",
+    "PUT /users/{user_id}": "update",
+    "PUT /groups/{group_id}": "update",
+    "PUT /group_memberships/{group_membership_id}": "update",
+    "PUT /webhooks/{webhook_id}": "update",
+    "PUT /skill_invocations/{skill_id}": "update",
+    "PUT /retention_policies/{retention_policy_id}": "update",
+    "PUT /legal_hold_policies/{legal_hold_policy_id}": "update",
+    "PUT /shield_information_barrier_segments/{shield_information_barrier_segment_id}": "update",
+    "PUT /terms_of_services/{terms_of_service_id}": "update",
+    "PUT /terms_of_service_user_statuses/{terms_of_service_user_status_id}": "update",
+    "PUT /storage_policy_assignments/{storage_policy_assignment_id}": "update",
+    "PUT /integration_mappings/slack/{integration_mapping_id}": "update",
+    "PUT /integration_mappings/teams/{integration_mapping_id}": "update",
+    "PUT /ai_agents/{agent_id}": "update",
+    "PUT /users/{user_id}/folders/{folder_id}": "update",
+    "GET /files/{file_id}?fields=shared_link": "getSharedLink",
+    "PUT /files/{file_id}?fields=shared_link": "updateSharedLink",
+    "GET /folders/{folder_id}?fields=shared_link": "getSharedLink",
+    "PUT /folders/{folder_id}?fields=shared_link": "updateSharedLink",
+    "GET /web_links/{web_link_id}?fields=shared_link": "getSharedLink",
+    "PUT /web_links/{web_link_id}?fields=shared_link": "updateSharedLink",
+    "POST /files/{file_id}": "restore",
+    "POST /folders/{folder_id}": "restore",
+    "POST /web_links/{web_link_id}": "restore",
+    "POST /files/{file_id}/metadata/{scope}/{template_key}": "create",
+    "POST /folders/{folder_id}/metadata/{scope}/{template_key}": "create",
+    "POST /files/content": "upload",
+    "POST /files/{file_id}/content": "uploadVersion"
+  },
+  "steps": {
+    "/files/{file_id}/metadata/{scope}/{template_key}": "template",
+    "/folders/{folder_id}/metadata/{scope}/{template_key}": "template",
+    "/metadata_taxonomies/{namespace}/{taxonomy_key}": "taxonomy"
+  }
+}

@@ -26,7 +26,7 @@ extension BoxContracts1.Search.Get: HTTP.Operation {
     public static var route: HTTP.Route<Input> {
         .get
         "2.0/search"
-        HTTP.Query.form(BoxContracts1.Search.Request.GetQuery.self).atLeast(1, "mdfilters") { $0.mdfilters?.count }
+        HTTP.Query.form(BoxContracts1.Search.Request.GetQuery.self).minimum(1, "mdfilters") { $0.mdfilters?.count }
     }
 }
 

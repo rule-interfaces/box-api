@@ -1,6 +1,7 @@
 #if (os(macOS) || os(Linux)) && !DEBUG
     import Benchmark
     import Box_Types_1
+    import Byte
     import Form
     import JSON
     import Testing
@@ -38,7 +39,7 @@
         @Test
         func `Reading a choice written in JSON`() {
             let choice = Box.Alternatives<Bool>(read: { _ in true }, write: { _ in JSON.null })
-            let bytes: [UInt8] = Array("null".utf8)
+            let bytes: [Byte] = "null".utf8.map(Byte.init(bitPattern:))
             Self.record("Box.Alternatives.parse(_:)", expected: 0) {
                 do throws(JSON.Error) {
                     Benchmark.consume(try choice.parse(bytes.span))

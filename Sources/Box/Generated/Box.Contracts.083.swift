@@ -1,19 +1,22 @@
-public import Box_Contracts_2
+import Box_Contracts_1
 public import Box_Types
-public import Box_Types_1
 
-extension Box.Path.Ai {
-    public struct Extract: Sendable {
+extension Box.Path.File {
+    public struct AppItemAssociations: Sendable {
         package let contract: BoxContracts.API
+        package let fileId: String
     }
 }
 
-extension Box.Path.Ai {
-    public var extract: Box.Path.Ai.Extract { .init(contract: contract) }
+extension Box.Path.File {
+    public var appItemAssociations: Box.Path.File.AppItemAssociations { .init(contract: contract, fileId: fileId) }
 }
 
-extension Box.Path.Ai.Extract {
-    public func create(prompt: String, items: [Box.AiItemBase], aiAgent: BoxContracts2.Ai.Extract.Request.Create.AiAgent? = nil) async throws(Box.Failure) -> Box.AiResponse {
-        try await self.contract.ai.extract.create(BoxContracts2.Ai.Extract.Request.Create(prompt: prompt, items: items, aiAgent: aiAgent))
+extension Box.Path.File.AppItemAssociations {
+    public func get(limit: Int64? = nil, marker: String? = nil, applicationType: String? = nil) async throws(Box.Failure) -> Box.AppItemAssociations {
+        try await self.contract.files.appItemAssociations.get(
+            fileId: self.fileId,
+            BoxContracts1.Files.AppItemAssociations.Request.GetQuery(limit: limit, marker: marker, applicationType: applicationType)
+        )
     }
 }

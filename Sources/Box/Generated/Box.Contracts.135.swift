@@ -1,28 +1,28 @@
 public import Box_Contracts_2
 public import Box_Types
-public import Box_Types_1
 
 extension Box.Path {
-    public struct Webhook: Sendable {
+    public struct Skill: Sendable {
         package let contract: BoxContracts.API
-        package let webhookId: String
+        package let skillId: String
     }
 }
 
 extension Box.Path {
-    public func webhook(_ webhookId: String) -> Box.Path.Webhook { .init(contract: contract, webhookId: webhookId) }
+    public func skill(_ skillId: String) -> Box.Path.Skill { .init(contract: contract, skillId: skillId) }
 }
 
-extension Box.Path.Webhook {
-    public func get() async throws(Box.Failure) -> Box.Webhook { try await self.contract.webhooks.get(webhookId: self.webhookId) }
-
+extension Box.Path.Skill {
     public func update(
-        target: BoxContracts2.Webhooks.Request.Update.Target? = nil,
-        address: String? = nil,
-        triggers: [BoxContracts2.Webhooks.Request.Update.Triggers]? = nil
-    ) async throws(Box.Failure) -> Box.Webhook {
-        try await self.contract.webhooks.update(webhookId: self.webhookId, BoxContracts2.Webhooks.Request.Update(target: target, address: address, triggers: triggers))
+        status: BoxContracts2.SkillInvocations.Request.Update.Status,
+        metadata: BoxContracts2.SkillInvocations.Request.Update.Metadata,
+        file: BoxContracts2.SkillInvocations.Request.Update.File,
+        fileVersion: BoxContracts2.SkillInvocations.Request.Update.FileVersion? = nil,
+        usage: BoxContracts2.SkillInvocations.Request.Update.Usage? = nil
+    ) async throws(Box.Failure) {
+        try await self.contract.skillInvocations.update(
+            skillId: self.skillId,
+            BoxContracts2.SkillInvocations.Request.Update(status: status, metadata: metadata, file: file, fileVersion: fileVersion, usage: usage)
+        )
     }
-
-    public func delete() async throws(Box.Failure) { try await self.contract.webhooks.delete(webhookId: self.webhookId) }
 }

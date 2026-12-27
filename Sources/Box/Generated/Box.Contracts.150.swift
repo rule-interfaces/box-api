@@ -2,18 +2,20 @@ import Box_Contracts_2
 public import Box_Types
 
 extension Box.Path {
-    public struct ShieldInformationBarrier: Sendable {
+    public struct ShieldInformationBarrierReport: Sendable {
         package let contract: BoxContracts.API
-        package let shieldInformationBarrierId: String
+        package let shieldInformationBarrierReportId: String
     }
 }
 
 extension Box.Path {
-    public func shieldInformationBarrier(_ shieldInformationBarrierId: String) -> Box.Path.ShieldInformationBarrier {
-        .init(contract: contract, shieldInformationBarrierId: shieldInformationBarrierId)
+    public func shieldInformationBarrierReport(_ shieldInformationBarrierReportId: String) -> Box.Path.ShieldInformationBarrierReport {
+        .init(contract: contract, shieldInformationBarrierReportId: shieldInformationBarrierReportId)
     }
 }
 
-extension Box.Path.ShieldInformationBarrier {
-    public func get() async throws(Box.Failure) -> Box.ShieldInformationBarrier { try await self.contract.shieldInformationBarriers.get(shieldInformationBarrierId: self.shieldInformationBarrierId) }
+extension Box.Path.ShieldInformationBarrierReport {
+    public func get() async throws(Box.Failure) -> Box.ShieldInformationBarrierReport {
+        try await self.contract.shieldInformationBarrierReports.get(shieldInformationBarrierReportId: self.shieldInformationBarrierReportId)
+    }
 }

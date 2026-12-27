@@ -1,23 +1,49 @@
-import Box_Contracts_1
+public import Box_Contracts_1
 public import Box_Types
 public import Box_Types_1
-public import Form
+public import Coder
+public import IETF_RFC_3339
 
-extension Box.Path.Folder {
-    public struct Trash: Sendable {
+extension Box.Path {
+    public struct FileRequest: Sendable {
         package let contract: BoxContracts.API
-        package let folderId: String
+        package let fileRequestId: String
     }
 }
 
-extension Box.Path.Folder {
-    public var trash: Box.Path.Folder.Trash { .init(contract: contract, folderId: folderId) }
+extension Box.Path {
+    public func fileRequest(_ fileRequestId: String) -> Box.Path.FileRequest { .init(contract: contract, fileRequestId: fileRequestId) }
 }
 
-extension Box.Path.Folder.Trash {
-    public func get(fields: Box.Joined<String>? = nil) async throws(Box.Failure) -> Box.TrashFolder {
-        try await self.contract.folders.trash.get(folderId: self.folderId, BoxContracts1.Folders.Trash.Request.GetQuery(fields: fields))
+extension Box.Path.FileRequest {
+    public func get() async throws(Box.Failure) -> Box.FileRequest { try await self.contract.fileRequests.get(fileRequestId: self.fileRequestId) }
+
+    public func update(_ headers: BoxContracts1.FileRequests.Request.UpdateHeaders, _ request: BoxContracts1.FileRequests.Request.Update) async throws(Box.Failure) -> Box.FileRequest {
+        try await self.contract.fileRequests.update(fileRequestId: self.fileRequestId, headers, request)
     }
 
-    public func delete() async throws(Box.Failure) { try await self.contract.folders.trash.delete(folderId: self.folderId) }
+    public func delete() async throws(Box.Failure) { try await self.contract.fileRequests.delete(fileRequestId: self.fileRequestId) }
+
+    public func copy(
+        folder: BoxContracts1.FileRequests.Request.Copy.Folder,
+        title: String? = nil,
+        description: String? = nil,
+        status: BoxContracts1.FileRequests.Request.Copy.Status? = nil,
+        isEmailRequired: Bool? = nil,
+        isDescriptionRequired: Bool? = nil,
+        expiresAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
+    ) async throws(Box.Failure) -> Box.FileRequest {
+        try await self.contract.fileRequests.copy(
+            fileRequestId: self.fileRequestId,
+            BoxContracts1.FileRequests.Request.Copy(
+                folder: folder,
+                title: title,
+                description: description,
+                status: status,
+                isEmailRequired: isEmailRequired,
+                isDescriptionRequired: isDescriptionRequired,
+                expiresAt: expiresAt
+            )
+        )
+    }
 }

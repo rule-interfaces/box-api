@@ -1502,6 +1502,180 @@
             }
           }
         }
+      },
+      "/metadata_templates/{namespace}/{template_key}/fields/{field_key}/options": null,
+      "/metadata_templates/{scope}/{template_key}/fields/{field_key}/options": {
+        "get": {
+          "operationId": "get_metadata_templates_id_id_fields_id_options",
+          "summary": "List metadata template's options for taxonomy field",
+          "description": "Used to retrieve metadata taxonomy nodes which are available for the taxonomy field based \non its configuration and the parameters specified. \nResults are sorted in lexicographic order unless a `query` parameter is passed. \nWith a `query` parameter specified, results are sorted in order of relevance.",
+          "parameters": [
+            {
+              "name": "scope",
+              "in": "path",
+              "description": "The namespace of the metadata taxonomy.",
+              "required": true,
+              "schema": {
+                "type": "string"
+              },
+              "example": "enterprise_123456"
+            },
+            {
+              "name": "template_key",
+              "in": "path",
+              "description": "The name of the metadata template.",
+              "required": true,
+              "schema": {
+                "type": "string"
+              },
+              "example": "properties"
+            },
+            {
+              "name": "field_key",
+              "in": "path",
+              "description": "The key of the metadata taxonomy field in the template.",
+              "required": true,
+              "schema": {
+                "type": "string"
+              },
+              "example": "geography"
+            },
+            {
+              "name": "level",
+              "in": "query",
+              "description": "Filters results by taxonomy level. Multiple values can be provided. \nResults include nodes that match any of the specified values.",
+              "required": false,
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              },
+              "example": [
+                1
+              ]
+            },
+            {
+              "name": "parent",
+              "in": "query",
+              "description": "Node identifier of a direct parent node. Multiple values can be provided. \nResults include nodes that match any of the specified values.",
+              "required": false,
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "example": [
+                "c73a9bf3-f377-4210-9159-3df06a481905"
+              ]
+            },
+            {
+              "name": "ancestor",
+              "in": "query",
+              "description": "Node identifier of any ancestor node. Multiple values can be provided. \nResults include nodes that match any of the specified values.",
+              "required": false,
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "example": [
+                "c73a9bf3-f377-4210-9159-3df06a481905",
+                "bf8b8213-be1f-4011-bd45-533c0713fa0a"
+              ]
+            },
+            {
+              "name": "query",
+              "in": "query",
+              "description": "Query text to search for the taxonomy nodes.",
+              "required": false,
+              "schema": {
+                "type": "string"
+              },
+              "example": "France"
+            },
+            {
+              "name": "include-total-result-count",
+              "in": "query",
+              "description": "When set to `true` this provides the total number of nodes that matched the query. \nThe response will compute counts of up to 10,000 elements. Defaults to `false`.",
+              "required": false,
+              "schema": {
+                "type": "boolean"
+              },
+              "example": true
+            },
+            {
+              "name": "only-selectable-options",
+              "in": "query",
+              "description": "When set to `true`, this only returns valid selectable options for this template\ntaxonomy field. Otherwise, it returns all taxonomy nodes, whether or not they are selectable.\nDefaults to `true`.",
+              "required": false,
+              "schema": {
+                "type": "boolean"
+              },
+              "example": true
+            },
+            {
+              "name": "marker",
+              "in": "query",
+              "description": "Defines the position marker at which to begin returning results. This is\nused when paginating using marker-based pagination.\n\nThis requires `usemarker` to be set to `true`.",
+              "required": false,
+              "schema": {
+                "type": "string"
+              },
+              "example": "JV9IRGZmieiBasejOG9yDCRNgd2ymoZIbjsxbJMjIs3kioVii"
+            },
+            {
+              "name": "limit",
+              "in": "query",
+              "description": "The maximum number of items to return per page.",
+              "required": false,
+              "schema": {
+                "type": "integer",
+                "format": "int64",
+                "maximum": 1000
+              },
+              "example": 1000
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Returns a list of the taxonomy nodes that match the specified parameters.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/MetadataTaxonomyNodes"
+                  }
+                }
+              }
+            },
+            "400": {
+              "description": "Returned when the request parameters are not valid.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ClientError"
+                  }
+                }
+              }
+            },
+            "default": {
+              "description": "An unexpected client error.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ClientError"
+                  }
+                }
+              }
+            }
+          },
+          "x-box-tag": "metadata_taxonomies",
+          "tags": [
+            "Metadata taxonomies"
+          ]
+        }
       }
     },
     "components": {

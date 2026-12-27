@@ -26,12 +26,23 @@
         func `Writing a value as JSON into a form`() {
             let fields = Box.Encoded<Box.UploadPart>.fields
             let value = Box.Encoded(Box.UploadPart(partId: "1"))
-            Self.record("Box.Encoded.Fields.serialize(_:into:)", expected: 1) {
+            Self.record("Box.Encoded.Fields.serialize(_:into:)", expected: 4) {
                 var node = Form.Node.value("")
                 do throws(Form.Error) {
                     try fields.serialize(value, into: &node)
                 } catch {}
                 Benchmark.consume(node)
+            }
+        }
+
+        @Test
+        func `Reading a choice written in JSON`() {
+            let choice = Box.Alternatives<Bool>(read: { _ in true }, write: { _ in JSON.null })
+            let bytes: [UInt8] = Array("null".utf8)
+            Self.record("Box.Alternatives.parse(_:)", expected: 0) {
+                do throws(JSON.Error) {
+                    Benchmark.consume(try choice.parse(bytes.span))
+                } catch {}
             }
         }
     }

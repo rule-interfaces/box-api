@@ -1,18 +1,20 @@
-public import Box_Contracts_2
+import Box_Contracts_1
 public import Box_Types
+public import Form
 
-extension Box.Path {
-    public struct AiAgentDefault: Sendable {
+extension Box.Path.File {
+    public struct Collaborations: Sendable {
         package let contract: BoxContracts.API
+        package let fileId: String
     }
 }
 
-extension Box.Path {
-    public var aiAgentDefault: Box.Path.AiAgentDefault { .init(contract: contract) }
+extension Box.Path.File {
+    public var collaborations: Box.Path.File.Collaborations { .init(contract: contract, fileId: fileId) }
 }
 
-extension Box.Path.AiAgentDefault {
-    public func get(mode: BoxContracts2.AiAgentDefault.Request.GetQuery.Mode, language: String? = nil, model: String? = nil) async throws(Box.Failure) -> Box.AiAgent {
-        try await self.contract.aiAgentDefault.get(BoxContracts2.AiAgentDefault.Request.GetQuery(mode: mode, language: language, model: model))
+extension Box.Path.File.Collaborations {
+    public func get(fields: Box.Joined<String>? = nil, limit: Int64? = nil, marker: String? = nil) async throws(Box.Failure) -> Box.Collaborations {
+        try await self.contract.files.collaborations.get(fileId: self.fileId, BoxContracts1.Files.Collaborations.Request.GetQuery(fields: fields, limit: limit, marker: marker))
     }
 }

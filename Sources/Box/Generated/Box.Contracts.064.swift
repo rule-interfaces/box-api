@@ -3,25 +3,17 @@ public import Box_Types
 public import Box_Types_1
 
 extension Box.Path {
-    public struct TermsOfServices: Sendable {
+    public struct ZipDownloads: Sendable {
         package let contract: BoxContracts.API
     }
 }
 
 extension Box.Path {
-    public var termsOfServices: Box.Path.TermsOfServices { .init(contract: contract) }
+    public var zipDownloads: Box.Path.ZipDownloads { .init(contract: contract) }
 }
 
-extension Box.Path.TermsOfServices {
-    public func list(tosType: BoxContracts2.TermsOfServices.Request.ListQuery.TosType? = nil) async throws(Box.Failure) -> Box.TermsOfServices {
-        try await self.contract.termsOfServices.list(BoxContracts2.TermsOfServices.Request.ListQuery(tosType: tosType))
-    }
-
-    public func create(
-        status: BoxContracts2.TermsOfServices.Request.Create.Status,
-        text: String,
-        tosType: BoxContracts2.TermsOfServices.Request.Create.TosType? = nil
-    ) async throws(Box.Failure) -> Box.TermsOfService {
-        try await self.contract.termsOfServices.create(BoxContracts2.TermsOfServices.Request.Create(status: status, text: text, tosType: tosType))
+extension Box.Path.ZipDownloads {
+    public func create(items: [BoxContracts2.ZipDownloads.Request.Create.Items], downloadFileName: String? = nil) async throws(Box.Failure) -> Box.ZipDownload {
+        try await self.contract.zipDownloads.create(BoxContracts2.ZipDownloads.Request.Create(items: items, downloadFileName: downloadFileName))
     }
 }

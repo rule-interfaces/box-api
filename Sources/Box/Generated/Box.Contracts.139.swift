@@ -1,52 +1,28 @@
 public import Box_Contracts_2
 public import Box_Types
-public import Box_Types_1
 public import Form
 
-extension Box.Path {
-    public struct RetentionPolicy: Sendable {
+extension Box.Path.RetentionPolicy {
+    public struct Assignments: Sendable {
         package let contract: BoxContracts.API
         package let retentionPolicyId: String
     }
 }
 
-extension Box.Path {
-    public func retentionPolicy(_ retentionPolicyId: String) -> Box.Path.RetentionPolicy { .init(contract: contract, retentionPolicyId: retentionPolicyId) }
+extension Box.Path.RetentionPolicy {
+    public var assignments: Box.Path.RetentionPolicy.Assignments { .init(contract: contract, retentionPolicyId: retentionPolicyId) }
 }
 
-extension Box.Path.RetentionPolicy {
-    public func get(fields: Box.Joined<String>? = nil) async throws(Box.Failure) -> Box.RetentionPolicy {
-        try await self.contract.retentionPolicies.get(retentionPolicyId: self.retentionPolicyId, BoxContracts2.RetentionPolicies.Request.GetRetentionPolicyIdQuery(fields: fields))
-    }
-
-    public func update(
-        policyName: String? = nil,
-        description: String? = nil,
-        dispositionAction: BoxContracts2.RetentionPolicies.Request.Update.DispositionAction? = nil,
-        retentionType: String? = nil,
-        retentionLength: BoxContracts2.RetentionPolicies.Request.Update.RetentionLength? = nil,
-        status: String? = nil,
-        canOwnerExtendRetention: Bool? = nil,
-        maxExtensionLength: Box.RetentionPolicyMaxExtensionLengthRequest? = nil,
-        areOwnersNotified: Bool? = nil,
-        customNotificationRecipients: [Box.UserBase]? = nil
-    ) async throws(Box.Failure) -> Box.RetentionPolicy {
-        try await self.contract.retentionPolicies.update(
+extension Box.Path.RetentionPolicy.Assignments {
+    public func get(
+        type: BoxContracts2.RetentionPolicies.Assignments.Request.GetQuery.TypeValue? = nil,
+        fields: Box.Joined<String>? = nil,
+        marker: String? = nil,
+        limit: Int64? = nil
+    ) async throws(Box.Failure) -> Box.RetentionPolicyAssignments {
+        try await self.contract.retentionPolicies.assignments.get(
             retentionPolicyId: self.retentionPolicyId,
-            BoxContracts2.RetentionPolicies.Request.Update(
-                policyName: policyName,
-                description: description,
-                dispositionAction: dispositionAction,
-                retentionType: retentionType,
-                retentionLength: retentionLength,
-                status: status,
-                canOwnerExtendRetention: canOwnerExtendRetention,
-                maxExtensionLength: maxExtensionLength,
-                areOwnersNotified: areOwnersNotified,
-                customNotificationRecipients: customNotificationRecipients
-            )
+            BoxContracts2.RetentionPolicies.Assignments.Request.GetQuery(type: type, fields: fields, marker: marker, limit: limit)
         )
     }
-
-    public func delete() async throws(Box.Failure) { try await self.contract.retentionPolicies.delete(retentionPolicyId: self.retentionPolicyId) }
 }

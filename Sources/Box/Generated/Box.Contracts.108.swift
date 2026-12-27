@@ -1,20 +1,23 @@
 import Box_Contracts_1
 public import Box_Types
+public import Box_Types_1
 public import Form
 
-extension Box.Path.Folder {
-    public struct Collaborations: Sendable {
+extension Box.Path.WebLink {
+    public struct Trash: Sendable {
         package let contract: BoxContracts.API
-        package let folderId: String
+        package let webLinkId: String
     }
 }
 
-extension Box.Path.Folder {
-    public var collaborations: Box.Path.Folder.Collaborations { .init(contract: contract, folderId: folderId) }
+extension Box.Path.WebLink {
+    public var trash: Box.Path.WebLink.Trash { .init(contract: contract, webLinkId: webLinkId) }
 }
 
-extension Box.Path.Folder.Collaborations {
-    public func get(fields: Box.Joined<String>? = nil, limit: Int64? = nil, marker: String? = nil) async throws(Box.Failure) -> Box.Collaborations {
-        try await self.contract.folders.collaborations.get(folderId: self.folderId, BoxContracts1.Folders.Collaborations.Request.GetQuery(fields: fields, limit: limit, marker: marker))
+extension Box.Path.WebLink.Trash {
+    public func get(fields: Box.Joined<String>? = nil) async throws(Box.Failure) -> Box.TrashWebLink {
+        try await self.contract.webLinks.trash.get(webLinkId: self.webLinkId, BoxContracts1.WebLinks.Trash.Request.GetQuery(fields: fields))
     }
+
+    public func delete() async throws(Box.Failure) { try await self.contract.webLinks.trash.delete(webLinkId: self.webLinkId) }
 }

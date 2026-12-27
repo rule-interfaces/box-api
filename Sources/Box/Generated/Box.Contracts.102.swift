@@ -1,36 +1,20 @@
-public import Box_Contracts_1
+import Box_Contracts_1
 public import Box_Types
-public import HTTP
-public import HTTP_Router_Reply
+public import Form
 
-extension Box.Path.File {
-    public struct ThumbnailJpg: Sendable {
+extension Box.Path.Folder {
+    public struct Collaborations: Sendable {
         package let contract: BoxContracts.API
-        package let fileId: String
+        package let folderId: String
     }
 }
 
-extension Box.Path.File {
-    public var thumbnailJpg: Box.Path.File.ThumbnailJpg { .init(contract: contract, fileId: fileId) }
+extension Box.Path.Folder {
+    public var collaborations: Box.Path.Folder.Collaborations { .init(contract: contract, folderId: folderId) }
 }
 
-extension Box.Path.File.ThumbnailJpg {
-    public func get(minHeight: Int64? = nil, minWidth: Int64? = nil, maxHeight: Int64? = nil, maxWidth: Int64? = nil) async throws(Box.Failure) -> BoxContracts1.Files.ThumbnailJpg.Reply.GetReply {
-        try await self.contract.files.thumbnailJpg.get(
-            fileId: self.fileId,
-            BoxContracts1.Files.ThumbnailJpg.Request.GetQuery(minHeight: minHeight, minWidth: minWidth, maxHeight: maxHeight, maxWidth: maxWidth)
-        ).body
-    }
-
-    public func getReply(
-        minHeight: Int64? = nil,
-        minWidth: Int64? = nil,
-        maxHeight: Int64? = nil,
-        maxWidth: Int64? = nil
-    ) async throws(Box.Failure) -> HTTP.Reply.Message<BoxContracts1.Files.ThumbnailJpg.Reply.GetHeaders, BoxContracts1.Files.ThumbnailJpg.Reply.GetReply> {
-        try await self.contract.files.thumbnailJpg.get(
-            fileId: self.fileId,
-            BoxContracts1.Files.ThumbnailJpg.Request.GetQuery(minHeight: minHeight, minWidth: minWidth, maxHeight: maxHeight, maxWidth: maxWidth)
-        )
+extension Box.Path.Folder.Collaborations {
+    public func get(fields: Box.Joined<String>? = nil, limit: Int64? = nil, marker: String? = nil) async throws(Box.Failure) -> Box.Collaborations {
+        try await self.contract.folders.collaborations.get(folderId: self.folderId, BoxContracts1.Folders.Collaborations.Request.GetQuery(fields: fields, limit: limit, marker: marker))
     }
 }

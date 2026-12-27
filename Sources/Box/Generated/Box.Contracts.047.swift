@@ -1,33 +1,37 @@
 public import Box_Contracts_2
 public import Box_Types
 public import Box_Types_1
-public import Coder
-import Form_IETF_RFC_3339
-public import IETF_RFC_3339
+public import Form
 
 extension Box.Path {
-    public struct Events: Sendable {
+    public struct LegalHoldPolicyAssignments: Sendable {
         package let contract: BoxContracts.API
     }
 }
 
 extension Box.Path {
-    public var events: Box.Path.Events { .init(contract: contract) }
+    public var legalHoldPolicyAssignments: Box.Path.LegalHoldPolicyAssignments { .init(contract: contract) }
 }
 
-extension Box.Path.Events {
+extension Box.Path.LegalHoldPolicyAssignments {
     public func get(
-        streamType: BoxContracts2.Events.Request.GetQuery.StreamType? = nil,
-        streamPosition: String? = nil,
+        policyId: String,
+        assignToType: BoxContracts2.LegalHoldPolicyAssignments.Request.GetQuery.AssignToType? = nil,
+        assignToId: String? = nil,
+        marker: String? = nil,
         limit: Int64? = nil,
-        eventType: Box.Joined<BoxContracts2.Events.Request.GetQuery.EventType>? = nil,
-        createdAfter: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-        createdBefore: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
-    ) async throws(Box.Failure) -> Box.Events {
-        try await self.contract.events.get(
-            BoxContracts2.Events.Request.GetQuery(streamType: streamType, streamPosition: streamPosition, limit: limit, eventType: eventType, createdAfter: createdAfter, createdBefore: createdBefore)
+        fields: Box.Joined<String>? = nil
+    ) async throws(Box.Failure) -> Box.LegalHoldPolicyAssignments {
+        try await self.contract.legalHoldPolicyAssignments.get(
+            BoxContracts2.LegalHoldPolicyAssignments.Request.GetQuery(policyId: policyId, assignToType: assignToType, assignToId: assignToId, marker: marker, limit: limit, fields: fields)
         )
     }
 
-    public func options() async throws(Box.Failure) -> Box.RealtimeServers { try await self.contract.events.options() }
+    public func create(
+        policyId: String,
+        assignTo: BoxContracts2.LegalHoldPolicyAssignments.Request.Create.AssignTo,
+        filterFields: [Box.LegalHoldPolicyAssignmentFilterField]? = nil
+    ) async throws(Box.Failure) -> Box.LegalHoldPolicyAssignment {
+        try await self.contract.legalHoldPolicyAssignments.create(BoxContracts2.LegalHoldPolicyAssignments.Request.Create(policyId: policyId, assignTo: assignTo, filterFields: filterFields))
+    }
 }

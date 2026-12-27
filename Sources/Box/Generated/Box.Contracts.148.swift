@@ -1,18 +1,17 @@
 import Box_Contracts_2
 public import Box_Types
-public import Box_Types_1
 
 extension Box.Path {
-    public struct FileVersionRetention: Sendable {
+    public struct FileVersionLegalHold: Sendable {
         package let contract: BoxContracts.API
-        package let fileVersionRetentionId: String
+        package let fileVersionLegalHoldId: String
     }
 }
 
 extension Box.Path {
-    public func fileVersionRetention(_ fileVersionRetentionId: String) -> Box.Path.FileVersionRetention { .init(contract: contract, fileVersionRetentionId: fileVersionRetentionId) }
+    public func fileVersionLegalHold(_ fileVersionLegalHoldId: String) -> Box.Path.FileVersionLegalHold { .init(contract: contract, fileVersionLegalHoldId: fileVersionLegalHoldId) }
 }
 
-extension Box.Path.FileVersionRetention {
-    public func get() async throws(Box.Failure) -> Box.FileVersionRetention { try await self.contract.fileVersionRetentions.get(fileVersionRetentionId: self.fileVersionRetentionId) }
+extension Box.Path.FileVersionLegalHold {
+    public func get() async throws(Box.Failure) -> Box.FileVersionLegalHold { try await self.contract.fileVersionLegalHolds.get(fileVersionLegalHoldId: self.fileVersionLegalHoldId) }
 }

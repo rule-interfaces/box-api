@@ -1,25 +1,27 @@
-import Box_Contracts_2
+public import Box_Contracts_2
 public import Box_Types
 public import Box_Types_1
 
 extension Box.Path {
-    public struct ShieldInformationBarrierReports: Sendable {
+    public struct TermsOfServices: Sendable {
         package let contract: BoxContracts.API
     }
 }
 
 extension Box.Path {
-    public var shieldInformationBarrierReports: Box.Path.ShieldInformationBarrierReports { .init(contract: contract) }
+    public var termsOfServices: Box.Path.TermsOfServices { .init(contract: contract) }
 }
 
-extension Box.Path.ShieldInformationBarrierReports {
-    public func get(shieldInformationBarrierId: String, marker: String? = nil, limit: Int64? = nil) async throws(Box.Failure) -> Box.ShieldInformationBarrierReports {
-        try await self.contract.shieldInformationBarrierReports.get(
-            BoxContracts2.ShieldInformationBarrierReports.Request.GetQuery(shieldInformationBarrierId: shieldInformationBarrierId, marker: marker, limit: limit)
-        )
+extension Box.Path.TermsOfServices {
+    public func list(tosType: BoxContracts2.TermsOfServices.Request.ListQuery.TosType? = nil) async throws(Box.Failure) -> Box.TermsOfServices {
+        try await self.contract.termsOfServices.list(BoxContracts2.TermsOfServices.Request.ListQuery(tosType: tosType))
     }
 
-    public func create(shieldInformationBarrier: Box.ShieldInformationBarrierBase? = nil) async throws(Box.Failure) -> Box.ShieldInformationBarrierReport {
-        try await self.contract.shieldInformationBarrierReports.create(BoxContracts2.ShieldInformationBarrierReports.Request.Create(shieldInformationBarrier: shieldInformationBarrier))
+    public func create(
+        status: BoxContracts2.TermsOfServices.Request.Create.Status,
+        text: String,
+        tosType: BoxContracts2.TermsOfServices.Request.Create.TosType? = nil
+    ) async throws(Box.Failure) -> Box.TermsOfService {
+        try await self.contract.termsOfServices.create(BoxContracts2.TermsOfServices.Request.Create(status: status, text: text, tosType: tosType))
     }
 }

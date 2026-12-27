@@ -1,36 +1,19 @@
 public import Box_Contracts_1
 public import Box_Types
-public import HTTP
-public import HTTP_Router_Reply
 
-extension Box.Path.File {
-    public struct ThumbnailPng: Sendable {
+extension Box.Path.Folder {
+    public struct Items: Sendable {
         package let contract: BoxContracts.API
-        package let fileId: String
+        package let folderId: String
     }
 }
 
-extension Box.Path.File {
-    public var thumbnailPng: Box.Path.File.ThumbnailPng { .init(contract: contract, fileId: fileId) }
+extension Box.Path.Folder {
+    public var items: Box.Path.Folder.Items { .init(contract: contract, folderId: folderId) }
 }
 
-extension Box.Path.File.ThumbnailPng {
-    public func get(minHeight: Int64? = nil, minWidth: Int64? = nil, maxHeight: Int64? = nil, maxWidth: Int64? = nil) async throws(Box.Failure) -> BoxContracts1.Files.ThumbnailPng.Reply.GetReply {
-        try await self.contract.files.thumbnailPng.get(
-            fileId: self.fileId,
-            BoxContracts1.Files.ThumbnailPng.Request.GetQuery(minHeight: minHeight, minWidth: minWidth, maxHeight: maxHeight, maxWidth: maxWidth)
-        ).body
-    }
-
-    public func getReply(
-        minHeight: Int64? = nil,
-        minWidth: Int64? = nil,
-        maxHeight: Int64? = nil,
-        maxWidth: Int64? = nil
-    ) async throws(Box.Failure) -> HTTP.Reply.Message<BoxContracts1.Files.ThumbnailPng.Reply.GetHeaders, BoxContracts1.Files.ThumbnailPng.Reply.GetReply> {
-        try await self.contract.files.thumbnailPng.get(
-            fileId: self.fileId,
-            BoxContracts1.Files.ThumbnailPng.Request.GetQuery(minHeight: minHeight, minWidth: minWidth, maxHeight: maxHeight, maxWidth: maxWidth)
-        )
+extension Box.Path.Folder.Items {
+    public func list(_ query: BoxContracts1.Folders.Items.Request.ListQuery, _ headers: BoxContracts1.Folders.Items.Request.ListHeaders) async throws(Box.Failure) -> Box.Items {
+        try await self.contract.folders.items.list(folderId: self.folderId, query, headers)
     }
 }

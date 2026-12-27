@@ -1,37 +1,36 @@
 public import Box_Contracts_2
 public import Box_Types
+public import Box_Types_1
 
 extension Box.Path {
-    public struct FileVersionRetentions: Sendable {
+    public struct ShieldInformationBarrierSegmentMembers: Sendable {
         package let contract: BoxContracts.API
     }
 }
 
 extension Box.Path {
-    public var fileVersionRetentions: Box.Path.FileVersionRetentions { .init(contract: contract) }
+    public var shieldInformationBarrierSegmentMembers: Box.Path.ShieldInformationBarrierSegmentMembers { .init(contract: contract) }
 }
 
-extension Box.Path.FileVersionRetentions {
-    public func get(
-        fileId: String? = nil,
-        fileVersionId: String? = nil,
-        policyId: String? = nil,
-        dispositionAction: BoxContracts2.FileVersionRetentions.Request.GetQuery.DispositionAction? = nil,
-        dispositionBefore: String? = nil,
-        dispositionAfter: String? = nil,
-        limit: Int64? = nil,
-        marker: String? = nil
-    ) async throws(Box.Failure) -> Box.FileVersionRetentions {
-        try await self.contract.fileVersionRetentions.get(
-            BoxContracts2.FileVersionRetentions.Request.GetQuery(
-                fileId: fileId,
-                fileVersionId: fileVersionId,
-                policyId: policyId,
-                dispositionAction: dispositionAction,
-                dispositionBefore: dispositionBefore,
-                dispositionAfter: dispositionAfter,
-                limit: limit,
-                marker: marker
+extension Box.Path.ShieldInformationBarrierSegmentMembers {
+    public func get(shieldInformationBarrierSegmentId: String, marker: String? = nil, limit: Int64? = nil) async throws(Box.Failure) -> Box.ShieldInformationBarrierSegmentMembers {
+        try await self.contract.shieldInformationBarrierSegmentMembers.get(
+            BoxContracts2.ShieldInformationBarrierSegmentMembers.Request.GetQuery(shieldInformationBarrierSegmentId: shieldInformationBarrierSegmentId, marker: marker, limit: limit)
+        )
+    }
+
+    public func create(
+        shieldInformationBarrierSegment: BoxContracts2.ShieldInformationBarrierSegmentMembers.Request.Create.ShieldInformationBarrierSegment,
+        user: Box.UserBase,
+        type: String? = nil,
+        shieldInformationBarrier: Box.ShieldInformationBarrierBase? = nil
+    ) async throws(Box.Failure) -> Box.ShieldInformationBarrierSegmentMember {
+        try await self.contract.shieldInformationBarrierSegmentMembers.create(
+            BoxContracts2.ShieldInformationBarrierSegmentMembers.Request.Create(
+                shieldInformationBarrierSegment: shieldInformationBarrierSegment,
+                user: user,
+                type: type,
+                shieldInformationBarrier: shieldInformationBarrier
             )
         )
     }

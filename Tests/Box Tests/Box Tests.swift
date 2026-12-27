@@ -24,14 +24,11 @@
             }
             let box = Box.Path(Box.API(over: try Box.client(at: Box.origin(), token: "token", over: network)))
             _ = try await box.users.me.get()
-            // An upload answers 201, so this reply of 200 is refused; what is sent is what this test reads.
-            await #expect(throws: Box.Failure.self) {
-                _ = try await box.files.content.upload(
-                    .init(),
-                    .init(),
-                    .init(file: .init(name: "a", content: []), attributes: .init(.init(name: "a", parent: .init(id: "0"))))
-                )
-            }
+            _ = try await box.files.content.upload(
+                .init(),
+                .init(),
+                .init(file: .init(name: "a", content: []), attributes: .init(.init(name: "a", parent: .init(id: "0"))))
+            )
             let requests = asked.withLock { $0 }
 
             #expect(requests.map(\.target.reference) == ["https://api.box.com/2.0/users/me", "https://upload.box.com/api/2.0/files/content"])

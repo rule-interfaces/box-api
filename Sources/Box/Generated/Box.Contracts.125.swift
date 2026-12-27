@@ -3,20 +3,18 @@ public import Box_Types
 public import Box_Types_1
 
 extension Box.Path.User {
-    public struct EmailAliases: Sendable {
+    public struct Memberships: Sendable {
         package let contract: BoxContracts.API
         package let userId: String
     }
 }
 
 extension Box.Path.User {
-    public var emailAliases: Box.Path.User.EmailAliases { .init(contract: contract, userId: userId) }
+    public var memberships: Box.Path.User.Memberships { .init(contract: contract, userId: userId) }
 }
 
-extension Box.Path.User.EmailAliases {
-    public func list() async throws(Box.Failure) -> Box.EmailAliases { try await self.contract.users.emailAliases.list(userId: self.userId) }
-
-    public func create(email: String) async throws(Box.Failure) -> Box.EmailAlias {
-        try await self.contract.users.emailAliases.create(userId: self.userId, BoxContracts1.Users.EmailAliases.Request.Create(email: email))
+extension Box.Path.User.Memberships {
+    public func list(limit: Int64? = nil, offset: Int64? = nil) async throws(Box.Failure) -> Box.GroupMemberships {
+        try await self.contract.users.memberships.list(userId: self.userId, BoxContracts1.Users.Memberships.Request.ListQuery(limit: limit, offset: offset))
     }
 }

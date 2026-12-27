@@ -2,22 +2,21 @@ public import Box_Contracts_2
 public import Box_Types
 public import Box_Types_1
 
-extension Box.Path.Enterprise {
-    public struct DevicePinners: Sendable {
+extension Box.Path {
+    public struct TermsOfService: Sendable {
         package let contract: BoxContracts.API
-        package let enterpriseId: String
+        package let termsOfServiceId: String
     }
 }
 
-extension Box.Path.Enterprise {
-    public var devicePinners: Box.Path.Enterprise.DevicePinners { .init(contract: contract, enterpriseId: enterpriseId) }
+extension Box.Path {
+    public func termsOfService(_ termsOfServiceId: String) -> Box.Path.TermsOfService { .init(contract: contract, termsOfServiceId: termsOfServiceId) }
 }
 
-extension Box.Path.Enterprise.DevicePinners {
-    public func get(marker: String? = nil, limit: Int64? = nil, direction: BoxContracts2.Enterprises.DevicePinners.Request.GetQuery.Direction? = nil) async throws(Box.Failure) -> Box.DevicePinners {
-        try await self.contract.enterprises.devicePinners.get(
-            enterpriseId: self.enterpriseId,
-            BoxContracts2.Enterprises.DevicePinners.Request.GetQuery(marker: marker, limit: limit, direction: direction)
-        )
+extension Box.Path.TermsOfService {
+    public func get() async throws(Box.Failure) -> Box.TermsOfService { try await self.contract.termsOfServices.get(termsOfServiceId: self.termsOfServiceId) }
+
+    public func update(status: BoxContracts2.TermsOfServices.Request.Update.Status, text: String) async throws(Box.Failure) -> Box.TermsOfService {
+        try await self.contract.termsOfServices.update(termsOfServiceId: self.termsOfServiceId, BoxContracts2.TermsOfServices.Request.Update(status: status, text: text))
     }
 }

@@ -22,6 +22,7 @@ The generator reads the description with the corrections of `profile.json`. Each
 | The two thumbnail paths are `thumbnail.png` and `thumbnail.jpg` | the extension is part of the path, not a value of its own |
 | `/users/{user_id}/folders/0` takes the folder as a parameter | the word is the ID of the root folder |
 | The `302` of a download and of a thumbnail is a reply of the call | it is how Box gives the address of the content |
+| The options of a metadata field name their `{namespace}` `{scope}` | it is the value the other calls on a template call so, and two names for one place declared one step twice |
 | The outcomes of a workflow are a list | the description wraps the list in `allOf` with its description, which gives no type |
 
 The profile also names calls: a `PUT` that changes only what is sent is `update`, the upload of a part is

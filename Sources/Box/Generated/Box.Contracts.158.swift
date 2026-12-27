@@ -1,22 +1,25 @@
-public import Box_Contracts_2
+import Box_Contracts_2
 public import Box_Types
 public import Box_Types_1
 
 extension Box.Path {
-    public struct TermsOfService: Sendable {
+    public struct TermsOfServiceUserStatus: Sendable {
         package let contract: BoxContracts.API
-        package let termsOfServiceId: String
+        package let termsOfServiceUserStatusId: String
     }
 }
 
 extension Box.Path {
-    public func termsOfService(_ termsOfServiceId: String) -> Box.Path.TermsOfService { .init(contract: contract, termsOfServiceId: termsOfServiceId) }
+    public func termsOfServiceUserStatus(_ termsOfServiceUserStatusId: String) -> Box.Path.TermsOfServiceUserStatus {
+        .init(contract: contract, termsOfServiceUserStatusId: termsOfServiceUserStatusId)
+    }
 }
 
-extension Box.Path.TermsOfService {
-    public func get() async throws(Box.Failure) -> Box.TermsOfService { try await self.contract.termsOfServices.get(termsOfServiceId: self.termsOfServiceId) }
-
-    public func update(status: BoxContracts2.TermsOfServices.Request.Update.Status, text: String) async throws(Box.Failure) -> Box.TermsOfService {
-        try await self.contract.termsOfServices.update(termsOfServiceId: self.termsOfServiceId, BoxContracts2.TermsOfServices.Request.Update(status: status, text: text))
+extension Box.Path.TermsOfServiceUserStatus {
+    public func update(isAccepted: Bool) async throws(Box.Failure) -> Box.TermsOfServiceUserStatus {
+        try await self.contract.termsOfServiceUserStatuses.update(
+            termsOfServiceUserStatusId: self.termsOfServiceUserStatusId,
+            BoxContracts2.TermsOfServiceUserStatuses.Request.Update(isAccepted: isAccepted)
+        )
     }
 }

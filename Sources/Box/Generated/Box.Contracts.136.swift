@@ -1,28 +1,18 @@
-public import Box_Contracts_2
+import Box_Contracts_2
 public import Box_Types
+public import Box_Types_1
 
 extension Box.Path {
-    public struct Skill: Sendable {
+    public struct Collection: Sendable {
         package let contract: BoxContracts.API
-        package let skillId: String
+        package let collectionId: String
     }
 }
 
 extension Box.Path {
-    public func skill(_ skillId: String) -> Box.Path.Skill { .init(contract: contract, skillId: skillId) }
+    public func collection(_ collectionId: String) -> Box.Path.Collection { .init(contract: contract, collectionId: collectionId) }
 }
 
-extension Box.Path.Skill {
-    public func update(
-        status: BoxContracts2.SkillInvocations.Request.Update.Status,
-        metadata: BoxContracts2.SkillInvocations.Request.Update.Metadata,
-        file: BoxContracts2.SkillInvocations.Request.Update.File,
-        fileVersion: BoxContracts2.SkillInvocations.Request.Update.FileVersion? = nil,
-        usage: BoxContracts2.SkillInvocations.Request.Update.Usage? = nil
-    ) async throws(Box.Failure) {
-        try await self.contract.skillInvocations.update(
-            skillId: self.skillId,
-            BoxContracts2.SkillInvocations.Request.Update(status: status, metadata: metadata, file: file, fileVersion: fileVersion, usage: usage)
-        )
-    }
+extension Box.Path.Collection {
+    public func get() async throws(Box.Failure) -> Box.Collection { try await self.contract.collections.get(collectionId: self.collectionId) }
 }

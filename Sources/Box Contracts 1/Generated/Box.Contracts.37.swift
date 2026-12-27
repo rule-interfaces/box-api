@@ -15,7 +15,7 @@ extension BoxContracts1.MetadataTemplates.Fields {
     public struct Options: Options.Interface, Sendable {
         public protocol Interface {
             func get(
-                namespace: String,
+                scope: String,
                 templateKey: String,
                 fieldKey: String,
                 _ query: BoxContracts1.MetadataTemplates.Fields.Options.Request.GetQuery
@@ -31,7 +31,7 @@ extension BoxContracts1.MetadataTemplates.Fields.Options.Get: HTTP.Operation {
     public static var route: HTTP.Route<Input> {
         .get
         "2.0/metadata_templates"
-        \.namespace
+        \.scope
         \.templateKey
         "fields"
         \.fieldKey

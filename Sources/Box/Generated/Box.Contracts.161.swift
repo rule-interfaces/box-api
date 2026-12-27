@@ -3,24 +3,16 @@ public import Box_Types
 public import Box_Types_1
 
 extension Box.Path {
-    public struct CollaborationWhitelistExemptTarget: Sendable {
+    public struct StoragePolicy: Sendable {
         package let contract: BoxContracts.API
-        package let collaborationWhitelistExemptTargetId: String
+        package let storagePolicyId: String
     }
 }
 
 extension Box.Path {
-    public func collaborationWhitelistExemptTarget(_ collaborationWhitelistExemptTargetId: String) -> Box.Path.CollaborationWhitelistExemptTarget {
-        .init(contract: contract, collaborationWhitelistExemptTargetId: collaborationWhitelistExemptTargetId)
-    }
+    public func storagePolicy(_ storagePolicyId: String) -> Box.Path.StoragePolicy { .init(contract: contract, storagePolicyId: storagePolicyId) }
 }
 
-extension Box.Path.CollaborationWhitelistExemptTarget {
-    public func get() async throws(Box.Failure) -> Box.CollaborationAllowlistExemptTarget {
-        try await self.contract.collaborationWhitelistExemptTargets.get(collaborationWhitelistExemptTargetId: self.collaborationWhitelistExemptTargetId)
-    }
-
-    public func delete() async throws(Box.Failure) {
-        try await self.contract.collaborationWhitelistExemptTargets.delete(collaborationWhitelistExemptTargetId: self.collaborationWhitelistExemptTargetId)
-    }
+extension Box.Path.StoragePolicy {
+    public func get() async throws(Box.Failure) -> Box.StoragePolicy { try await self.contract.storagePolicies.get(storagePolicyId: self.storagePolicyId) }
 }

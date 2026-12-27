@@ -1,26 +1,38 @@
-public import Box_Contracts_2
+import Box_Contracts_2
 public import Box_Types
 public import Box_Types_1
+public import Form
 
 extension Box.Path {
-    public struct Workflow: Sendable {
+    public struct Agent: Sendable {
         package let contract: BoxContracts.API
-        package let workflowId: String
+        package let agentId: String
     }
 }
 
 extension Box.Path {
-    public func workflow(_ workflowId: String) -> Box.Path.Workflow { .init(contract: contract, workflowId: workflowId) }
+    public func agent(_ agentId: String) -> Box.Path.Agent { .init(contract: contract, agentId: agentId) }
 }
 
-extension Box.Path.Workflow {
-    public func start(
-        flow: BoxContracts2.Workflows.Request.Start.Flow,
-        files: [BoxContracts2.Workflows.Request.Start.Files],
-        folder: BoxContracts2.Workflows.Request.Start.Folder,
-        type: String? = nil,
-        outcomes: [Box.Outcome]? = nil
-    ) async throws(Box.Failure) {
-        try await self.contract.workflows.start(workflowId: self.workflowId, BoxContracts2.Workflows.Request.Start(flow: flow, files: files, folder: folder, type: type, outcomes: outcomes))
+extension Box.Path.Agent {
+    public func get(fields: Box.Joined<String>? = nil) async throws(Box.Failure) -> Box.AiSingleAgentResponseFull {
+        try await self.contract.aiAgents.get(agentId: self.agentId, BoxContracts2.AiAgents.Request.GetAgentIdQuery(fields: fields))
     }
+
+    public func update(
+        name: String,
+        accessState: String,
+        iconReference: String? = nil,
+        allowedEntities: [Box.AiAgentAllowedEntity]? = nil,
+        ask: Box.AiStudioAgentAsk? = nil,
+        textGen: Box.AiStudioAgentTextGen? = nil,
+        extract: Box.AiStudioAgentExtract? = nil
+    ) async throws(Box.Failure) -> Box.AiSingleAgentResponseFull {
+        try await self.contract.aiAgents.update(
+            agentId: self.agentId,
+            BoxContracts2.AiAgents.Request.Update(name: name, accessState: accessState, iconReference: iconReference, allowedEntities: allowedEntities, ask: ask, textGen: textGen, extract: extract)
+        )
+    }
+
+    public func delete() async throws(Box.Failure) { try await self.contract.aiAgents.delete(agentId: self.agentId) }
 }

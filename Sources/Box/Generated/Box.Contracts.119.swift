@@ -1,51 +1,30 @@
 public import Box_Contracts_1
 public import Box_Types
 public import Coder
-public import Form
-import Form_IETF_RFC_3339
-public import HTTP
-public import HTTP_Router_Reply
 public import IETF_RFC_3339
 
 extension Box.Path {
-    public struct Collaboration: Sendable {
+    public struct Task: Sendable {
         package let contract: BoxContracts.API
-        package let collaborationId: String
+        package let taskId: String
     }
 }
 
 extension Box.Path {
-    public func collaboration(_ collaborationId: String) -> Box.Path.Collaboration { .init(contract: contract, collaborationId: collaborationId) }
+    public func task(_ taskId: String) -> Box.Path.Task { .init(contract: contract, taskId: taskId) }
 }
 
-extension Box.Path.Collaboration {
-    public func get(fields: Box.Joined<String>? = nil) async throws(Box.Failure) -> Box.Collaboration {
-        try await self.contract.collaborations.get(collaborationId: self.collaborationId, BoxContracts1.Collaborations.Request.GetQuery(fields: fields))
-    }
+extension Box.Path.Task {
+    public func get() async throws(Box.Failure) -> Box.Task { try await self.contract.tasks.get(taskId: self.taskId) }
 
     public func update(
-        role: BoxContracts1.Collaborations.Request.Update.Role? = nil,
-        status: BoxContracts1.Collaborations.Request.Update.Status? = nil,
-        expiresAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-        canViewPath: Bool? = nil
-    ) async throws(Box.Failure) -> Box.Collaboration? {
-        try await self.contract.collaborations.update(
-            collaborationId: self.collaborationId,
-            BoxContracts1.Collaborations.Request.Update(role: role, status: status, expiresAt: expiresAt, canViewPath: canViewPath)
-        ).body
+        action: BoxContracts1.Tasks.Request.Update.Action? = nil,
+        message: String? = nil,
+        dueAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        completionRule: BoxContracts1.Tasks.Request.Update.CompletionRule? = nil
+    ) async throws(Box.Failure) -> Box.Task {
+        try await self.contract.tasks.update(taskId: self.taskId, BoxContracts1.Tasks.Request.Update(action: action, message: message, dueAt: dueAt, completionRule: completionRule))
     }
 
-    public func delete() async throws(Box.Failure) { try await self.contract.collaborations.delete(collaborationId: self.collaborationId) }
-
-    public func updateReply(
-        role: BoxContracts1.Collaborations.Request.Update.Role? = nil,
-        status: BoxContracts1.Collaborations.Request.Update.Status? = nil,
-        expiresAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-        canViewPath: Bool? = nil
-    ) async throws(Box.Failure) -> HTTP.Reply.Message<HTTP.Reply.Nothing, Box.Collaboration?> {
-        try await self.contract.collaborations.update(
-            collaborationId: self.collaborationId,
-            BoxContracts1.Collaborations.Request.Update(role: role, status: status, expiresAt: expiresAt, canViewPath: canViewPath)
-        )
-    }
+    public func delete() async throws(Box.Failure) { try await self.contract.tasks.delete(taskId: self.taskId) }
 }

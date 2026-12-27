@@ -1,22 +1,21 @@
 import Box_Contracts_1
 public import Box_Types
+public import Box_Types_1
+public import Form
 
 extension Box.Path.File {
-    public struct AppItemAssociations: Sendable {
+    public struct Versions: Sendable {
         package let contract: BoxContracts.API
         package let fileId: String
     }
 }
 
 extension Box.Path.File {
-    public var appItemAssociations: Box.Path.File.AppItemAssociations { .init(contract: contract, fileId: fileId) }
+    public var versions: Box.Path.File.Versions { .init(contract: contract, fileId: fileId) }
 }
 
-extension Box.Path.File.AppItemAssociations {
-    public func get(limit: Int64? = nil, marker: String? = nil, applicationType: String? = nil) async throws(Box.Failure) -> Box.AppItemAssociations {
-        try await self.contract.files.appItemAssociations.get(
-            fileId: self.fileId,
-            BoxContracts1.Files.AppItemAssociations.Request.GetQuery(limit: limit, marker: marker, applicationType: applicationType)
-        )
+extension Box.Path.File.Versions {
+    public func list(fields: Box.Joined<String>? = nil, limit: Int64? = nil, offset: Int64? = nil) async throws(Box.Failure) -> Box.FileVersions {
+        try await self.contract.files.versions.list(fileId: self.fileId, BoxContracts1.Files.Versions.Request.ListQuery(fields: fields, limit: limit, offset: offset))
     }
 }

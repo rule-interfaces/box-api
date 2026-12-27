@@ -1,25 +1,23 @@
 import Box_Contracts_2
 public import Box_Types
 public import Box_Types_1
-public import Form
 
-extension Box.Path {
-    public struct RetentionPolicyAssignment: Sendable {
+extension Box.Path.RetentionPolicyAssignment {
+    public struct FilesUnderRetention: Sendable {
         package let contract: BoxContracts.API
         package let retentionPolicyAssignmentId: String
     }
 }
 
-extension Box.Path {
-    public func retentionPolicyAssignment(_ retentionPolicyAssignmentId: String) -> Box.Path.RetentionPolicyAssignment {
-        .init(contract: contract, retentionPolicyAssignmentId: retentionPolicyAssignmentId)
-    }
+extension Box.Path.RetentionPolicyAssignment {
+    public var filesUnderRetention: Box.Path.RetentionPolicyAssignment.FilesUnderRetention { .init(contract: contract, retentionPolicyAssignmentId: retentionPolicyAssignmentId) }
 }
 
-extension Box.Path.RetentionPolicyAssignment {
-    public func get(fields: Box.Joined<String>? = nil) async throws(Box.Failure) -> Box.RetentionPolicyAssignment {
-        try await self.contract.retentionPolicyAssignments.get(retentionPolicyAssignmentId: self.retentionPolicyAssignmentId, BoxContracts2.RetentionPolicyAssignments.Request.GetQuery(fields: fields))
+extension Box.Path.RetentionPolicyAssignment.FilesUnderRetention {
+    public func get(marker: String? = nil, limit: Int64? = nil) async throws(Box.Failure) -> Box.FilesUnderRetention {
+        try await self.contract.retentionPolicyAssignments.filesUnderRetention.get(
+            retentionPolicyAssignmentId: self.retentionPolicyAssignmentId,
+            BoxContracts2.RetentionPolicyAssignments.FilesUnderRetention.Request.GetQuery(marker: marker, limit: limit)
+        )
     }
-
-    public func delete() async throws(Box.Failure) { try await self.contract.retentionPolicyAssignments.delete(retentionPolicyAssignmentId: self.retentionPolicyAssignmentId) }
 }

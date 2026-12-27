@@ -3,23 +3,22 @@ public import Box_Types
 public import Box_Types_1
 
 extension Box.Path {
-    public struct TermsOfServiceUserStatus: Sendable {
+    public struct CollaborationWhitelistEntry: Sendable {
         package let contract: BoxContracts.API
-        package let termsOfServiceUserStatusId: String
+        package let collaborationWhitelistEntryId: String
     }
 }
 
 extension Box.Path {
-    public func termsOfServiceUserStatus(_ termsOfServiceUserStatusId: String) -> Box.Path.TermsOfServiceUserStatus {
-        .init(contract: contract, termsOfServiceUserStatusId: termsOfServiceUserStatusId)
+    public func collaborationWhitelistEntry(_ collaborationWhitelistEntryId: String) -> Box.Path.CollaborationWhitelistEntry {
+        .init(contract: contract, collaborationWhitelistEntryId: collaborationWhitelistEntryId)
     }
 }
 
-extension Box.Path.TermsOfServiceUserStatus {
-    public func update(isAccepted: Bool) async throws(Box.Failure) -> Box.TermsOfServiceUserStatus {
-        try await self.contract.termsOfServiceUserStatuses.update(
-            termsOfServiceUserStatusId: self.termsOfServiceUserStatusId,
-            BoxContracts2.TermsOfServiceUserStatuses.Request.Update(isAccepted: isAccepted)
-        )
+extension Box.Path.CollaborationWhitelistEntry {
+    public func get() async throws(Box.Failure) -> Box.CollaborationAllowlistEntry {
+        try await self.contract.collaborationWhitelistEntries.get(collaborationWhitelistEntryId: self.collaborationWhitelistEntryId)
     }
+
+    public func delete() async throws(Box.Failure) { try await self.contract.collaborationWhitelistEntries.delete(collaborationWhitelistEntryId: self.collaborationWhitelistEntryId) }
 }

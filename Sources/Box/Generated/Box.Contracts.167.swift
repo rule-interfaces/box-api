@@ -1,23 +1,26 @@
-import Box_Contracts_2
+public import Box_Contracts_2
 public import Box_Types
+public import Box_Types_1
 
 extension Box.Path {
-    public struct SignRequest: Sendable {
+    public struct Workflow: Sendable {
         package let contract: BoxContracts.API
-        package let signRequestId: String
+        package let workflowId: String
     }
 }
 
 extension Box.Path {
-    public func signRequest(_ signRequestId: String) -> Box.Path.SignRequest { .init(contract: contract, signRequestId: signRequestId) }
+    public func workflow(_ workflowId: String) -> Box.Path.Workflow { .init(contract: contract, workflowId: workflowId) }
 }
 
-extension Box.Path.SignRequest {
-    public func cancel(reason: String? = nil) async throws(Box.Failure) -> Box.SignRequest {
-        try await self.contract.signRequests.cancel(signRequestId: self.signRequestId, BoxContracts2.SignRequests.Request.Cancel(reason: reason))
+extension Box.Path.Workflow {
+    public func start(
+        flow: BoxContracts2.Workflows.Request.Start.Flow,
+        files: [BoxContracts2.Workflows.Request.Start.Files],
+        folder: BoxContracts2.Workflows.Request.Start.Folder,
+        type: String? = nil,
+        outcomes: [Box.Outcome]? = nil
+    ) async throws(Box.Failure) {
+        try await self.contract.workflows.start(workflowId: self.workflowId, BoxContracts2.Workflows.Request.Start(flow: flow, files: files, folder: folder, type: type, outcomes: outcomes))
     }
-
-    public func resend() async throws(Box.Failure) { try await self.contract.signRequests.resend(signRequestId: self.signRequestId) }
-
-    public func get() async throws(Box.Failure) -> Box.SignRequest { try await self.contract.signRequests.get(signRequestId: self.signRequestId) }
 }

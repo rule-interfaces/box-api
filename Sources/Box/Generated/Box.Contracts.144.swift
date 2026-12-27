@@ -3,25 +3,22 @@ public import Box_Types
 public import Box_Types_1
 
 extension Box.Path {
-    public struct LegalHoldPolicy: Sendable {
+    public struct LegalHoldPolicyAssignment: Sendable {
         package let contract: BoxContracts.API
-        package let legalHoldPolicyId: String
+        package let legalHoldPolicyAssignmentId: String
     }
 }
 
 extension Box.Path {
-    public func legalHoldPolicy(_ legalHoldPolicyId: String) -> Box.Path.LegalHoldPolicy { .init(contract: contract, legalHoldPolicyId: legalHoldPolicyId) }
+    public func legalHoldPolicyAssignment(_ legalHoldPolicyAssignmentId: String) -> Box.Path.LegalHoldPolicyAssignment {
+        .init(contract: contract, legalHoldPolicyAssignmentId: legalHoldPolicyAssignmentId)
+    }
 }
 
-extension Box.Path.LegalHoldPolicy {
-    public func get() async throws(Box.Failure) -> Box.LegalHoldPolicy { try await self.contract.legalHoldPolicies.get(legalHoldPolicyId: self.legalHoldPolicyId) }
-
-    public func update(policyName: String? = nil, description: String? = nil, releaseNotes: String? = nil) async throws(Box.Failure) -> Box.LegalHoldPolicy {
-        try await self.contract.legalHoldPolicies.update(
-            legalHoldPolicyId: self.legalHoldPolicyId,
-            BoxContracts2.LegalHoldPolicies.Request.Update(policyName: policyName, description: description, releaseNotes: releaseNotes)
-        )
+extension Box.Path.LegalHoldPolicyAssignment {
+    public func get() async throws(Box.Failure) -> Box.LegalHoldPolicyAssignment {
+        try await self.contract.legalHoldPolicyAssignments.get(legalHoldPolicyAssignmentId: self.legalHoldPolicyAssignmentId)
     }
 
-    public func delete() async throws(Box.Failure) { try await self.contract.legalHoldPolicies.delete(legalHoldPolicyId: self.legalHoldPolicyId) }
+    public func delete() async throws(Box.Failure) { try await self.contract.legalHoldPolicyAssignments.delete(legalHoldPolicyAssignmentId: self.legalHoldPolicyAssignmentId) }
 }

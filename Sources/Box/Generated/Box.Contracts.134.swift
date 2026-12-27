@@ -1,27 +1,28 @@
 public import Box_Contracts_2
 public import Box_Types
 public import Box_Types_1
-public import Form
 
 extension Box.Path {
-    public struct GroupMembership: Sendable {
+    public struct Webhook: Sendable {
         package let contract: BoxContracts.API
-        package let groupMembershipId: String
+        package let webhookId: String
     }
 }
 
 extension Box.Path {
-    public func groupMembership(_ groupMembershipId: String) -> Box.Path.GroupMembership { .init(contract: contract, groupMembershipId: groupMembershipId) }
+    public func webhook(_ webhookId: String) -> Box.Path.Webhook { .init(contract: contract, webhookId: webhookId) }
 }
 
-extension Box.Path.GroupMembership {
-    public func get(fields: Box.Joined<String>? = nil) async throws(Box.Failure) -> Box.GroupMembership {
-        try await self.contract.groupMemberships.get(groupMembershipId: self.groupMembershipId, BoxContracts2.GroupMemberships.Request.GetQuery(fields: fields))
+extension Box.Path.Webhook {
+    public func get() async throws(Box.Failure) -> Box.Webhook { try await self.contract.webhooks.get(webhookId: self.webhookId) }
+
+    public func update(
+        target: BoxContracts2.Webhooks.Request.Update.Target? = nil,
+        address: String? = nil,
+        triggers: [BoxContracts2.Webhooks.Request.Update.Triggers]? = nil
+    ) async throws(Box.Failure) -> Box.Webhook {
+        try await self.contract.webhooks.update(webhookId: self.webhookId, BoxContracts2.Webhooks.Request.Update(target: target, address: address, triggers: triggers))
     }
 
-    public func update(_ query: BoxContracts2.GroupMemberships.Request.UpdateQuery, _ request: BoxContracts2.GroupMemberships.Request.Update) async throws(Box.Failure) -> Box.GroupMembership {
-        try await self.contract.groupMemberships.update(groupMembershipId: self.groupMembershipId, query, request)
-    }
-
-    public func delete() async throws(Box.Failure) { try await self.contract.groupMemberships.delete(groupMembershipId: self.groupMembershipId) }
+    public func delete() async throws(Box.Failure) { try await self.contract.webhooks.delete(webhookId: self.webhookId) }
 }

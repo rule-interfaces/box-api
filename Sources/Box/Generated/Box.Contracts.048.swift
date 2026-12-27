@@ -1,20 +1,38 @@
-import Box_Contracts_2
+public import Box_Contracts_2
 public import Box_Types
-public import Box_Types_1
-public import Form
 
 extension Box.Path {
-    public struct Collections: Sendable {
+    public struct FileVersionRetentions: Sendable {
         package let contract: BoxContracts.API
     }
 }
 
 extension Box.Path {
-    public var collections: Box.Path.Collections { .init(contract: contract) }
+    public var fileVersionRetentions: Box.Path.FileVersionRetentions { .init(contract: contract) }
 }
 
-extension Box.Path.Collections {
-    public func list(fields: Box.Joined<String>? = nil, offset: Int64? = nil, limit: Int64? = nil) async throws(Box.Failure) -> Box.Collections {
-        try await self.contract.collections.list(BoxContracts2.Collections.Request.ListQuery(fields: fields, offset: offset, limit: limit))
+extension Box.Path.FileVersionRetentions {
+    public func get(
+        fileId: String? = nil,
+        fileVersionId: String? = nil,
+        policyId: String? = nil,
+        dispositionAction: BoxContracts2.FileVersionRetentions.Request.GetQuery.DispositionAction? = nil,
+        dispositionBefore: String? = nil,
+        dispositionAfter: String? = nil,
+        limit: Int64? = nil,
+        marker: String? = nil
+    ) async throws(Box.Failure) -> Box.FileVersionRetentions {
+        try await self.contract.fileVersionRetentions.get(
+            BoxContracts2.FileVersionRetentions.Request.GetQuery(
+                fileId: fileId,
+                fileVersionId: fileVersionId,
+                policyId: policyId,
+                dispositionAction: dispositionAction,
+                dispositionBefore: dispositionBefore,
+                dispositionAfter: dispositionAfter,
+                limit: limit,
+                marker: marker
+            )
+        )
     }
 }

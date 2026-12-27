@@ -1,20 +1,17 @@
 import Box_Contracts_1
 public import Box_Types
-public import Box_Types_1
 
-extension Box.Path.Folder {
-    public struct Metadata: Sendable {
+extension Box.Path {
+    public struct FolderLock: Sendable {
         package let contract: BoxContracts.API
-        package let folderId: String
+        package let folderLockId: String
     }
 }
 
-extension Box.Path.Folder {
-    public var metadata: Box.Path.Folder.Metadata { .init(contract: contract, folderId: folderId) }
+extension Box.Path {
+    public func folderLock(_ folderLockId: String) -> Box.Path.FolderLock { .init(contract: contract, folderLockId: folderLockId) }
 }
 
-extension Box.Path.Folder.Metadata {
-    public func get(view: String? = nil) async throws(Box.Failure) -> Box.Metadatas {
-        try await self.contract.folders.metadata.get(folderId: self.folderId, BoxContracts1.Folders.Metadata.Request.GetFolderIdQuery(view: view))
-    }
+extension Box.Path.FolderLock {
+    public func delete() async throws(Box.Failure) { try await self.contract.folderLocks.delete(folderLockId: self.folderLockId) }
 }

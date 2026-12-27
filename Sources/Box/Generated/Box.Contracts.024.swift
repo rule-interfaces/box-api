@@ -1,13 +1,11 @@
 public import Box_Types
 
-extension Box.Path.MetadataTemplates {
-    public struct ItemStep: Sendable {
+extension Box.Path {
+    public struct MetadataQueries: Sendable {
         package let contract: BoxContracts.API
-        package let namespace: String
-        package let templateKey: String
     }
 }
 
-extension Box.Path.MetadataTemplates {
-    public func callAsFunction(_ namespace: String, _ templateKey: String) -> Box.Path.MetadataTemplates.ItemStep { .init(contract: contract, namespace: namespace, templateKey: templateKey) }
+extension Box.Path {
+    public var metadataQueries: Box.Path.MetadataQueries { .init(contract: contract) }
 }

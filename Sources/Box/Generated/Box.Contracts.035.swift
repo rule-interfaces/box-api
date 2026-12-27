@@ -1,26 +1,19 @@
-public import Box_Contracts_1
+public import Box_Contracts_2
 public import Box_Types
-public import Coder
-public import IETF_RFC_3339
+public import Box_Types_1
 
 extension Box.Path {
-    public struct Tasks: Sendable {
+    public struct Invites: Sendable {
         package let contract: BoxContracts.API
     }
 }
 
 extension Box.Path {
-    public var tasks: Box.Path.Tasks { .init(contract: contract) }
+    public var invites: Box.Path.Invites { .init(contract: contract) }
 }
 
-extension Box.Path.Tasks {
-    public func create(
-        item: BoxContracts1.Tasks.Request.Create.Item,
-        action: BoxContracts1.Tasks.Request.Create.Action? = nil,
-        message: String? = nil,
-        dueAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-        completionRule: BoxContracts1.Tasks.Request.Create.CompletionRule? = nil
-    ) async throws(Box.Failure) -> Box.Task {
-        try await self.contract.tasks.create(BoxContracts1.Tasks.Request.Create(item: item, action: action, message: message, dueAt: dueAt, completionRule: completionRule))
+extension Box.Path.Invites {
+    public func create(_ query: BoxContracts2.Invites.Request.CreateQuery, _ request: BoxContracts2.Invites.Request.Create) async throws(Box.Failure) -> Box.Invite {
+        try await self.contract.invites.create(query, request)
     }
 }

@@ -1,19 +1,17 @@
-import Box_Contracts_2
+import Box_Contracts_1
 public import Box_Types
-public import Box_Types_1
 
-extension Box.Path {
-    public struct MetadataTaxonomies: Sendable {
+extension Box.Path.File {
+    public struct Tasks: Sendable {
         package let contract: BoxContracts.API
+        package let fileId: String
     }
 }
 
-extension Box.Path {
-    public var metadataTaxonomies: Box.Path.MetadataTaxonomies { .init(contract: contract) }
+extension Box.Path.File {
+    public var tasks: Box.Path.File.Tasks { .init(contract: contract, fileId: fileId) }
 }
 
-extension Box.Path.MetadataTaxonomies {
-    public func create(displayName: String, namespace: String, key: String? = nil) async throws(Box.Failure) -> Box.MetadataTaxonomy {
-        try await self.contract.metadataTaxonomies.create(BoxContracts2.MetadataTaxonomies.Request.Create(displayName: displayName, namespace: namespace, key: key))
-    }
+extension Box.Path.File.Tasks {
+    public func list() async throws(Box.Failure) -> Box.Tasks { try await self.contract.files.tasks.list(fileId: self.fileId) }
 }

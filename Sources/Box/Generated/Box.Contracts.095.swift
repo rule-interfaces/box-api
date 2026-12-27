@@ -1,21 +1,36 @@
-import Box_Contracts_1
+public import Box_Contracts_1
 public import Box_Types
-public import Box_Types_1
-public import Form
+public import HTTP
+public import HTTP_Router_Reply
 
 extension Box.Path.File {
-    public struct Versions: Sendable {
+    public struct ThumbnailPng: Sendable {
         package let contract: BoxContracts.API
         package let fileId: String
     }
 }
 
 extension Box.Path.File {
-    public var versions: Box.Path.File.Versions { .init(contract: contract, fileId: fileId) }
+    public var thumbnailPng: Box.Path.File.ThumbnailPng { .init(contract: contract, fileId: fileId) }
 }
 
-extension Box.Path.File.Versions {
-    public func list(fields: Box.Joined<String>? = nil, limit: Int64? = nil, offset: Int64? = nil) async throws(Box.Failure) -> Box.FileVersions {
-        try await self.contract.files.versions.list(fileId: self.fileId, BoxContracts1.Files.Versions.Request.ListQuery(fields: fields, limit: limit, offset: offset))
+extension Box.Path.File.ThumbnailPng {
+    public func get(minHeight: Int64? = nil, minWidth: Int64? = nil, maxHeight: Int64? = nil, maxWidth: Int64? = nil) async throws(Box.Failure) -> BoxContracts1.Files.ThumbnailPng.Reply.GetReply {
+        try await self.contract.files.thumbnailPng.get(
+            fileId: self.fileId,
+            BoxContracts1.Files.ThumbnailPng.Request.GetQuery(minHeight: minHeight, minWidth: minWidth, maxHeight: maxHeight, maxWidth: maxWidth)
+        ).body
+    }
+
+    public func getReply(
+        minHeight: Int64? = nil,
+        minWidth: Int64? = nil,
+        maxHeight: Int64? = nil,
+        maxWidth: Int64? = nil
+    ) async throws(Box.Failure) -> HTTP.Reply.Message<BoxContracts1.Files.ThumbnailPng.Reply.GetHeaders, BoxContracts1.Files.ThumbnailPng.Reply.GetReply> {
+        try await self.contract.files.thumbnailPng.get(
+            fileId: self.fileId,
+            BoxContracts1.Files.ThumbnailPng.Request.GetQuery(minHeight: minHeight, minWidth: minWidth, maxHeight: maxHeight, maxWidth: maxWidth)
+        )
     }
 }

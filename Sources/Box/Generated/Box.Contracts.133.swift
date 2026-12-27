@@ -1,19 +1,27 @@
-import Box_Contracts_2
+public import Box_Contracts_2
 public import Box_Types
+public import Box_Types_1
+public import Form
 
-extension Box.Path.Group {
-    public struct Collaborations: Sendable {
+extension Box.Path {
+    public struct GroupMembership: Sendable {
         package let contract: BoxContracts.API
-        package let groupId: String
+        package let groupMembershipId: String
     }
 }
 
-extension Box.Path.Group {
-    public var collaborations: Box.Path.Group.Collaborations { .init(contract: contract, groupId: groupId) }
+extension Box.Path {
+    public func groupMembership(_ groupMembershipId: String) -> Box.Path.GroupMembership { .init(contract: contract, groupMembershipId: groupMembershipId) }
 }
 
-extension Box.Path.Group.Collaborations {
-    public func list(limit: Int64? = nil, offset: Int64? = nil) async throws(Box.Failure) -> Box.CollaborationsOffsetPaginated {
-        try await self.contract.groups.collaborations.list(groupId: self.groupId, BoxContracts2.Groups.Collaborations.Request.ListQuery(limit: limit, offset: offset))
+extension Box.Path.GroupMembership {
+    public func get(fields: Box.Joined<String>? = nil) async throws(Box.Failure) -> Box.GroupMembership {
+        try await self.contract.groupMemberships.get(groupMembershipId: self.groupMembershipId, BoxContracts2.GroupMemberships.Request.GetQuery(fields: fields))
     }
+
+    public func update(_ query: BoxContracts2.GroupMemberships.Request.UpdateQuery, _ request: BoxContracts2.GroupMemberships.Request.Update) async throws(Box.Failure) -> Box.GroupMembership {
+        try await self.contract.groupMemberships.update(groupMembershipId: self.groupMembershipId, query, request)
+    }
+
+    public func delete() async throws(Box.Failure) { try await self.contract.groupMemberships.delete(groupMembershipId: self.groupMembershipId) }
 }

@@ -3,25 +3,31 @@ public import Box_Types
 public import Box_Types_1
 
 extension Box.Path.Taxonomy {
-    public struct LevelIndex: Sendable {
+    public struct Node: Sendable {
         package let contract: BoxContracts.API
         package let namespace: String
         package let taxonomyKey: String
-        package let levelIndex: Int64
+        package let nodeId: String
     }
 }
 
 extension Box.Path.Taxonomy {
-    public func levelIndex(_ levelIndex: Int64) -> Box.Path.Taxonomy.LevelIndex { .init(contract: contract, namespace: namespace, taxonomyKey: taxonomyKey, levelIndex: levelIndex) }
+    public func node(_ nodeId: String) -> Box.Path.Taxonomy.Node { .init(contract: contract, namespace: namespace, taxonomyKey: taxonomyKey, nodeId: nodeId) }
 }
 
-extension Box.Path.Taxonomy.LevelIndex {
-    public func update(displayName: String, description: String? = nil) async throws(Box.Failure) -> Box.MetadataTaxonomyLevel {
-        try await self.contract.metadataTaxonomies.levels.update(
+extension Box.Path.Taxonomy.Node {
+    public func get() async throws(Box.Failure) -> Box.MetadataTaxonomyNode {
+        try await self.contract.metadataTaxonomies.nodes.get(namespace: self.namespace, taxonomyKey: self.taxonomyKey, nodeId: self.nodeId)
+    }
+
+    public func update(displayName: String? = nil) async throws(Box.Failure) -> Box.MetadataTaxonomyNode {
+        try await self.contract.metadataTaxonomies.nodes.update(
             namespace: self.namespace,
             taxonomyKey: self.taxonomyKey,
-            levelIndex: self.levelIndex,
-            BoxContracts2.MetadataTaxonomies.Levels.Request.Update(displayName: displayName, description: description)
+            nodeId: self.nodeId,
+            BoxContracts2.MetadataTaxonomies.Nodes.Request.Update(displayName: displayName)
         )
     }
+
+    public func delete() async throws(Box.Failure) { try await self.contract.metadataTaxonomies.nodes.delete(namespace: self.namespace, taxonomyKey: self.taxonomyKey, nodeId: self.nodeId) }
 }

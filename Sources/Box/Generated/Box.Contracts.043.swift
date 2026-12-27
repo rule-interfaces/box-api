@@ -1,19 +1,19 @@
 import Box_Contracts_2
 public import Box_Types
-public import Box_Types_1
+public import Form
 
-extension Box.Path.Groups {
-    public struct TerminateSessions: Sendable {
+extension Box.Path {
+    public struct RecentItems: Sendable {
         package let contract: BoxContracts.API
     }
 }
 
-extension Box.Path.Groups {
-    public var terminateSessions: Box.Path.Groups.TerminateSessions { .init(contract: contract) }
+extension Box.Path {
+    public var recentItems: Box.Path.RecentItems { .init(contract: contract) }
 }
 
-extension Box.Path.Groups.TerminateSessions {
-    public func create(groupIds: [String]) async throws(Box.Failure) -> Box.SessionTerminationMessage {
-        try await self.contract.groups.terminateSessions.create(BoxContracts2.Groups.TerminateSessions.Request.Create(groupIds: groupIds))
+extension Box.Path.RecentItems {
+    public func get(fields: Box.Joined<String>? = nil, limit: Int64? = nil, marker: String? = nil) async throws(Box.Failure) -> Box.RecentItems {
+        try await self.contract.recentItems.get(BoxContracts2.RecentItems.Request.GetQuery(fields: fields, limit: limit, marker: marker))
     }
 }

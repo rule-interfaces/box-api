@@ -1,33 +1,22 @@
 import Box_Contracts_1
 public import Box_Types
 public import Box_Types_1
-public import Byte
-public import HTTP
-public import HTTP_Router
-public import HTTP_Router_Multipart
-public import HTTP_Router_Reply
 
 extension Box.Path.User {
-    public struct Avatar: Sendable {
+    public struct EmailAliases: Sendable {
         package let contract: BoxContracts.API
         package let userId: String
     }
 }
 
 extension Box.Path.User {
-    public var avatar: Box.Path.User.Avatar { .init(contract: contract, userId: userId) }
+    public var emailAliases: Box.Path.User.EmailAliases { .init(contract: contract, userId: userId) }
 }
 
-extension Box.Path.User.Avatar {
-    public func get() async throws(Box.Failure) -> [Byte] { try await self.contract.users.avatar.get(userId: self.userId) }
+extension Box.Path.User.EmailAliases {
+    public func list() async throws(Box.Failure) -> Box.EmailAliases { try await self.contract.users.emailAliases.list(userId: self.userId) }
 
-    public func create(pic: HTTP.Body.Multipart.File) async throws(Box.Failure) -> Box.UserAvatar {
-        try await self.contract.users.avatar.create(userId: self.userId, BoxContracts1.Users.Avatar.Request.Create(pic: pic)).body
-    }
-
-    public func delete() async throws(Box.Failure) { try await self.contract.users.avatar.delete(userId: self.userId) }
-
-    public func createReply(pic: HTTP.Body.Multipart.File) async throws(Box.Failure) -> HTTP.Reply.Message<HTTP.Reply.Nothing, Box.UserAvatar> {
-        try await self.contract.users.avatar.create(userId: self.userId, BoxContracts1.Users.Avatar.Request.Create(pic: pic))
+    public func create(email: String) async throws(Box.Failure) -> Box.EmailAlias {
+        try await self.contract.users.emailAliases.create(userId: self.userId, BoxContracts1.Users.EmailAliases.Request.Create(email: email))
     }
 }

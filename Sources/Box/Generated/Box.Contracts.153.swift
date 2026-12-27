@@ -2,24 +2,24 @@ import Box_Contracts_2
 public import Box_Types
 
 extension Box.Path {
-    public struct ShieldInformationBarrierSegmentMember: Sendable {
+    public struct ShieldInformationBarrierSegmentRestriction: Sendable {
         package let contract: BoxContracts.API
-        package let shieldInformationBarrierSegmentMemberId: String
+        package let shieldInformationBarrierSegmentRestrictionId: String
     }
 }
 
 extension Box.Path {
-    public func shieldInformationBarrierSegmentMember(_ shieldInformationBarrierSegmentMemberId: String) -> Box.Path.ShieldInformationBarrierSegmentMember {
-        .init(contract: contract, shieldInformationBarrierSegmentMemberId: shieldInformationBarrierSegmentMemberId)
+    public func shieldInformationBarrierSegmentRestriction(_ shieldInformationBarrierSegmentRestrictionId: String) -> Box.Path.ShieldInformationBarrierSegmentRestriction {
+        .init(contract: contract, shieldInformationBarrierSegmentRestrictionId: shieldInformationBarrierSegmentRestrictionId)
     }
 }
 
-extension Box.Path.ShieldInformationBarrierSegmentMember {
-    public func get() async throws(Box.Failure) -> Box.ShieldInformationBarrierSegmentMember {
-        try await self.contract.shieldInformationBarrierSegmentMembers.get(shieldInformationBarrierSegmentMemberId: self.shieldInformationBarrierSegmentMemberId)
+extension Box.Path.ShieldInformationBarrierSegmentRestriction {
+    public func get() async throws(Box.Failure) -> Box.ShieldInformationBarrierSegmentRestriction {
+        try await self.contract.shieldInformationBarrierSegmentRestrictions.get(shieldInformationBarrierSegmentRestrictionId: self.shieldInformationBarrierSegmentRestrictionId)
     }
 
     public func delete() async throws(Box.Failure) {
-        try await self.contract.shieldInformationBarrierSegmentMembers.delete(shieldInformationBarrierSegmentMemberId: self.shieldInformationBarrierSegmentMemberId)
+        try await self.contract.shieldInformationBarrierSegmentRestrictions.delete(shieldInformationBarrierSegmentRestrictionId: self.shieldInformationBarrierSegmentRestrictionId)
     }
 }

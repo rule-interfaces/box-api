@@ -3,33 +3,21 @@ public import Box_Types
 public import Box_Types_1
 
 extension Box.Path {
-    public struct ShieldInformationBarrierSegmentRestrictions: Sendable {
+    public struct CollaborationWhitelistExemptTargets: Sendable {
         package let contract: BoxContracts.API
     }
 }
 
 extension Box.Path {
-    public var shieldInformationBarrierSegmentRestrictions: Box.Path.ShieldInformationBarrierSegmentRestrictions { .init(contract: contract) }
+    public var collaborationWhitelistExemptTargets: Box.Path.CollaborationWhitelistExemptTargets { .init(contract: contract) }
 }
 
-extension Box.Path.ShieldInformationBarrierSegmentRestrictions {
-    public func get(shieldInformationBarrierSegmentId: String, marker: String? = nil, limit: Int64? = nil) async throws(Box.Failure) -> Box.ShieldInformationBarrierSegmentRestrictions {
-        try await self.contract.shieldInformationBarrierSegmentRestrictions.get(
-            BoxContracts2.ShieldInformationBarrierSegmentRestrictions.Request.GetQuery(shieldInformationBarrierSegmentId: shieldInformationBarrierSegmentId, marker: marker, limit: limit)
-        )
+extension Box.Path.CollaborationWhitelistExemptTargets {
+    public func get(marker: String? = nil, limit: Int64? = nil) async throws(Box.Failure) -> Box.CollaborationAllowlistExemptTargets {
+        try await self.contract.collaborationWhitelistExemptTargets.get(BoxContracts2.CollaborationWhitelistExemptTargets.Request.GetQuery(marker: marker, limit: limit))
     }
 
-    public func create(
-        shieldInformationBarrierSegment: BoxContracts2.ShieldInformationBarrierSegmentRestrictions.Request.Create.ShieldInformationBarrierSegment,
-        restrictedSegment: BoxContracts2.ShieldInformationBarrierSegmentRestrictions.Request.Create.RestrictedSegment,
-        shieldInformationBarrier: Box.ShieldInformationBarrierBase? = nil
-    ) async throws(Box.Failure) -> Box.ShieldInformationBarrierSegmentRestriction {
-        try await self.contract.shieldInformationBarrierSegmentRestrictions.create(
-            BoxContracts2.ShieldInformationBarrierSegmentRestrictions.Request.Create(
-                shieldInformationBarrierSegment: shieldInformationBarrierSegment,
-                restrictedSegment: restrictedSegment,
-                shieldInformationBarrier: shieldInformationBarrier
-            )
-        )
+    public func create(user: BoxContracts2.CollaborationWhitelistExemptTargets.Request.Create.User) async throws(Box.Failure) -> Box.CollaborationAllowlistExemptTarget {
+        try await self.contract.collaborationWhitelistExemptTargets.create(BoxContracts2.CollaborationWhitelistExemptTargets.Request.Create(user: user))
     }
 }

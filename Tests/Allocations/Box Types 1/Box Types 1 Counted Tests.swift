@@ -10,7 +10,7 @@
         @Test
         func `Shape of a list joined by commas`() {
             let fields = Box.Joined<Swift.String>.fields
-            Self.record("Box.Joined.Fields.shape", expected: 10) {
+            Self.record("Box.Joined.Fields.shape", expected: 2) {
                 Benchmark.consume(fields.shape)
             }
         }

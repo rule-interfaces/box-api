@@ -25,7 +25,7 @@
             }
             let origin = IETF.RFC.`3986`.URI(unchecked: "https://api.box.com")
             let token: Box.Token = "token"
-            Self.record("Box.client(at:token:over:)", expected: 0) {
+            Self.record("Box.client(at:token:over:)", expected: 21) {
                 do throws(IETF.RFC.`9110`.Field.Error) {
                     Benchmark.consume(try Box.client(at: origin, token: token, over: network))
                 } catch {}

@@ -1,12 +1,11 @@
 # Notice
 
-`openapi.json` in this folder is Box's description of the Box Platform API, copied from
-https://github.com/box/box-openapi at commit `048831234d25bc6a096f783db76f394d92d0cdea` (committed 22 December 2026),
-where it has the same name. It was copied on 27 December 2026; it was then still the newest version there.
-It is licensed under the Apache License 2.0, the text of which is in `LICENSE`, unchanged from that commit.
+`openapi.json` in this folder is Box's description of the Box Platform API, copied unchanged from
+https://github.com/box/box-openapi, where it has the same name on `main`. The weekly update (`.github/workflows/update.yml`) copies it
+again, from the address in `source.json`, so the history of the file says when its copy was made.
+It is licensed under the Apache License 2.0, the text of which is in `LICENSE`, unchanged from there; the update
+stops when that text changes.
 The file names Box's terms of service (https://cloud.app.box.com/s/rmwxu64h1ipr41u49w3bbuvbsa29wku9).
-
-The file was not changed: it is byte-identical to the one at that commit.
 
 ## Corrections
 

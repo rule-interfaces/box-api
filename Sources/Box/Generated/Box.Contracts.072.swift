@@ -1,6 +1,4 @@
 public import Box_Contracts_2
-public import Box_Types
-public import Box_Types_1
 
 extension Box.Path.IntegrationMappings {
     public struct Teams: Sendable {
@@ -24,10 +22,7 @@ extension Box.Path.IntegrationMappings.Teams {
         )
     }
 
-    public func create(
-        partnerItem: Box.IntegrationMappingPartnerItemTeamsCreateRequest,
-        boxItem: BoxContracts2.IntegrationMappings.Teams.Request.Create.BoxItem
-    ) async throws(Box.Failure) -> Box.IntegrationMappingTeams {
+    public func create(partnerItem: Box.IntegrationMappingPartnerItemTeamsCreateRequest, boxItem: Box.FolderReference) async throws(Box.Failure) -> Box.IntegrationMappingTeams {
         try await self.contract.integrationMappings.teams.create(BoxContracts2.IntegrationMappings.Teams.Request.Create(partnerItem: partnerItem, boxItem: boxItem))
     }
 }

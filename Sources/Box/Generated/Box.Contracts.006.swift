@@ -1,6 +1,4 @@
 public import Box_Contracts_1
-public import Box_Types
-public import Box_Types_1
 public import Byte
 public import HTTP
 public import HTTP_Router_Reply
@@ -29,17 +27,24 @@ extension Box.Path.Files.UploadSession {
         try await self.contract.files.uploadSessions.plan(uploadSessionId: self.uploadSessionId, BoxContracts1.Files.UploadSessions.Request.Plan(parts: parts))
     }
 
-    public func commit(
-        _ headers: BoxContracts1.Files.UploadSessions.Request.CommitHeaders,
-        _ request: BoxContracts1.Files.UploadSessions.Request.Commit
-    ) async throws(Box.Failure) -> BoxContracts1.Files.UploadSessions.Reply.CommitReply {
-        try await self.contract.files.uploadSessions.commit(uploadSessionId: self.uploadSessionId, headers, request).body
+    public func commit(parts: [Box.UploadPart], digest: String, ifMatch: String? = nil, ifNoneMatch: String? = nil) async throws(Box.Failure) -> BoxContracts1.Files.UploadSessions.Reply.CommitReply {
+        try await self.contract.files.uploadSessions.commit(
+            uploadSessionId: self.uploadSessionId,
+            BoxContracts1.Files.UploadSessions.Request.CommitHeaders(digest: digest, ifMatch: ifMatch, ifNoneMatch: ifNoneMatch),
+            BoxContracts1.Files.UploadSessions.Request.Commit(parts: parts)
+        ).body
     }
 
     public func commitReply(
-        _ headers: BoxContracts1.Files.UploadSessions.Request.CommitHeaders,
-        _ request: BoxContracts1.Files.UploadSessions.Request.Commit
+        parts: [Box.UploadPart],
+        digest: String,
+        ifMatch: String? = nil,
+        ifNoneMatch: String? = nil
     ) async throws(Box.Failure) -> HTTP.Reply.Message<BoxContracts1.Files.UploadSessions.Reply.CommitHeaders, BoxContracts1.Files.UploadSessions.Reply.CommitReply> {
-        try await self.contract.files.uploadSessions.commit(uploadSessionId: self.uploadSessionId, headers, request)
+        try await self.contract.files.uploadSessions.commit(
+            uploadSessionId: self.uploadSessionId,
+            BoxContracts1.Files.UploadSessions.Request.CommitHeaders(digest: digest, ifMatch: ifMatch, ifNoneMatch: ifNoneMatch),
+            BoxContracts1.Files.UploadSessions.Request.Commit(parts: parts)
+        )
     }
 }

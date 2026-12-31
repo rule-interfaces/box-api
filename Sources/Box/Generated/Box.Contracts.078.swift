@@ -1,6 +1,4 @@
 public import Box_Contracts_2
-public import Box_Types
-public import Box_Types_1
 
 extension Box.Path.Ai {
     public struct ExtractStructured: Sendable {
@@ -17,7 +15,7 @@ extension Box.Path.Ai.ExtractStructured {
         items: [Box.AiItemBase],
         metadataTemplate: BoxContracts2.Ai.ExtractStructured.Request.Create.MetadataTemplate? = nil,
         fields: [BoxContracts2.Ai.ExtractStructured.Request.Create.Fields]? = nil,
-        aiAgent: BoxContracts2.Ai.ExtractStructured.Request.Create.AiAgent? = nil,
+        aiAgent: Box.AiExtractStructuredAgent? = nil,
         includeConfidenceScore: Bool? = nil,
         includeReference: Bool? = nil,
         taxonomySources: [Box.AiTaxonomySource]? = nil

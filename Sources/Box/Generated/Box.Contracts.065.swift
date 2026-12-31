@@ -1,6 +1,4 @@
 public import Box_Contracts_2
-public import Box_Types
-public import Box_Types_1
 
 extension Box.Path {
     public struct SignRequests: Sendable {
@@ -35,7 +33,7 @@ extension Box.Path.SignRequests {
         requestFlow: String? = nil,
         sourceFiles: [Box.FileBase?]? = nil,
         signatureColor: BoxContracts2.SignRequests.Request.Create.SignatureColor? = nil,
-        parentFolder: BoxContracts2.SignRequests.Request.Create.ParentFolder? = nil
+        parentFolder: Box.FolderMini? = nil
     ) async throws(Box.Failure) -> Box.SignRequest {
         try await self.contract.signRequests.create(
             BoxContracts2.SignRequests.Request.Create(

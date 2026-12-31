@@ -47,8 +47,9 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "Box Types 1",
+            name: "Box Types",
             dependencies: [
+                .product(name: "Byte", package: "byte"),
                 .product(name: "Coder", package: "coder"),
                 .product(name: "Coder Macros", package: "coder"),
                 .product(name: "Email", package: "email"),
@@ -56,23 +57,6 @@ let package = Package(
                 .product(name: "Form", package: "form"),
                 .product(name: "Form IETF RFC 3339", package: "form"),
                 .product(name: "Form Macros", package: "form"),
-                .product(name: "IETF RFC 3339", package: "ietf-rfc-3339"),
-                .product(name: "IETF RFC 9562", package: "ietf-rfc-9562"),
-                .product(name: "JSON", package: "json"),
-                .product(name: "JSON IETF RFC 3339", package: "json"),
-                .product(name: "JSON IETF RFC 9562", package: "json"),
-                .product(name: "JSON Macros", package: "json"),
-            ]
-        ),
-        .target(
-            name: "Box Types",
-            dependencies: [
-                .target(name: "Box Types 1"),
-                .product(name: "Byte", package: "byte"),
-                .product(name: "Coder", package: "coder"),
-                .product(name: "Coder Macros", package: "coder"),
-                .product(name: "Email", package: "email"),
-                .product(name: "Email JSON", package: "email"),
                 .product(name: "HTTP", package: "http"),
                 .product(name: "HTTP Router", package: "http-router"),
                 .product(name: "HTTP Router Interface", package: "http-router"),
@@ -88,7 +72,6 @@ let package = Package(
         .target(
             name: "Box Contracts 1",
             dependencies: [
-                .target(name: "Box Types 1"),
                 .target(name: "Box Types"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Coder", package: "coder"),
@@ -117,7 +100,6 @@ let package = Package(
         .target(
             name: "Box Contracts 2",
             dependencies: [
-                .target(name: "Box Types 1"),
                 .target(name: "Box Types"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Coder", package: "coder"),
@@ -142,7 +124,6 @@ let package = Package(
         .target(
             name: "Box",
             dependencies: [
-                .target(name: "Box Types 1"),
                 .target(name: "Box Types"),
                 .target(name: "Box Contracts 1"),
                 .target(name: "Box Contracts 2"),

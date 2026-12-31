@@ -1,5 +1,4 @@
 public import Box_Contracts_1
-public import Box_Types
 
 extension Box.Path.File.Metadata.Global {
     public struct BoxSkillsCards: Sendable {

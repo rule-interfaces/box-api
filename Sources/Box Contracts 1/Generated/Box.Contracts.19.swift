@@ -70,7 +70,7 @@ extension BoxContracts1.Folders.Items.Request {
 }
 
 extension BoxContracts1.Folders.Items.Request {
-    public struct ListHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListHeaders: Hashable, HTTP.Header.Record {
         public var boxapi: String?
 
         public init(boxapi: String? = nil) {

@@ -1,5 +1,4 @@
 public import Box_Types
-public import Box_Types_1
 import Coder_Macros
 public import Form
 public import Form_Macros
@@ -117,7 +116,7 @@ extension BoxContracts1.Files.Versions.Request {
 }
 
 extension BoxContracts1.Files.Versions.Request {
-    public struct DeleteHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteHeaders: Hashable, HTTP.Header.Record {
         public var ifMatch: String?
 
         public init(ifMatch: String? = nil) {

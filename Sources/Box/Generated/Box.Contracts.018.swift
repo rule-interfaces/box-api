@@ -1,6 +1,5 @@
 import Box_Contracts_1
 public import Box_Types
-public import Box_Types_1
 public import Coder
 public import IETF_RFC_9562
 

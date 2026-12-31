@@ -1,6 +1,4 @@
 public import Box_Contracts_1
-public import Box_Types
-public import Box_Types_1
 public import Form
 
 extension Box.Path {

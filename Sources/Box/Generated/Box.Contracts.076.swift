@@ -1,6 +1,4 @@
 public import Box_Contracts_2
-public import Box_Types
-public import Box_Types_1
 
 extension Box.Path.Ai {
     public struct TextGen: Sendable {
@@ -17,7 +15,7 @@ extension Box.Path.Ai.TextGen {
         prompt: String,
         items: [BoxContracts2.Ai.TextGen.Request.Create.Items],
         dialogueHistory: [Box.AiDialogueHistory]? = nil,
-        aiAgent: BoxContracts2.Ai.TextGen.Request.Create.AiAgent? = nil
+        aiAgent: Box.AiTextGenAgent? = nil
     ) async throws(Box.Failure) -> Box.AiResponse {
         try await self.contract.ai.textGen.create(BoxContracts2.Ai.TextGen.Request.Create(prompt: prompt, items: items, dialogueHistory: dialogueHistory, aiAgent: aiAgent))
     }

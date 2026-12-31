@@ -42,7 +42,7 @@ extension BoxContracts2.ZipDownloads.Content {
 }
 
 extension BoxContracts2.ZipDownloads.Content.Reply {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var contentDisposition: String?
 
         public init(contentDisposition: String? = nil) {

@@ -1,5 +1,4 @@
 public import Box_Types
-public import Box_Types_1
 public import Form
 public import Form_Macros
 public import HTTP
@@ -117,6 +116,7 @@ extension BoxContracts2.AiAgents.Request {
         public var textGen: Box.AiStudioAgentTextGen?
         public var extract: Box.AiStudioAgentExtract?
 
+        @inline(never)
         public init(
             name: String,
             accessState: String,
@@ -181,6 +181,7 @@ extension BoxContracts2.AiAgents.Request {
         public var textGen: Box.AiStudioAgentTextGen?
         public var extract: Box.AiStudioAgentExtract?
 
+        @inline(never)
         public init(
             name: String,
             accessState: String,

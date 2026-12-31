@@ -1,18 +1,17 @@
-public import Box_Types_1
 public import JSON
 public import JSON_Macros
 
 extension Box {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SignRequests: Hashable, Sendable, JSON.Coded {
-        public var limit: Int64?
-        public var nextMarker: String?
-        public var entries: [Box.SignRequest]?
+    public struct TrackingCode: Hashable, Sendable, JSON.Coded {
+        public var type: String?
+        public var name: String?
+        public var value: String?
 
-        public init(limit: Int64? = nil, nextMarker: String? = nil, entries: [Box.SignRequest]? = nil) {
-            self.limit = limit
-            self.nextMarker = nextMarker
-            self.entries = entries
+        public init(type: String? = nil, name: String? = nil, value: String? = nil) {
+            self.type = type
+            self.name = name
+            self.value = value
         }
     }
 }

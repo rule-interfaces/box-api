@@ -1,6 +1,4 @@
 public import Box_Contracts_2
-public import Box_Types
-public import Box_Types_1
 public import Form
 
 extension Box.Path {
@@ -19,8 +17,27 @@ extension Box.Path.Group {
         try await self.contract.groups.get(groupId: self.groupId, BoxContracts2.Groups.Request.GetQuery(fields: fields))
     }
 
-    public func update(_ query: BoxContracts2.Groups.Request.UpdateQuery, _ request: BoxContracts2.Groups.Request.Update) async throws(Box.Failure) -> Box.GroupFull {
-        try await self.contract.groups.update(groupId: self.groupId, query, request)
+    public func update(
+        fields: Box.Joined<String>? = nil,
+        name: String? = nil,
+        provenance: String? = nil,
+        externalSyncIdentifier: String? = nil,
+        description: String? = nil,
+        invitabilityLevel: BoxContracts2.Groups.Request.Update.InvitabilityLevel? = nil,
+        memberViewabilityLevel: BoxContracts2.Groups.Request.Update.MemberViewabilityLevel? = nil
+    ) async throws(Box.Failure) -> Box.GroupFull {
+        try await self.contract.groups.update(
+            groupId: self.groupId,
+            BoxContracts2.Groups.Request.UpdateQuery(fields: fields),
+            BoxContracts2.Groups.Request.Update(
+                name: name,
+                provenance: provenance,
+                externalSyncIdentifier: externalSyncIdentifier,
+                description: description,
+                invitabilityLevel: invitabilityLevel,
+                memberViewabilityLevel: memberViewabilityLevel
+            )
+        )
     }
 
     public func delete() async throws(Box.Failure) { try await self.contract.groups.delete(groupId: self.groupId) }

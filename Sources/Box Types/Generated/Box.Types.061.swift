@@ -1,37 +1,63 @@
-public import Box_Types_1
 public import JSON
 public import JSON_Macros
 
 extension Box {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AiAgentExtract: Hashable, Sendable, JSON.Coded {
-        public let type: Box.AiAgentExtract.TypeValue
-        public var longText: Box.AiAgentLongTextTool?
-        public var basicText: Box.AiAgentBasicTextTool?
-        public var basicImage: Box.AiAgentBasicTextTool?
+    public struct ItemsOffsetPaginated: Hashable, Sendable, JSON.Coded {
+        public var totalCount: Int64?
+        public var limit: Int64?
+        public var offset: Int64?
+        public var order: [Box.ItemsOffsetPaginated.Order]?
+        public var entries: [Box.Item]?
 
-        public init(longText: Box.AiAgentLongTextTool? = nil, basicText: Box.AiAgentBasicTextTool? = nil, basicImage: Box.AiAgentBasicTextTool? = nil) {
-            self.longText = longText
-            self.basicText = basicText
-            self.basicImage = basicImage
-            self.type = .aiAgentExtract
-        }
-
-        private init(type: Box.AiAgentExtract.TypeValue, longText: Box.AiAgentLongTextTool?, basicText: Box.AiAgentBasicTextTool?, basicImage: Box.AiAgentBasicTextTool?) {
-            self.type = type
-            self.longText = longText
-            self.basicText = basicText
-            self.basicImage = basicImage
+        public init(totalCount: Int64? = nil, limit: Int64? = nil, offset: Int64? = nil, order: [Box.ItemsOffsetPaginated.Order]? = nil, entries: [Box.Item]? = nil) {
+            self.totalCount = totalCount
+            self.limit = limit
+            self.offset = offset
+            self.order = order
+            self.entries = entries
         }
     }
 }
 
-extension Box.AiAgentExtract.TypeValue {
-    public var description: String { rawValue }
+extension Box.ItemsOffsetPaginated.Order.Direction {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "ASC": .asc
+            case "DESC": .desc
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .asc: "ASC"
+        case .desc: "DESC"
+        case .other(let value): value
+        }
+    }
 }
 
-extension Box.AiAgentExtract {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case aiAgentExtract = "ai_agent_extract"
+extension Box.ItemsOffsetPaginated.Order {
+    public enum Direction: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case asc
+        case desc
+        case other(String)
+    }
+}
+
+extension Box.ItemsOffsetPaginated {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Order: Hashable, Sendable, JSON.Coded {
+        public var by: String?
+        public var direction: Box.ItemsOffsetPaginated.Order.Direction?
+
+        public init(by: String? = nil, direction: Box.ItemsOffsetPaginated.Order.Direction? = nil) {
+            self.by = by
+            self.direction = direction
+        }
     }
 }

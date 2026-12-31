@@ -278,25 +278,9 @@
     "PUT /webhooks/{webhook_id}": "webhook(_:).update"
   },
   "cases": {
-    "Box.API.Ai.Ask.Request.Create.AiAgent": {
-      "AiAgentAsk": "aiAgentAsk",
-      "AiAgentReference": "aiAgentReference"
-    },
     "Box.API.Ai.Ask.Request.Create.Mode": {
       "multiple_item_qa": "multipleItemQa",
       "single_item_qa": "singleItemQa"
-    },
-    "Box.API.Ai.Extract.Request.Create.AiAgent": {
-      "AiAgentExtract": "aiAgentExtract",
-      "AiAgentReference": "aiAgentReference"
-    },
-    "Box.API.Ai.ExtractStructured.Request.Create.AiAgent": {
-      "AiAgentExtractStructured": "aiAgentExtractStructured",
-      "AiAgentReference": "aiAgentReference"
-    },
-    "Box.API.Ai.TextGen.Request.Create.AiAgent": {
-      "AiAgentReference": "aiAgentReference",
-      "AiAgentTextGen": "aiAgentTextGen"
     },
     "Box.API.Ai.TextGen.Request.Create.Items.TypeValue": {
       "file": "file"
@@ -528,12 +512,6 @@
       "202": "accepted",
       "302": "status302"
     },
-    "Box.API.Files.Metadata.Global.BoxSkillsCards.Request.UpdateBody.Value": {
-      "KeywordSkillCard": "keywordSkillCard",
-      "StatusSkillCard": "statusSkillCard",
-      "TimelineSkillCard": "timelineSkillCard",
-      "TranscriptSkillCard": "transcriptSkillCard"
-    },
     "Box.API.Files.Metadata.Request.UpdateBody.Op": {
       "add": "add",
       "copy": "copy",
@@ -551,20 +529,10 @@
       "company": "company",
       "open": "open"
     },
-    "Box.API.Files.Request.Update.SharedLink.OneTimePasscode": {
-      "SharedLinkOtpWritableAllowlist": "sharedLinkOtpWritableAllowlist",
-      "SharedLinkOtpWritableNone": "sharedLinkOtpWritableNone",
-      "SharedLinkOtpWritableOpen": "sharedLinkOtpWritableOpen"
-    },
     "Box.API.Files.Request.UpdateSharedLink.SharedLink.Access": {
       "collaborators": "collaborators",
       "company": "company",
       "open": "open"
-    },
-    "Box.API.Files.Request.UpdateSharedLink.SharedLink.OneTimePasscode": {
-      "SharedLinkOtpWritableAllowlist": "sharedLinkOtpWritableAllowlist",
-      "SharedLinkOtpWritableNone": "sharedLinkOtpWritableNone",
-      "SharedLinkOtpWritableOpen": "sharedLinkOtpWritableOpen"
     },
     "Box.API.Files.ThumbnailJpg.Reply.GetReply": {
       "200": "ok",
@@ -629,11 +597,6 @@
       "company": "company",
       "open": "open"
     },
-    "Box.API.Folders.Request.Update.SharedLink.OneTimePasscode": {
-      "SharedLinkOtpWritableAllowlist": "sharedLinkOtpWritableAllowlist",
-      "SharedLinkOtpWritableNone": "sharedLinkOtpWritableNone",
-      "SharedLinkOtpWritableOpen": "sharedLinkOtpWritableOpen"
-    },
     "Box.API.Folders.Request.Update.SyncState": {
       "not_synced": "notSynced",
       "partially_synced": "partiallySynced",
@@ -643,11 +606,6 @@
       "collaborators": "collaborators",
       "company": "company",
       "open": "open"
-    },
-    "Box.API.Folders.Request.UpdateSharedLink.SharedLink.OneTimePasscode": {
-      "SharedLinkOtpWritableAllowlist": "sharedLinkOtpWritableAllowlist",
-      "SharedLinkOtpWritableNone": "sharedLinkOtpWritableNone",
-      "SharedLinkOtpWritableOpen": "sharedLinkOtpWritableOpen"
     },
     "Box.API.Folders.Trash.Items.Request.ListQuery.Direction": {
       "ASC": "asc",
@@ -689,15 +647,9 @@
       "admins_only": "adminsOnly",
       "all_managed_users": "allManagedUsers"
     },
-    "Box.API.IntegrationMappings.Teams.Request.Create.BoxItem.TypeValue": {
-      "folder": "folder"
-    },
     "Box.API.IntegrationMappings.Teams.Request.GetQuery.PartnerItemType": {
       "channel": "channel",
       "team": "team"
-    },
-    "Box.API.IntegrationMappings.Teams.Request.Update.BoxItem.TypeValue": {
-      "folder": "folder"
     },
     "Box.API.LegalHoldPolicyAssignments.Request.Create.AssignTo.TypeValue": {
       "file": "file",
@@ -849,9 +801,6 @@
       "disabled": "disabled",
       "pending": "pending"
     },
-    "Box.API.SignRequests.Request.Create.ParentFolder.TypeValue": {
-      "folder": "folder"
-    },
     "Box.API.SignRequests.Request.Create.SignatureColor": {
       "black": "black",
       "blue": "blue",
@@ -955,20 +904,10 @@
       "company": "company",
       "open": "open"
     },
-    "Box.API.WebLinks.Request.Update.SharedLink.OneTimePasscode": {
-      "SharedLinkOtpWritableAllowlist": "sharedLinkOtpWritableAllowlist",
-      "SharedLinkOtpWritableNone": "sharedLinkOtpWritableNone",
-      "SharedLinkOtpWritableOpen": "sharedLinkOtpWritableOpen"
-    },
     "Box.API.WebLinks.Request.UpdateSharedLink.SharedLink.Access": {
       "collaborators": "collaborators",
       "company": "company",
       "open": "open"
-    },
-    "Box.API.WebLinks.Request.UpdateSharedLink.SharedLink.OneTimePasscode": {
-      "SharedLinkOtpWritableAllowlist": "sharedLinkOtpWritableAllowlist",
-      "SharedLinkOtpWritableNone": "sharedLinkOtpWritableNone",
-      "SharedLinkOtpWritableOpen": "sharedLinkOtpWritableOpen"
     },
     "Box.API.Webhooks.Request.Create.Target.TypeValue": {
       "file": "file",
@@ -1097,6 +1036,18 @@
     "Box.AiAgentTextGen.TypeValue": {
       "ai_agent_text_gen": "aiAgentTextGen"
     },
+    "Box.AiAskAgent": {
+      "AiAgentAsk": "aiAgentAsk",
+      "AiAgentReference": "aiAgentReference"
+    },
+    "Box.AiExtractAgent": {
+      "AiAgentExtract": "aiAgentExtract",
+      "AiAgentReference": "aiAgentReference"
+    },
+    "Box.AiExtractStructuredAgent": {
+      "AiAgentExtractStructured": "aiAgentExtractStructured",
+      "AiAgentReference": "aiAgentReference"
+    },
     "Box.AiItemAsk.TypeValue": {
       "file": "file",
       "hubs": "hubs"
@@ -1144,6 +1095,10 @@
       "AiTaxonomyFileReference": "aiTaxonomyFileReference",
       "AiTaxonomyReference": "aiTaxonomyReference"
     },
+    "Box.AiTextGenAgent": {
+      "AiAgentReference": "aiAgentReference",
+      "AiAgentTextGen": "aiAgentTextGen"
+    },
     "Box.AppItem.TypeValue": {
       "app_item": "appItem"
     },
@@ -1158,27 +1113,11 @@
     "Box.AppItemAssociation.TypeValue": {
       "app_item_association": "appItemAssociation"
     },
-    "Box.AppItemEventSource.Group.GroupType": {
-      "all_users_group": "allUsersGroup",
-      "managed_group": "managedGroup"
-    },
-    "Box.AppItemEventSource.Group.TypeValue": {
-      "group": "group"
-    },
     "Box.AppItemEventSource.TypeValue": {
       "app_item": "appItem"
     },
-    "Box.AppItemEventSource.User.TypeValue": {
-      "user": "user"
-    },
-    "Box.Collaboration.AcceptanceRequirementsStatus.TermsOfServiceRequirement.TermsOfService.TypeValue": {
-      "terms_of_service": "termsOfService"
-    },
     "Box.Collaboration.AppItem.TypeValue": {
       "app_item": "appItem"
-    },
-    "Box.Collaboration.CreatedBy.TypeValue": {
-      "user": "user"
     },
     "Box.Collaboration.Item": {
       "File--Mini": "fileMini",
@@ -1212,37 +1151,243 @@
       "inbound": "inbound",
       "outbound": "outbound"
     },
-    "Box.CollaborationAllowlistExemptTarget.User.TypeValue": {
+    "Box.CollaboratorVariable.TypeValue": {
+      "variable": "variable"
+    },
+    "Box.CollaboratorVariable.VariableType": {
+      "user_list": "userList"
+    },
+    "Box.CollaboratorVariable.VariableValue.TypeValue": {
       "user": "user"
     },
     "Box.Collections.Order.Direction": {
       "ASC": "asc",
       "DESC": "desc"
     },
-    "Box.CommentFull.CreatedBy.TypeValue": {
-      "user": "user"
-    },
     "Box.Comments.Order.Direction": {
       "ASC": "asc",
       "DESC": "desc"
     },
-    "Box.DevicePinner.OwnedBy.TypeValue": {
-      "user": "user"
+    "Box.CompletionRuleVariable.TypeValue": {
+      "variable": "variable"
+    },
+    "Box.CompletionRuleVariable.VariableType": {
+      "task_completion_rule": "taskCompletionRule"
+    },
+    "Box.CompletionRuleVariable.VariableValue": {
+      "all_assignees": "allAssignees",
+      "any_assignees": "anyAssignees"
     },
     "Box.DevicePinners.Order.Direction": {
       "asc": "asc",
       "desc": "desc"
     },
-    "Box.Event.CreatedBy.TypeValue": {
-      "user": "user"
-    },
-    "Box.Event.Source": {
-      "AppItemEventSource": "appItemEventSource",
-      "EventSource": "eventSource",
-      "File": "file",
-      "Folder": "folder",
-      "GenericSource": "genericSource",
-      "User": "user"
+    "Box.Event.EventType": {
+      "ACCESS_GRANTED": "accessGranted",
+      "ACCESS_REVOKED": "accessRevoked",
+      "ADD_DEVICE_ASSOCIATION": "addDeviceAssociation",
+      "ADD_LOGIN_ACTIVITY_DEVICE": "addLoginActivityDevice",
+      "ADMIN_LOGIN": "adminLogin",
+      "ADVANCED_FOLDER_SETTINGS_UPDATE": "advancedFolderSettingsUpdate",
+      "AI_SECURITY_DETECTION": "aiSecurityDetection",
+      "ANNOTATIONV2_CREATE": "annotationv2Create",
+      "ANNOTATIONV2_DELETE": "annotationv2Delete",
+      "ANNOTATIONV2_EDIT": "annotationv2Edit",
+      "APPLICATION_CREATED": "applicationCreated",
+      "APPLICATION_PUBLIC_KEY_ADDED": "applicationPublicKeyAdded",
+      "APPLICATION_PUBLIC_KEY_DELETED": "applicationPublicKeyDeleted",
+      "BOX_AI_USER_FAILED_REQUEST": "boxAiUserFailedRequest",
+      "BOX_AI_USER_REQUEST": "boxAiUserRequest",
+      "CHANGE_ADMIN_ROLE": "changeAdminRole",
+      "CHANGE_FOLDER_PERMISSION": "changeFolderPermission",
+      "COLLABORATION_ACCEPT": "collaborationAccept",
+      "COLLABORATION_EXPIRATION": "collaborationExpiration",
+      "COLLABORATION_INVITE": "collaborationInvite",
+      "COLLABORATION_REMOVE": "collaborationRemove",
+      "COLLABORATION_ROLE_CHANGE": "collaborationRoleChange",
+      "COLLAB_ADD_COLLABORATOR": "collabAddCollaborator",
+      "COLLAB_INVITE_COLLABORATOR": "collabInviteCollaborator",
+      "COLLAB_REMOVE_COLLABORATOR": "collabRemoveCollaborator",
+      "COLLAB_ROLE_CHANGE": "collabRoleChange",
+      "COLLECTION_CREATE": "collectionCreate",
+      "COLLECTION_DELETE": "collectionDelete",
+      "COLLECTION_ITEM_CREATE": "collectionItemCreate",
+      "COLLECTION_ITEM_DELETE": "collectionItemDelete",
+      "COLLECTION_ITEM_UPDATE": "collectionItemUpdate",
+      "COLLECTION_UPDATE": "collectionUpdate",
+      "COMMENT_CREATE": "commentCreate",
+      "COMMENT_DELETE": "commentDelete",
+      "COMMENT_EDIT": "commentEdit",
+      "CONTENT_ACCESS": "contentAccess",
+      "CONTENT_RECOVERY_REPORT_CREATE": "contentRecoveryReportCreate",
+      "CONTENT_RECOVERY_REPORT_DELETE": "contentRecoveryReportDelete",
+      "CONTENT_RECOVERY_REPORT_INITIATE": "contentRecoveryReportInitiate",
+      "CONTENT_WORKFLOW_ABNORMAL_DOWNLOAD_ACTIVITY": "contentWorkflowAbnormalDownloadActivity",
+      "CONTENT_WORKFLOW_AUTOMATION_ADD": "contentWorkflowAutomationAdd",
+      "CONTENT_WORKFLOW_AUTOMATION_DELETE": "contentWorkflowAutomationDelete",
+      "CONTENT_WORKFLOW_POLICY_ADD": "contentWorkflowPolicyAdd",
+      "CONTENT_WORKFLOW_SHARING_POLICY_VIOLATION": "contentWorkflowSharingPolicyViolation",
+      "CONTENT_WORKFLOW_UPLOAD_POLICY_VIOLATION": "contentWorkflowUploadPolicyViolation",
+      "COPY": "copy",
+      "DATA_RETENTION_CREATE_RETENTION": "dataRetentionCreateRetention",
+      "DATA_RETENTION_REMOVE_RETENTION": "dataRetentionRemoveRetention",
+      "DELETE": "delete",
+      "DELETE_USER": "deleteUser",
+      "DEVICE_TRUST_CHECK_FAILED": "deviceTrustCheckFailed",
+      "DISABLE_MULTI_FACTOR_AUTH": "disableMultiFactorAuth",
+      "DOWNLOAD": "download",
+      "EDIT": "edit",
+      "EDIT_USER": "editUser",
+      "EDR_CROWDSTRIKE_ACCESS_ALLOWED_NO_CROWDSTRIKE_DEVICE": "edrCrowdstrikeAccessAllowedNoCrowdstrikeDevice",
+      "EDR_CROWDSTRIKE_ACCESS_REVOKED": "edrCrowdstrikeAccessRevoked",
+      "EDR_CROWDSTRIKE_BOX_TOOLS_OUTDATED": "edrCrowdstrikeBoxToolsOutdated",
+      "EDR_CROWDSTRIKE_DEVICE_DETECTED": "edrCrowdstrikeDeviceDetected",
+      "EDR_CROWDSTRIKE_DRIVE_OUTDATED": "edrCrowdstrikeDriveOutdated",
+      "EDR_CROWDSTRIKE_NO_BOX_TOOLS": "edrCrowdstrikeNoBoxTools",
+      "EMAIL_ALIAS_CONFIRM": "emailAliasConfirm",
+      "EMAIL_ALIAS_PRIMARY": "emailAliasPrimary",
+      "EMAIL_ALIAS_REMOVE": "emailAliasRemove",
+      "EMAIL_UPLOAD_DISABLED": "emailUploadDisabled",
+      "EMAIL_UPLOAD_ENABLED": "emailUploadEnabled",
+      "ENABLE_MULTI_FACTOR_AUTH": "enableMultiFactorAuth",
+      "ENABLE_TWO_FACTOR_AUTH": "enableTwoFactorAuth",
+      "ENTERPRISE_APP_AUTHORIZATION_UPDATE": "enterpriseAppAuthorizationUpdate",
+      "EXTERNAL_COLLAB_SECURITY_SETTINGS": "externalCollabSecuritySettings",
+      "FAILED_LOGIN": "failedLogin",
+      "FAVORITE": "favorite",
+      "FILE_MARKED_MALICIOUS": "fileMarkedMalicious",
+      "FILE_REQUEST_CREATE": "fileRequestCreate",
+      "FILE_REQUEST_DELETE": "fileRequestDelete",
+      "FILE_REQUEST_UPDATE": "fileRequestUpdate",
+      "FILE_VERSION_RESTORE": "fileVersionRestore",
+      "FILE_WATERMARKED_DOWNLOAD": "fileWatermarkedDownload",
+      "GROUP_ADD_ITEM": "groupAddItem",
+      "GROUP_ADD_USER": "groupAddUser",
+      "GROUP_ADMIN_CREATED": "groupAdminCreated",
+      "GROUP_ADMIN_DELETED": "groupAdminDeleted",
+      "GROUP_ADMIN_PERMISSIONS_UPDATED": "groupAdminPermissionsUpdated",
+      "GROUP_CREATION": "groupCreation",
+      "GROUP_DELETION": "groupDeletion",
+      "GROUP_EDITED": "groupEdited",
+      "GROUP_REMOVE_ITEM": "groupRemoveItem",
+      "GROUP_REMOVE_USER": "groupRemoveUser",
+      "ILLEGAL_ITEM_OWNERSHIP_TRANSFER_BY_USER": "illegalItemOwnershipTransferByUser",
+      "ITEM_ASSOCIATION_CREATED": "itemAssociationCreated",
+      "ITEM_ASSOCIATION_DELETED": "itemAssociationDeleted",
+      "ITEM_ASSOCIATION_UPDATED": "itemAssociationUpdated",
+      "ITEM_COPY": "itemCopy",
+      "ITEM_CREATE": "itemCreate",
+      "ITEM_DOWNLOAD": "itemDownload",
+      "ITEM_EMAIL_SEND": "itemEmailSend",
+      "ITEM_MAKE_CURRENT_VERSION": "itemMakeCurrentVersion",
+      "ITEM_MODIFY": "itemModify",
+      "ITEM_MOVE": "itemMove",
+      "ITEM_OPEN": "itemOpen",
+      "ITEM_PREVIEW": "itemPreview",
+      "ITEM_RENAME": "itemRename",
+      "ITEM_SHARED": "itemShared",
+      "ITEM_SHARED_CREATE": "itemSharedCreate",
+      "ITEM_SHARED_UNSHARE": "itemSharedUnshare",
+      "ITEM_SHARED_UPDATE": "itemSharedUpdate",
+      "ITEM_SYNC": "itemSync",
+      "ITEM_TRASH": "itemTrash",
+      "ITEM_UNDELETE_VIA_TRASH": "itemUndeleteViaTrash",
+      "ITEM_UNSYNC": "itemUnsync",
+      "ITEM_UPLOAD": "itemUpload",
+      "LEGAL_HOLD_ASSIGNMENT_CREATE": "legalHoldAssignmentCreate",
+      "LEGAL_HOLD_ASSIGNMENT_DELETE": "legalHoldAssignmentDelete",
+      "LEGAL_HOLD_POLICY_CREATE": "legalHoldPolicyCreate",
+      "LEGAL_HOLD_POLICY_DELETE": "legalHoldPolicyDelete",
+      "LEGAL_HOLD_POLICY_UPDATE": "legalHoldPolicyUpdate",
+      "LOCK": "lock",
+      "LOCK_CREATE": "lockCreate",
+      "LOCK_DESTROY": "lockDestroy",
+      "LOGIN": "login",
+      "MASTER_INVITE_ACCEPT": "masterInviteAccept",
+      "MASTER_INVITE_REJECT": "masterInviteReject",
+      "METADATA_CASCADE_POLICY_APPLY": "metadataCascadePolicyApply",
+      "METADATA_CASCADE_POLICY_CREATE": "metadataCascadePolicyCreate",
+      "METADATA_INSTANCE_COPY": "metadataInstanceCopy",
+      "METADATA_INSTANCE_CREATE": "metadataInstanceCreate",
+      "METADATA_INSTANCE_DELETE": "metadataInstanceDelete",
+      "METADATA_INSTANCE_UPDATE": "metadataInstanceUpdate",
+      "METADATA_TEMPLATE_CREATE": "metadataTemplateCreate",
+      "METADATA_TEMPLATE_DELETE": "metadataTemplateDelete",
+      "METADATA_TEMPLATE_UPDATE": "metadataTemplateUpdate",
+      "MOVE": "move",
+      "NEW_USER": "newUser",
+      "OAUTH2_ACCESS_TOKEN_REVOKE": "oauth2AccessTokenRevoke",
+      "OAUTH2_REFRESH_TOKEN_REVOKE": "oauth2RefreshTokenRevoke",
+      "PREVIEW": "preview",
+      "REMOVE_DEVICE_ASSOCIATION": "removeDeviceAssociation",
+      "REMOVE_LOGIN_ACTIVITY_DEVICE": "removeLoginActivityDevice",
+      "RENAME": "rename",
+      "RETENTION_POLICY_ASSIGNMENT_ADD": "retentionPolicyAssignmentAdd",
+      "SHARE": "share",
+      "SHARED_LINK_ONE_TIME_PASSCODE_ACCESS": "sharedLinkOneTimePasscodeAccess",
+      "SHARED_LINK_ONE_TIME_PASSCODE_CHALLENGE": "sharedLinkOneTimePasscodeChallenge",
+      "SHARED_LINK_REDIRECT_OUT_OF_SHARED_CONTEXT": "sharedLinkRedirectOutOfSharedContext",
+      "SHARED_LINK_SEND": "sharedLinkSend",
+      "SHARE_EXPIRATION": "shareExpiration",
+      "SHIELD_ACCESS_POLICY_CREATED": "shieldAccessPolicyCreated",
+      "SHIELD_ACCESS_POLICY_DELETED": "shieldAccessPolicyDeleted",
+      "SHIELD_ACCESS_POLICY_UPDATED": "shieldAccessPolicyUpdated",
+      "SHIELD_ALERT": "shieldAlert",
+      "SHIELD_DOWNLOAD_BLOCKED": "shieldDownloadBlocked",
+      "SHIELD_EXTERNAL_COLLAB_ACCESS_BLOCKED": "shieldExternalCollabAccessBlocked",
+      "SHIELD_EXTERNAL_COLLAB_ACCESS_BLOCKED_MISSING_JUSTIFICATION": "shieldExternalCollabAccessBlockedMissingJustification",
+      "SHIELD_EXTERNAL_COLLAB_ACCESS_JUSTIFIED": "shieldExternalCollabAccessJustified",
+      "SHIELD_EXTERNAL_COLLAB_INVITE_BLOCKED": "shieldExternalCollabInviteBlocked",
+      "SHIELD_EXTERNAL_COLLAB_INVITE_BLOCKED_MISSING_JUSTIFICATION": "shieldExternalCollabInviteBlockedMissingJustification",
+      "SHIELD_EXTERNAL_COLLAB_INVITE_JUSTIFIED": "shieldExternalCollabInviteJustified",
+      "SHIELD_INFORMATION_BARRIER_COLLAB_BLOCKED": "shieldInformationBarrierCollabBlocked",
+      "SHIELD_INFORMATION_BARRIER_DISABLED": "shieldInformationBarrierDisabled",
+      "SHIELD_INFORMATION_BARRIER_ENABLED": "shieldInformationBarrierEnabled",
+      "SHIELD_INFORMATION_BARRIER_GROUP_ADD_USER_BLOCKED": "shieldInformationBarrierGroupAddUserBlocked",
+      "SHIELD_INFORMATION_BARRIER_ITEM_COPY_BLOCKED": "shieldInformationBarrierItemCopyBlocked",
+      "SHIELD_INFORMATION_BARRIER_ITEM_MOVE_BLOCKED": "shieldInformationBarrierItemMoveBlocked",
+      "SHIELD_INFORMATION_BARRIER_ITEM_OWNER_TRANSFER_BLOCKED": "shieldInformationBarrierItemOwnerTransferBlocked",
+      "SHIELD_INFORMATION_BARRIER_PENDING": "shieldInformationBarrierPending",
+      "SHIELD_INFORMATION_BARRIER_SHARED_ITEM_ACCESS_BLOCKED": "shieldInformationBarrierSharedItemAccessBlocked",
+      "SHIELD_JUSTIFICATION_APPROVAL": "shieldJustificationApproval",
+      "SHIELD_PREVIEW_BLOCKED": "shieldPreviewBlocked",
+      "SHIELD_SHARED_LINK_ACCESS_BLOCKED": "shieldSharedLinkAccessBlocked",
+      "SHIELD_SHARED_LINK_STATUS_RESTRICTED_ON_CREATE": "shieldSharedLinkStatusRestrictedOnCreate",
+      "SHIELD_SHARED_LINK_STATUS_RESTRICTED_ON_UPDATE": "shieldSharedLinkStatusRestrictedOnUpdate",
+      "SIGNER_DOWNLOADED": "signerDownloaded",
+      "SIGNER_FORWARDED": "signerForwarded",
+      "SIGN_DOCUMENT_ASSIGNED": "signDocumentAssigned",
+      "SIGN_DOCUMENT_CANCELLED": "signDocumentCancelled",
+      "SIGN_DOCUMENT_COMPLETED": "signDocumentCompleted",
+      "SIGN_DOCUMENT_CONVERTED": "signDocumentConverted",
+      "SIGN_DOCUMENT_CREATED": "signDocumentCreated",
+      "SIGN_DOCUMENT_DECLINED": "signDocumentDeclined",
+      "SIGN_DOCUMENT_EXPIRED": "signDocumentExpired",
+      "SIGN_DOCUMENT_SIGNED": "signDocumentSigned",
+      "SIGN_DOCUMENT_VIEWED_BY_SIGNED": "signDocumentViewedBySigned",
+      "SIGN_DOCUMENT_VIEWED_BY_SIGNER": "signDocumentViewedBySigner",
+      "STORAGE_EXPIRATION": "storageExpiration",
+      "TAG_ITEM_CREATE": "tagItemCreate",
+      "TASK_ASSIGNMENT_CREATE": "taskAssignmentCreate",
+      "TASK_ASSIGNMENT_DELETE": "taskAssignmentDelete",
+      "TASK_ASSIGNMENT_UPDATE": "taskAssignmentUpdate",
+      "TASK_CREATE": "taskCreate",
+      "TASK_UPDATE": "taskUpdate",
+      "TERMS_OF_SERVICE_ACCEPT": "termsOfServiceAccept",
+      "TERMS_OF_SERVICE_REJECT": "termsOfServiceReject",
+      "UNDELETE": "undelete",
+      "UNFAVORITE": "unfavorite",
+      "UNLOCK": "unlock",
+      "UNSHARE": "unshare",
+      "UPDATE_COLLABORATION_EXPIRATION": "updateCollaborationExpiration",
+      "UPDATE_SHARE_EXPIRATION": "updateShareExpiration",
+      "UPLOAD": "upload",
+      "USER_AUTHENTICATE_OAUTH2_ACCESS_TOKEN_CREATE": "userAuthenticateOauth2AccessTokenCreate",
+      "WATERMARK_LABEL_CREATE": "watermarkLabelCreate",
+      "WATERMARK_LABEL_DELETE": "watermarkLabelDelete",
+      "WORKFLOW_AUTOMATION_CREATE": "workflowAutomationCreate",
+      "WORKFLOW_AUTOMATION_DELETE": "workflowAutomationDelete",
+      "WORKFLOW_AUTOMATION_UPDATE": "workflowAutomationUpdate"
     },
     "Box.EventSource.ItemType": {
       "file": "file",
@@ -1254,15 +1399,17 @@
     "Box.EventSource.Parent.TypeValue": {
       "folder": "folder"
     },
+    "Box.EventSourceResource": {
+      "AppItemEventSource": "appItemEventSource",
+      "EventSource": "eventSource",
+      "File": "file",
+      "Folder": "folder",
+      "GenericSource": "genericSource",
+      "User": "user"
+    },
     "Box.Events.NextStreamPosition": {
       "integer": "integer",
       "string": "text"
-    },
-    "Box.File.CreatedBy.TypeValue": {
-      "user": "user"
-    },
-    "Box.File.FileVersion.TypeValue": {
-      "file_version": "fileVersion"
     },
     "Box.File.ItemStatus": {
       "active": "active",
@@ -1314,12 +1461,6 @@
       "company": "company",
       "open": "open"
     },
-    "Box.FileFull.CreatedBy.TypeValue": {
-      "user": "user"
-    },
-    "Box.FileFull.FileVersion.TypeValue": {
-      "file_version": "fileVersion"
-    },
     "Box.FileFull.ItemStatus": {
       "active": "active",
       "deleted": "deleted",
@@ -1330,9 +1471,6 @@
       "office_wopi": "officeWopi",
       "office_wopiplus": "officeWopiplus",
       "other": "other"
-    },
-    "Box.FileFull.Lock.CreatedBy.TypeValue": {
-      "user": "user"
     },
     "Box.FileFull.ModifiedBy.TypeValue": {
       "user": "user"
@@ -1373,14 +1511,8 @@
     "Box.FileFull.TypeValue": {
       "file": "file"
     },
-    "Box.FileMini.FileVersion.TypeValue": {
-      "file_version": "fileVersion"
-    },
     "Box.FileMini.TypeValue": {
       "file": "file"
-    },
-    "Box.FileRequest.CreatedBy.TypeValue": {
-      "user": "user"
     },
     "Box.FileRequest.Folder.TypeValue": {
       "folder": "folder"
@@ -1395,54 +1527,14 @@
     "Box.FileRequest.UpdatedBy.TypeValue": {
       "user": "user"
     },
-    "Box.FileVersion.ModifiedBy.TypeValue": {
-      "user": "user"
-    },
-    "Box.FileVersion.RestoredBy.TypeValue": {
-      "user": "user"
-    },
-    "Box.FileVersion.TrashedBy.TypeValue": {
-      "user": "user"
-    },
     "Box.FileVersion.TypeValue": {
       "file_version": "fileVersion"
-    },
-    "Box.FileVersionFull.ModifiedBy.TypeValue": {
-      "user": "user"
-    },
-    "Box.FileVersionFull.RestoredBy.TypeValue": {
-      "user": "user"
-    },
-    "Box.FileVersionFull.TrashedBy.TypeValue": {
-      "user": "user"
     },
     "Box.FileVersionFull.TypeValue": {
       "file_version": "fileVersion"
     },
-    "Box.FileVersionLegalHold.File.FileVersion.TypeValue": {
+    "Box.FileVersionMini.TypeValue": {
       "file_version": "fileVersion"
-    },
-    "Box.FileVersionLegalHold.File.TypeValue": {
-      "file": "file"
-    },
-    "Box.FileVersionLegalHold.FileVersion.TypeValue": {
-      "file_version": "fileVersion"
-    },
-    "Box.FileVersionRetention.File.FileVersion.TypeValue": {
-      "file_version": "fileVersion"
-    },
-    "Box.FileVersionRetention.File.TypeValue": {
-      "file": "file"
-    },
-    "Box.FileVersionRetention.FileVersion.TypeValue": {
-      "file_version": "fileVersion"
-    },
-    "Box.FileVersionRetention.WinningRetentionPolicy.DispositionAction": {
-      "permanently_delete": "permanentlyDelete",
-      "remove_retention": "removeRetention"
-    },
-    "Box.FileVersionRetention.WinningRetentionPolicy.TypeValue": {
-      "retention_policy": "retentionPolicy"
     },
     "Box.FileVersions.Order.Direction": {
       "ASC": "asc",
@@ -1550,16 +1642,18 @@
       "can_preview": "canPreview",
       "no_access": "noAccess"
     },
+    "Box.FolderFull.SyncState": {
+      "not_synced": "notSynced",
+      "partially_synced": "partiallySynced",
+      "synced": "synced"
+    },
     "Box.FolderFull.TypeValue": {
       "folder": "folder"
     },
-    "Box.FolderLock.CreatedBy.TypeValue": {
-      "user": "user"
-    },
-    "Box.FolderLock.Folder.TypeValue": {
+    "Box.FolderMini.TypeValue": {
       "folder": "folder"
     },
-    "Box.FolderMini.TypeValue": {
+    "Box.FolderReference.TypeValue": {
       "folder": "folder"
     },
     "Box.GroupBase.TypeValue": {
@@ -1582,19 +1676,9 @@
     "Box.GroupFull.TypeValue": {
       "group": "group"
     },
-    "Box.GroupMembership.Group.GroupType": {
-      "all_users_group": "allUsersGroup",
-      "managed_group": "managedGroup"
-    },
-    "Box.GroupMembership.Group.TypeValue": {
-      "group": "group"
-    },
     "Box.GroupMembership.Role": {
       "admin": "admin",
       "member": "member"
-    },
-    "Box.GroupMembership.User.TypeValue": {
-      "user": "user"
     },
     "Box.GroupMemberships.Order.Direction": {
       "ASC": "asc",
@@ -1628,9 +1712,6 @@
       "channel": "channel",
       "team": "team"
     },
-    "Box.IntegrationMappingTeams.BoxItem.TypeValue": {
-      "folder": "folder"
-    },
     "Box.IntegrationMappingTeams.TypeValue": {
       "integration_mapping": "integrationMapping"
     },
@@ -1662,9 +1743,6 @@
     "Box.KeywordSkillCard.TypeValue": {
       "skill_card": "skillCard"
     },
-    "Box.LegalHoldPolicy.CreatedBy.TypeValue": {
-      "user": "user"
-    },
     "Box.LegalHoldPolicy.Status": {
       "active": "active",
       "applying": "applying",
@@ -1674,10 +1752,7 @@
     "Box.LegalHoldPolicy.TypeValue": {
       "legal_hold_policy": "legalHoldPolicy"
     },
-    "Box.LegalHoldPolicyAssignment.AssignedBy.TypeValue": {
-      "user": "user"
-    },
-    "Box.LegalHoldPolicyAssignment.AssignedTo.TypeValue": {
+    "Box.LegalHoldPolicyAssignedItem.TypeValue": {
       "file": "file",
       "file_version": "fileVersion",
       "folder": "folder",
@@ -1686,7 +1761,7 @@
       "ownership": "ownership",
       "user": "user"
     },
-    "Box.LegalHoldPolicyAssignment.LegalHoldPolicy.TypeValue": {
+    "Box.LegalHoldPolicyMini.TypeValue": {
       "legal_hold_policy": "legalHoldPolicy"
     },
     "Box.MetadataCascadePolicy.TypeValue": {
@@ -1726,46 +1801,6 @@
     "Box.MetadataTemplate.TypeValue": {
       "metadata_template": "metadataTemplate"
     },
-    "Box.Outcome.Collaborators.TypeValue": {
-      "variable": "variable"
-    },
-    "Box.Outcome.Collaborators.VariableType": {
-      "user_list": "userList"
-    },
-    "Box.Outcome.Collaborators.VariableValue.TypeValue": {
-      "user": "user"
-    },
-    "Box.Outcome.CompletionRule.TypeValue": {
-      "variable": "variable"
-    },
-    "Box.Outcome.CompletionRule.VariableType": {
-      "task_completion_rule": "taskCompletionRule"
-    },
-    "Box.Outcome.CompletionRule.VariableValue": {
-      "all_assignees": "allAssignees",
-      "any_assignees": "anyAssignees"
-    },
-    "Box.Outcome.FileCollaboratorRole.TypeValue": {
-      "variable": "variable"
-    },
-    "Box.Outcome.FileCollaboratorRole.VariableType": {
-      "collaborator_role": "collaboratorRole"
-    },
-    "Box.Outcome.Role.TypeValue": {
-      "variable": "variable"
-    },
-    "Box.Outcome.Role.VariableType": {
-      "collaborator_role": "collaboratorRole"
-    },
-    "Box.Outcome.TaskCollaborators.TypeValue": {
-      "variable": "variable"
-    },
-    "Box.Outcome.TaskCollaborators.VariableType": {
-      "user_list": "userList"
-    },
-    "Box.Outcome.TaskCollaborators.VariableValue.TypeValue": {
-      "user": "user"
-    },
     "Box.RecentItem.InteractionType": {
       "item_comment": "itemComment",
       "item_modify": "itemModify",
@@ -1773,7 +1808,7 @@
       "item_preview": "itemPreview",
       "item_upload": "itemUpload"
     },
-    "Box.RecentItem.Item": {
+    "Box.RecentItemResource": {
       "File--Full": "fileFull",
       "Folder--Full": "folderFull",
       "WebLink": "webLink"
@@ -1798,9 +1833,6 @@
       "item_share": "itemShare",
       "item_upload": "itemUpload"
     },
-    "Box.RetentionPolicy.CreatedBy.TypeValue": {
-      "user": "user"
-    },
     "Box.RetentionPolicy.DispositionAction": {
       "permanently_delete": "permanentlyDelete",
       "remove_retention": "removeRetention"
@@ -1820,20 +1852,10 @@
     "Box.RetentionPolicy.TypeValue": {
       "retention_policy": "retentionPolicy"
     },
-    "Box.RetentionPolicyAssignment.AssignedBy.TypeValue": {
-      "user": "user"
-    },
     "Box.RetentionPolicyAssignment.AssignedTo.TypeValue": {
       "enterprise": "enterprise",
       "folder": "folder",
       "metadata_template": "metadataTemplate"
-    },
-    "Box.RetentionPolicyAssignment.RetentionPolicy.DispositionAction": {
-      "permanently_delete": "permanentlyDelete",
-      "remove_retention": "removeRetention"
-    },
-    "Box.RetentionPolicyAssignment.RetentionPolicy.TypeValue": {
-      "retention_policy": "retentionPolicy"
     },
     "Box.RetentionPolicyAssignment.TypeValue": {
       "retention_policy_assignment": "retentionPolicyAssignment"
@@ -1847,12 +1869,34 @@
       "string(int32)": "int32",
       "string(none)": "none"
     },
+    "Box.RetentionPolicyMini.DispositionAction": {
+      "permanently_delete": "permanentlyDelete",
+      "remove_retention": "removeRetention"
+    },
+    "Box.RetentionPolicyMini.TypeValue": {
+      "retention_policy": "retentionPolicy"
+    },
+    "Box.RoleVariable.TypeValue": {
+      "variable": "variable"
+    },
+    "Box.RoleVariable.VariableType": {
+      "collaborator_role": "collaboratorRole"
+    },
+    "Box.RoleVariable.VariableValue": {
+      "co-owner": "coOwner",
+      "editor": "editor",
+      "previewer": "previewer",
+      "previewer uploader": "previewerUploader",
+      "uploader": "uploader",
+      "viewer": "viewer",
+      "viewer uploader": "viewerUploader"
+    },
     "Box.SearchResultItem": {
       "File--Full": "fileFull",
       "Folder--Full": "folderFull",
       "WebLink": "webLink"
     },
-    "Box.SearchResultWithSharedLink.Item": {
+    "Box.SearchResultWithSharedLinkItem": {
       "File--Full": "fileFull",
       "Folder--Full": "folderFull",
       "WebLink": "webLink"
@@ -1867,9 +1911,6 @@
     "Box.SearchResultsWithSharedLinks.TypeValue": {
       "search_results_with_shared_links": "searchResultsWithSharedLinks"
     },
-    "Box.SharedLinkOtpAllowlistEntry.CreatedBy.TypeValue": {
-      "user": "user"
-    },
     "Box.SharedLinkOtpAllowlistEntry.TypeValue": {
       "domain": "domain",
       "email": "email"
@@ -1877,6 +1918,11 @@
     "Box.SharedLinkOtpAllowlistEntryWritable.TypeValue": {
       "domain": "domain",
       "email": "email"
+    },
+    "Box.SharedLinkOtpWritable": {
+      "SharedLinkOtpWritableAllowlist": "sharedLinkOtpWritableAllowlist",
+      "SharedLinkOtpWritableNone": "sharedLinkOtpWritableNone",
+      "SharedLinkOtpWritableOpen": "sharedLinkOtpWritableOpen"
     },
     "Box.SharedLinkOtpWritableAllowlist.Mode": {
       "allowlist": "allowlist"
@@ -1887,9 +1933,6 @@
     "Box.SharedLinkOtpWritableOpen.Mode": {
       "open": "open"
     },
-    "Box.ShieldInformationBarrier.EnabledBy.TypeValue": {
-      "user": "user"
-    },
     "Box.ShieldInformationBarrier.Status": {
       "disabled": "disabled",
       "draft": "draft",
@@ -1897,44 +1940,14 @@
       "invalid": "invalid",
       "pending": "pending"
     },
-    "Box.ShieldInformationBarrierReport.CreatedBy.TypeValue": {
-      "user": "user"
-    },
     "Box.ShieldInformationBarrierReport.Status": {
       "cancelled": "cancelled",
       "done": "done",
       "error": "error",
       "pending": "pending"
     },
-    "Box.ShieldInformationBarrierSegment.CreatedBy.TypeValue": {
-      "user": "user"
-    },
-    "Box.ShieldInformationBarrierSegment.UpdatedBy.TypeValue": {
-      "user": "user"
-    },
-    "Box.ShieldInformationBarrierSegmentMember.CreatedBy.TypeValue": {
-      "user": "user"
-    },
-    "Box.ShieldInformationBarrierSegmentMember.UpdatedBy.TypeValue": {
-      "user": "user"
-    },
-    "Box.ShieldInformationBarrierSegmentMember.User.TypeValue": {
-      "user": "user"
-    },
-    "Box.ShieldInformationBarrierSegmentRestriction.CreatedBy.TypeValue": {
-      "user": "user"
-    },
-    "Box.ShieldInformationBarrierSegmentRestriction.UpdatedBy.TypeValue": {
-      "user": "user"
-    },
     "Box.SignRequest.ParentFolder.TypeValue": {
       "folder": "folder"
-    },
-    "Box.SignRequest.SigningLog.FileVersion.TypeValue": {
-      "file_version": "fileVersion"
-    },
-    "Box.SignRequest.SigningLog.TypeValue": {
-      "file": "file"
     },
     "Box.SignRequest.Status": {
       "cancelled": "cancelled",
@@ -2056,9 +2069,6 @@
       "signers": "signers",
       "source_files": "sourceFiles"
     },
-    "Box.SignTemplate.ParentFolder.TypeValue": {
-      "folder": "folder"
-    },
     "Box.SkillCard": {
       "KeywordSkillCard": "keywordSkillCard",
       "StatusSkillCard": "statusSkillCard",
@@ -2087,11 +2097,11 @@
     "Box.StoragePolicy.TypeValue": {
       "storage_policy": "storagePolicy"
     },
-    "Box.StoragePolicyAssignment.StoragePolicy.TypeValue": {
-      "storage_policy": "storagePolicy"
-    },
     "Box.StoragePolicyAssignment.TypeValue": {
       "storage_policy_assignment": "storagePolicyAssignment"
+    },
+    "Box.StoragePolicyMini.TypeValue": {
+      "storage_policy": "storagePolicy"
     },
     "Box.Task.Action": {
       "complete": "complete",
@@ -2100,27 +2110,6 @@
     "Box.Task.CompletionRule": {
       "all_assignees": "allAssignees",
       "any_assignee": "anyAssignee"
-    },
-    "Box.Task.CreatedBy.TypeValue": {
-      "user": "user"
-    },
-    "Box.Task.Item.FileVersion.TypeValue": {
-      "file_version": "fileVersion"
-    },
-    "Box.Task.Item.TypeValue": {
-      "file": "file"
-    },
-    "Box.TaskAssignment.AssignedBy.TypeValue": {
-      "user": "user"
-    },
-    "Box.TaskAssignment.AssignedTo.TypeValue": {
-      "user": "user"
-    },
-    "Box.TaskAssignment.Item.FileVersion.TypeValue": {
-      "file_version": "fileVersion"
-    },
-    "Box.TaskAssignment.Item.TypeValue": {
-      "file": "file"
     },
     "Box.TaskAssignment.ResolutionState": {
       "approved": "approved",
@@ -2192,14 +2181,11 @@
     "Box.TermsOfService.TypeValue": {
       "terms_of_service": "termsOfService"
     },
-    "Box.TermsOfServiceUserStatus.Tos.TypeValue": {
+    "Box.TermsOfServiceBase.TypeValue": {
       "terms_of_service": "termsOfService"
     },
     "Box.TermsOfServiceUserStatus.TypeValue": {
       "terms_of_service_user_status": "termsOfServiceUserStatus"
-    },
-    "Box.TermsOfServiceUserStatus.User.TypeValue": {
-      "user": "user"
     },
     "Box.TimelineSkillCard.Invocation.TypeValue": {
       "skill_invocation": "skillInvocation"
@@ -2225,12 +2211,6 @@
     "Box.TranscriptSkillCard.TypeValue": {
       "skill_card": "skillCard"
     },
-    "Box.TrashFile.CreatedBy.TypeValue": {
-      "user": "user"
-    },
-    "Box.TrashFile.FileVersion.TypeValue": {
-      "file_version": "fileVersion"
-    },
     "Box.TrashFile.ItemStatus": {
       "active": "active",
       "deleted": "deleted",
@@ -2247,12 +2227,6 @@
     },
     "Box.TrashFile.TypeValue": {
       "file": "file"
-    },
-    "Box.TrashFileRestored.CreatedBy.TypeValue": {
-      "user": "user"
-    },
-    "Box.TrashFileRestored.FileVersion.TypeValue": {
-      "file_version": "fileVersion"
     },
     "Box.TrashFileRestored.ItemStatus": {
       "active": "active",
@@ -2308,39 +2282,15 @@
     "Box.TrashFolderRestored.Parent.TypeValue": {
       "folder": "folder"
     },
-    "Box.TrashWebLink.CreatedBy.TypeValue": {
-      "user": "user"
-    },
     "Box.TrashWebLink.ItemStatus": {
       "active": "active",
       "deleted": "deleted",
       "trashed": "trashed"
     },
-    "Box.TrashWebLink.ModifiedBy.TypeValue": {
-      "user": "user"
-    },
-    "Box.TrashWebLink.OwnedBy.TypeValue": {
-      "user": "user"
-    },
-    "Box.TrashWebLink.Parent.TypeValue": {
-      "folder": "folder"
-    },
-    "Box.TrashWebLinkRestored.CreatedBy.TypeValue": {
-      "user": "user"
-    },
     "Box.TrashWebLinkRestored.ItemStatus": {
       "active": "active",
       "deleted": "deleted",
       "trashed": "trashed"
-    },
-    "Box.TrashWebLinkRestored.ModifiedBy.TypeValue": {
-      "user": "user"
-    },
-    "Box.TrashWebLinkRestored.OwnedBy.TypeValue": {
-      "user": "user"
-    },
-    "Box.TrashWebLinkRestored.Parent.TypeValue": {
-      "folder": "folder"
     },
     "Box.UploadParts.Order.Direction": {
       "ASC": "asc",
@@ -2390,22 +2340,10 @@
       "company": "company",
       "open": "open"
     },
-    "Box.WebLink.CreatedBy.TypeValue": {
-      "user": "user"
-    },
     "Box.WebLink.ItemStatus": {
       "active": "active",
       "deleted": "deleted",
       "trashed": "trashed"
-    },
-    "Box.WebLink.ModifiedBy.TypeValue": {
-      "user": "user"
-    },
-    "Box.WebLink.OwnedBy.TypeValue": {
-      "user": "user"
-    },
-    "Box.WebLink.Parent.TypeValue": {
-      "folder": "folder"
     },
     "Box.WebLink.SharedLink.Access": {
       "collaborators": "collaborators",
@@ -2431,9 +2369,6 @@
     },
     "Box.WebLinkMini.TypeValue": {
       "web_link": "webLink"
-    },
-    "Box.Webhook.CreatedBy.TypeValue": {
-      "user": "user"
     },
     "Box.Webhook.Target.TypeValue": {
       "file": "file",
@@ -2488,8 +2423,55 @@
       "file": "file",
       "folder": "folder"
     },
-    "Box.Workflow.Flows.CreatedBy.TypeValue": {
-      "user": "user"
+    "Box.Workflow.Flows.Outcomes.ActionType": {
+      "add_metadata": "addMetadata",
+      "apply_file_classification": "applyFileClassification",
+      "apply_folder_classification": "applyFolderClassification",
+      "assign_task": "assignTask",
+      "copy_file": "copyFile",
+      "copy_folder": "copyFolder",
+      "create_folder": "createFolder",
+      "delete_file": "deleteFile",
+      "delete_folder": "deleteFolder",
+      "go_back_to_step": "goBackToStep",
+      "lock_file": "lockFile",
+      "move_file": "moveFile",
+      "move_folder": "moveFolder",
+      "remove_watermark_file": "removeWatermarkFile",
+      "rename_folder": "renameFolder",
+      "restore_folder": "restoreFolder",
+      "send_notification": "sendNotification",
+      "share_file": "shareFile",
+      "share_folder": "shareFolder",
+      "unlock_file": "unlockFile",
+      "upload_file": "uploadFile",
+      "wait_for_task": "waitForTask",
+      "watermark_file": "watermarkFile"
+    },
+    "Box.Workflow.Flows.Outcomes.IfRejected.ActionType": {
+      "add_metadata": "addMetadata",
+      "apply_file_classification": "applyFileClassification",
+      "apply_folder_classification": "applyFolderClassification",
+      "assign_task": "assignTask",
+      "copy_file": "copyFile",
+      "copy_folder": "copyFolder",
+      "create_folder": "createFolder",
+      "delete_file": "deleteFile",
+      "delete_folder": "deleteFolder",
+      "go_back_to_step": "goBackToStep",
+      "lock_file": "lockFile",
+      "move_file": "moveFile",
+      "move_folder": "moveFolder",
+      "remove_watermark_file": "removeWatermarkFile",
+      "rename_folder": "renameFolder",
+      "restore_folder": "restoreFolder",
+      "send_notification": "sendNotification",
+      "share_file": "shareFile",
+      "share_folder": "shareFolder",
+      "unlock_file": "unlockFile",
+      "upload_file": "uploadFile",
+      "wait_for_task": "waitForTask",
+      "watermark_file": "watermarkFile"
     },
     "Box.ZipDownload.NameConflicts.TypeValue": {
       "file": "file",
@@ -2503,17 +2485,13 @@
   },
   "nested": [
     "Box.API.Ai.Ask.Request.Create",
-    "Box.API.Ai.Ask.Request.Create.AiAgent",
     "Box.API.Ai.Ask.Request.Create.Mode",
     "Box.API.Ai.Extract.Request.Create",
-    "Box.API.Ai.Extract.Request.Create.AiAgent",
     "Box.API.Ai.ExtractStructured.Request.Create",
-    "Box.API.Ai.ExtractStructured.Request.Create.AiAgent",
     "Box.API.Ai.ExtractStructured.Request.Create.Fields",
     "Box.API.Ai.ExtractStructured.Request.Create.Fields.Options",
     "Box.API.Ai.ExtractStructured.Request.Create.MetadataTemplate",
     "Box.API.Ai.TextGen.Request.Create",
-    "Box.API.Ai.TextGen.Request.Create.AiAgent",
     "Box.API.Ai.TextGen.Request.Create.Items",
     "Box.API.Ai.TextGen.Request.Create.Items.TypeValue",
     "Box.API.AiAgentDefault.Request.GetQuery",
@@ -2595,7 +2573,6 @@
     "Box.API.Files.Content.Request.UploadVersionQuery",
     "Box.API.Files.Metadata.Global.BoxSkillsCards.Request.Create",
     "Box.API.Files.Metadata.Global.BoxSkillsCards.Request.UpdateBody",
-    "Box.API.Files.Metadata.Global.BoxSkillsCards.Request.UpdateBody.Value",
     "Box.API.Files.Metadata.Request.GetFileIdQuery",
     "Box.API.Files.Metadata.Request.GetFileIdScopeQuery",
     "Box.API.Files.Metadata.Request.UpdateBody",
@@ -2619,7 +2596,6 @@
     "Box.API.Files.Request.Update.Permissions.CanDownload",
     "Box.API.Files.Request.Update.SharedLink",
     "Box.API.Files.Request.Update.SharedLink.Access",
-    "Box.API.Files.Request.Update.SharedLink.OneTimePasscode",
     "Box.API.Files.Request.Update.SharedLink.Permissions",
     "Box.API.Files.Request.UpdateHeaders",
     "Box.API.Files.Request.UpdateHeaders.Values",
@@ -2627,7 +2603,6 @@
     "Box.API.Files.Request.UpdateSharedLink",
     "Box.API.Files.Request.UpdateSharedLink.SharedLink",
     "Box.API.Files.Request.UpdateSharedLink.SharedLink.Access",
-    "Box.API.Files.Request.UpdateSharedLink.SharedLink.OneTimePasscode",
     "Box.API.Files.Request.UpdateSharedLink.SharedLink.Permissions",
     "Box.API.Files.Request.UploadSessionsFileId",
     "Box.API.Files.ThumbnailJpg.Reply.GetHeaders",
@@ -2701,7 +2676,6 @@
     "Box.API.Folders.Request.Update.Parent",
     "Box.API.Folders.Request.Update.SharedLink",
     "Box.API.Folders.Request.Update.SharedLink.Access",
-    "Box.API.Folders.Request.Update.SharedLink.OneTimePasscode",
     "Box.API.Folders.Request.Update.SharedLink.Permissions",
     "Box.API.Folders.Request.Update.SyncState",
     "Box.API.Folders.Request.UpdateHeaders",
@@ -2710,7 +2684,6 @@
     "Box.API.Folders.Request.UpdateSharedLink",
     "Box.API.Folders.Request.UpdateSharedLink.SharedLink",
     "Box.API.Folders.Request.UpdateSharedLink.SharedLink.Access",
-    "Box.API.Folders.Request.UpdateSharedLink.SharedLink.OneTimePasscode",
     "Box.API.Folders.Request.UpdateSharedLink.SharedLink.Permissions",
     "Box.API.Folders.Trash.Items.Request.ListQuery",
     "Box.API.Folders.Trash.Items.Request.ListQuery.Direction",
@@ -2745,13 +2718,9 @@
     "Box.API.IntegrationMappings.Slack.Request.GetQuery",
     "Box.API.IntegrationMappings.Slack.Request.Update",
     "Box.API.IntegrationMappings.Teams.Request.Create",
-    "Box.API.IntegrationMappings.Teams.Request.Create.BoxItem",
-    "Box.API.IntegrationMappings.Teams.Request.Create.BoxItem.TypeValue",
     "Box.API.IntegrationMappings.Teams.Request.GetQuery",
     "Box.API.IntegrationMappings.Teams.Request.GetQuery.PartnerItemType",
     "Box.API.IntegrationMappings.Teams.Request.Update",
-    "Box.API.IntegrationMappings.Teams.Request.Update.BoxItem",
-    "Box.API.IntegrationMappings.Teams.Request.Update.BoxItem.TypeValue",
     "Box.API.Invites.Request.Create",
     "Box.API.Invites.Request.Create.ActionableBy",
     "Box.API.Invites.Request.Create.Enterprise",
@@ -2850,8 +2819,6 @@
     "Box.API.ShieldInformationBarriers.Request.GetQuery",
     "Box.API.SignRequests.Request.Cancel",
     "Box.API.SignRequests.Request.Create",
-    "Box.API.SignRequests.Request.Create.ParentFolder",
-    "Box.API.SignRequests.Request.Create.ParentFolder.TypeValue",
     "Box.API.SignRequests.Request.Create.SignatureColor",
     "Box.API.SignRequests.Request.GetQuery",
     "Box.API.SignTemplates.Request.GetQuery",
@@ -2932,11 +2899,9 @@
     "Box.API.WebLinks.Request.Update.Parent",
     "Box.API.WebLinks.Request.Update.SharedLink",
     "Box.API.WebLinks.Request.Update.SharedLink.Access",
-    "Box.API.WebLinks.Request.Update.SharedLink.OneTimePasscode",
     "Box.API.WebLinks.Request.UpdateSharedLink",
     "Box.API.WebLinks.Request.UpdateSharedLink.SharedLink",
     "Box.API.WebLinks.Request.UpdateSharedLink.SharedLink.Access",
-    "Box.API.WebLinks.Request.UpdateSharedLink.SharedLink.OneTimePasscode",
     "Box.API.WebLinks.Request.UpdateSharedLink.SharedLink.Permissions",
     "Box.API.WebLinks.Trash.Request.GetQuery",
     "Box.API.Webhooks.Request.Create",
@@ -2992,22 +2957,13 @@
     "Box.AppItemAssociation.AppItem",
     "Box.AppItemAssociation.AppItem.TypeValue",
     "Box.AppItemAssociation.TypeValue",
-    "Box.AppItemEventSource.Group",
-    "Box.AppItemEventSource.Group.GroupType",
-    "Box.AppItemEventSource.Group.TypeValue",
     "Box.AppItemEventSource.TypeValue",
-    "Box.AppItemEventSource.User",
-    "Box.AppItemEventSource.User.TypeValue",
     "Box.Collaboration.AcceptanceRequirementsStatus",
     "Box.Collaboration.AcceptanceRequirementsStatus.StrongPasswordRequirement",
     "Box.Collaboration.AcceptanceRequirementsStatus.TermsOfServiceRequirement",
-    "Box.Collaboration.AcceptanceRequirementsStatus.TermsOfServiceRequirement.TermsOfService",
-    "Box.Collaboration.AcceptanceRequirementsStatus.TermsOfServiceRequirement.TermsOfService.TypeValue",
     "Box.Collaboration.AcceptanceRequirementsStatus.TwoFactorAuthenticationRequirement",
     "Box.Collaboration.AppItem",
     "Box.Collaboration.AppItem.TypeValue",
-    "Box.Collaboration.CreatedBy",
-    "Box.Collaboration.CreatedBy.TypeValue",
     "Box.Collaboration.Item",
     "Box.Collaboration.Role",
     "Box.Collaboration.Status",
@@ -3015,22 +2971,21 @@
     "Box.CollaborationAllowlistEntry.Direction",
     "Box.CollaborationAllowlistEntry.Enterprise",
     "Box.CollaborationAllowlistExemptTarget.Enterprise",
-    "Box.CollaborationAllowlistExemptTarget.User",
-    "Box.CollaborationAllowlistExemptTarget.User.TypeValue",
+    "Box.CollaboratorVariable.TypeValue",
+    "Box.CollaboratorVariable.VariableType",
+    "Box.CollaboratorVariable.VariableValue",
+    "Box.CollaboratorVariable.VariableValue.TypeValue",
     "Box.Collections.Order",
     "Box.Collections.Order.Direction",
-    "Box.CommentFull.CreatedBy",
-    "Box.CommentFull.CreatedBy.TypeValue",
     "Box.CommentFull.Item",
     "Box.Comments.Order",
     "Box.Comments.Order.Direction",
-    "Box.DevicePinner.OwnedBy",
-    "Box.DevicePinner.OwnedBy.TypeValue",
+    "Box.CompletionRuleVariable.TypeValue",
+    "Box.CompletionRuleVariable.VariableType",
+    "Box.CompletionRuleVariable.VariableValue",
     "Box.DevicePinners.Order",
     "Box.DevicePinners.Order.Direction",
-    "Box.Event.CreatedBy",
-    "Box.Event.CreatedBy.TypeValue",
-    "Box.Event.Source",
+    "Box.Event.EventType",
     "Box.EventSource.Classification",
     "Box.EventSource.ItemType",
     "Box.EventSource.OwnedBy",
@@ -3038,10 +2993,6 @@
     "Box.EventSource.Parent",
     "Box.EventSource.Parent.TypeValue",
     "Box.Events.NextStreamPosition",
-    "Box.File.CreatedBy",
-    "Box.File.CreatedBy.TypeValue",
-    "Box.File.FileVersion",
-    "Box.File.FileVersion.TypeValue",
     "Box.File.ItemStatus",
     "Box.File.ModifiedBy",
     "Box.File.ModifiedBy.TypeValue",
@@ -3061,16 +3012,10 @@
     "Box.FileFull.AllowedInviteeRoles",
     "Box.FileFull.AllowedSharedLinkAccessLevels",
     "Box.FileFull.Classification",
-    "Box.FileFull.CreatedBy",
-    "Box.FileFull.CreatedBy.TypeValue",
     "Box.FileFull.ExpiringEmbedLink",
-    "Box.FileFull.FileVersion",
-    "Box.FileFull.FileVersion.TypeValue",
     "Box.FileFull.ItemStatus",
     "Box.FileFull.Lock",
     "Box.FileFull.Lock.AppType",
-    "Box.FileFull.Lock.CreatedBy",
-    "Box.FileFull.Lock.CreatedBy.TypeValue",
     "Box.FileFull.ModifiedBy",
     "Box.FileFull.ModifiedBy.TypeValue",
     "Box.FileFull.OwnedBy",
@@ -3095,46 +3040,16 @@
     "Box.FileFull.SharedLinkPermissionOptions",
     "Box.FileFull.TypeValue",
     "Box.FileFull.WatermarkInfo",
-    "Box.FileMini.FileVersion",
-    "Box.FileMini.FileVersion.TypeValue",
     "Box.FileMini.TypeValue",
-    "Box.FileRequest.CreatedBy",
-    "Box.FileRequest.CreatedBy.TypeValue",
     "Box.FileRequest.Folder",
     "Box.FileRequest.Folder.TypeValue",
     "Box.FileRequest.Status",
     "Box.FileRequest.TypeValue",
     "Box.FileRequest.UpdatedBy",
     "Box.FileRequest.UpdatedBy.TypeValue",
-    "Box.FileVersion.ModifiedBy",
-    "Box.FileVersion.ModifiedBy.TypeValue",
-    "Box.FileVersion.RestoredBy",
-    "Box.FileVersion.RestoredBy.TypeValue",
-    "Box.FileVersion.TrashedBy",
-    "Box.FileVersion.TrashedBy.TypeValue",
     "Box.FileVersion.TypeValue",
-    "Box.FileVersionFull.ModifiedBy",
-    "Box.FileVersionFull.ModifiedBy.TypeValue",
-    "Box.FileVersionFull.RestoredBy",
-    "Box.FileVersionFull.RestoredBy.TypeValue",
-    "Box.FileVersionFull.TrashedBy",
-    "Box.FileVersionFull.TrashedBy.TypeValue",
     "Box.FileVersionFull.TypeValue",
-    "Box.FileVersionLegalHold.File",
-    "Box.FileVersionLegalHold.File.FileVersion",
-    "Box.FileVersionLegalHold.File.FileVersion.TypeValue",
-    "Box.FileVersionLegalHold.File.TypeValue",
-    "Box.FileVersionLegalHold.FileVersion",
-    "Box.FileVersionLegalHold.FileVersion.TypeValue",
-    "Box.FileVersionRetention.File",
-    "Box.FileVersionRetention.File.FileVersion",
-    "Box.FileVersionRetention.File.FileVersion.TypeValue",
-    "Box.FileVersionRetention.File.TypeValue",
-    "Box.FileVersionRetention.FileVersion",
-    "Box.FileVersionRetention.FileVersion.TypeValue",
-    "Box.FileVersionRetention.WinningRetentionPolicy",
-    "Box.FileVersionRetention.WinningRetentionPolicy.DispositionAction",
-    "Box.FileVersionRetention.WinningRetentionPolicy.TypeValue",
+    "Box.FileVersionMini.TypeValue",
     "Box.FileVersions.Order",
     "Box.FileVersions.Order.Direction",
     "Box.Folder.CreatedBy",
@@ -3185,26 +3100,19 @@
     "Box.FolderFull.SharedLink.EffectivePermission",
     "Box.FolderFull.SharedLink.OneTimePasscode",
     "Box.FolderFull.SharedLink.Permissions",
+    "Box.FolderFull.SyncState",
     "Box.FolderFull.TypeValue",
     "Box.FolderFull.WatermarkInfo",
-    "Box.FolderLock.CreatedBy",
-    "Box.FolderLock.CreatedBy.TypeValue",
-    "Box.FolderLock.Folder",
-    "Box.FolderLock.Folder.TypeValue",
     "Box.FolderLock.LockedOperations",
     "Box.FolderMini.TypeValue",
+    "Box.FolderReference.TypeValue",
     "Box.GroupBase.TypeValue",
     "Box.GroupFull.GroupType",
     "Box.GroupFull.InvitabilityLevel",
     "Box.GroupFull.MemberViewabilityLevel",
     "Box.GroupFull.Permissions",
     "Box.GroupFull.TypeValue",
-    "Box.GroupMembership.Group",
-    "Box.GroupMembership.Group.GroupType",
-    "Box.GroupMembership.Group.TypeValue",
     "Box.GroupMembership.Role",
-    "Box.GroupMembership.User",
-    "Box.GroupMembership.User.TypeValue",
     "Box.GroupMemberships.Order",
     "Box.GroupMemberships.Order.Direction",
     "Box.GroupMini.GroupType",
@@ -3216,8 +3124,6 @@
     "Box.IntegrationMappingPartnerItemSlack.TypeValue",
     "Box.IntegrationMappingPartnerItemTeams.TypeValue",
     "Box.IntegrationMappingPartnerItemTeamsCreateRequest.TypeValue",
-    "Box.IntegrationMappingTeams.BoxItem",
-    "Box.IntegrationMappingTeams.BoxItem.TypeValue",
     "Box.IntegrationMappingTeams.TypeValue",
     "Box.Invite.InvitedTo",
     "Box.Invite.TypeValue",
@@ -3234,16 +3140,10 @@
     "Box.KeywordSkillCard.SkillCardType",
     "Box.KeywordSkillCard.TypeValue",
     "Box.LegalHoldPolicy.AssignmentCounts",
-    "Box.LegalHoldPolicy.CreatedBy",
-    "Box.LegalHoldPolicy.CreatedBy.TypeValue",
     "Box.LegalHoldPolicy.Status",
     "Box.LegalHoldPolicy.TypeValue",
-    "Box.LegalHoldPolicyAssignment.AssignedBy",
-    "Box.LegalHoldPolicyAssignment.AssignedBy.TypeValue",
-    "Box.LegalHoldPolicyAssignment.AssignedTo",
-    "Box.LegalHoldPolicyAssignment.AssignedTo.TypeValue",
-    "Box.LegalHoldPolicyAssignment.LegalHoldPolicy",
-    "Box.LegalHoldPolicyAssignment.LegalHoldPolicy.TypeValue",
+    "Box.LegalHoldPolicyAssignedItem.TypeValue",
+    "Box.LegalHoldPolicyMini.TypeValue",
     "Box.MetadataCascadePolicy.OwnerEnterprise",
     "Box.MetadataCascadePolicy.Parent",
     "Box.MetadataCascadePolicy.TypeValue",
@@ -3254,87 +3154,39 @@
     "Box.MetadataTemplate.Fields.OptionsRules",
     "Box.MetadataTemplate.Fields.TypeValue",
     "Box.MetadataTemplate.TypeValue",
-    "Box.Outcome.Collaborators",
-    "Box.Outcome.Collaborators.TypeValue",
-    "Box.Outcome.Collaborators.VariableType",
-    "Box.Outcome.Collaborators.VariableValue",
-    "Box.Outcome.Collaborators.VariableValue.TypeValue",
-    "Box.Outcome.CompletionRule",
-    "Box.Outcome.CompletionRule.TypeValue",
-    "Box.Outcome.CompletionRule.VariableType",
-    "Box.Outcome.CompletionRule.VariableValue",
-    "Box.Outcome.FileCollaboratorRole",
-    "Box.Outcome.FileCollaboratorRole.TypeValue",
-    "Box.Outcome.FileCollaboratorRole.VariableType",
-    "Box.Outcome.Role",
-    "Box.Outcome.Role.TypeValue",
-    "Box.Outcome.Role.VariableType",
-    "Box.Outcome.TaskCollaborators",
-    "Box.Outcome.TaskCollaborators.TypeValue",
-    "Box.Outcome.TaskCollaborators.VariableType",
-    "Box.Outcome.TaskCollaborators.VariableValue",
-    "Box.Outcome.TaskCollaborators.VariableValue.TypeValue",
     "Box.RecentItem.InteractionType",
-    "Box.RecentItem.Item",
     "Box.ResourceScope.Scope",
     "Box.RetentionPolicy.AssignmentCounts",
-    "Box.RetentionPolicy.CreatedBy",
-    "Box.RetentionPolicy.CreatedBy.TypeValue",
     "Box.RetentionPolicy.DispositionAction",
     "Box.RetentionPolicy.PolicyType",
     "Box.RetentionPolicy.RetentionType",
     "Box.RetentionPolicy.Status",
     "Box.RetentionPolicy.TypeValue",
-    "Box.RetentionPolicyAssignment.AssignedBy",
-    "Box.RetentionPolicyAssignment.AssignedBy.TypeValue",
     "Box.RetentionPolicyAssignment.AssignedTo",
     "Box.RetentionPolicyAssignment.AssignedTo.TypeValue",
     "Box.RetentionPolicyAssignment.FilterFields",
-    "Box.RetentionPolicyAssignment.RetentionPolicy",
-    "Box.RetentionPolicyAssignment.RetentionPolicy.DispositionAction",
-    "Box.RetentionPolicyAssignment.RetentionPolicy.TypeValue",
     "Box.RetentionPolicyAssignment.TypeValue",
-    "Box.SearchResultWithSharedLink.Item",
+    "Box.RetentionPolicyMini.DispositionAction",
+    "Box.RetentionPolicyMini.TypeValue",
+    "Box.RoleVariable.TypeValue",
+    "Box.RoleVariable.VariableType",
+    "Box.RoleVariable.VariableValue",
     "Box.SearchResults.TypeValue",
     "Box.SearchResultsWithSharedLinks.TypeValue",
-    "Box.SharedLinkOtpAllowlistEntry.CreatedBy",
-    "Box.SharedLinkOtpAllowlistEntry.CreatedBy.TypeValue",
     "Box.SharedLinkOtpAllowlistEntry.TypeValue",
     "Box.SharedLinkOtpAllowlistEntryWritable.TypeValue",
     "Box.SharedLinkOtpWritableAllowlist.Mode",
     "Box.SharedLinkOtpWritableNone.Mode",
     "Box.SharedLinkOtpWritableOpen.Mode",
-    "Box.ShieldInformationBarrier.EnabledBy",
-    "Box.ShieldInformationBarrier.EnabledBy.TypeValue",
     "Box.ShieldInformationBarrier.Status",
-    "Box.ShieldInformationBarrierReport.CreatedBy",
-    "Box.ShieldInformationBarrierReport.CreatedBy.TypeValue",
     "Box.ShieldInformationBarrierReport.Status",
     "Box.ShieldInformationBarrierReportDetails.Details",
-    "Box.ShieldInformationBarrierSegment.CreatedBy",
-    "Box.ShieldInformationBarrierSegment.CreatedBy.TypeValue",
-    "Box.ShieldInformationBarrierSegment.UpdatedBy",
-    "Box.ShieldInformationBarrierSegment.UpdatedBy.TypeValue",
-    "Box.ShieldInformationBarrierSegmentMember.CreatedBy",
-    "Box.ShieldInformationBarrierSegmentMember.CreatedBy.TypeValue",
     "Box.ShieldInformationBarrierSegmentMember.ShieldInformationBarrierSegment",
-    "Box.ShieldInformationBarrierSegmentMember.UpdatedBy",
-    "Box.ShieldInformationBarrierSegmentMember.UpdatedBy.TypeValue",
-    "Box.ShieldInformationBarrierSegmentMember.User",
-    "Box.ShieldInformationBarrierSegmentMember.User.TypeValue",
-    "Box.ShieldInformationBarrierSegmentRestriction.CreatedBy",
-    "Box.ShieldInformationBarrierSegmentRestriction.CreatedBy.TypeValue",
     "Box.ShieldInformationBarrierSegmentRestriction.RestrictedSegment",
     "Box.ShieldInformationBarrierSegmentRestriction.ShieldInformationBarrierSegment",
-    "Box.ShieldInformationBarrierSegmentRestriction.UpdatedBy",
-    "Box.ShieldInformationBarrierSegmentRestriction.UpdatedBy.TypeValue",
     "Box.SignRequest.ParentFolder",
     "Box.SignRequest.ParentFolder.TypeValue",
     "Box.SignRequest.SignFiles",
-    "Box.SignRequest.SigningLog",
-    "Box.SignRequest.SigningLog.FileVersion",
-    "Box.SignRequest.SigningLog.FileVersion.TypeValue",
-    "Box.SignRequest.SigningLog.TypeValue",
     "Box.SignRequest.Status",
     "Box.SignRequestCreateSigner.Role",
     "Box.SignRequestCreateSigner.VerificationMethod",
@@ -3358,8 +3210,6 @@
     "Box.SignTemplate.AdditionalInfo.NonEditable",
     "Box.SignTemplate.AdditionalInfo.Required",
     "Box.SignTemplate.CustomBranding",
-    "Box.SignTemplate.ParentFolder",
-    "Box.SignTemplate.ParentFolder.TypeValue",
     "Box.SignTemplate.ReadySignLink",
     "Box.StatusSkillCard.Invocation",
     "Box.StatusSkillCard.Invocation.TypeValue",
@@ -3372,26 +3222,10 @@
     "Box.StatusSkillCard.TypeValue",
     "Box.StoragePolicy.TypeValue",
     "Box.StoragePolicyAssignment.AssignedTo",
-    "Box.StoragePolicyAssignment.StoragePolicy",
-    "Box.StoragePolicyAssignment.StoragePolicy.TypeValue",
     "Box.StoragePolicyAssignment.TypeValue",
+    "Box.StoragePolicyMini.TypeValue",
     "Box.Task.Action",
     "Box.Task.CompletionRule",
-    "Box.Task.CreatedBy",
-    "Box.Task.CreatedBy.TypeValue",
-    "Box.Task.Item",
-    "Box.Task.Item.FileVersion",
-    "Box.Task.Item.FileVersion.TypeValue",
-    "Box.Task.Item.TypeValue",
-    "Box.Task.TaskAssignmentCollection",
-    "Box.TaskAssignment.AssignedBy",
-    "Box.TaskAssignment.AssignedBy.TypeValue",
-    "Box.TaskAssignment.AssignedTo",
-    "Box.TaskAssignment.AssignedTo.TypeValue",
-    "Box.TaskAssignment.Item",
-    "Box.TaskAssignment.Item.FileVersion",
-    "Box.TaskAssignment.Item.FileVersion.TypeValue",
-    "Box.TaskAssignment.Item.TypeValue",
     "Box.TaskAssignment.ResolutionState",
     "Box.TemplateSigner.Role",
     "Box.TemplateSigner.VerificationMethod",
@@ -3407,11 +3241,8 @@
     "Box.TermsOfService.Status",
     "Box.TermsOfService.TosType",
     "Box.TermsOfService.TypeValue",
-    "Box.TermsOfServiceUserStatus.Tos",
-    "Box.TermsOfServiceUserStatus.Tos.TypeValue",
+    "Box.TermsOfServiceBase.TypeValue",
     "Box.TermsOfServiceUserStatus.TypeValue",
-    "Box.TermsOfServiceUserStatus.User",
-    "Box.TermsOfServiceUserStatus.User.TypeValue",
     "Box.TimelineSkillCard.Entries",
     "Box.TimelineSkillCard.Entries.Appears",
     "Box.TimelineSkillCard.Invocation",
@@ -3430,10 +3261,6 @@
     "Box.TranscriptSkillCard.SkillCardTitle",
     "Box.TranscriptSkillCard.SkillCardType",
     "Box.TranscriptSkillCard.TypeValue",
-    "Box.TrashFile.CreatedBy",
-    "Box.TrashFile.CreatedBy.TypeValue",
-    "Box.TrashFile.FileVersion",
-    "Box.TrashFile.FileVersion.TypeValue",
     "Box.TrashFile.ItemStatus",
     "Box.TrashFile.ModifiedBy",
     "Box.TrashFile.ModifiedBy.TypeValue",
@@ -3444,10 +3271,6 @@
     "Box.TrashFile.PathCollection",
     "Box.TrashFile.PathCollection.Entries",
     "Box.TrashFile.TypeValue",
-    "Box.TrashFileRestored.CreatedBy",
-    "Box.TrashFileRestored.CreatedBy.TypeValue",
-    "Box.TrashFileRestored.FileVersion",
-    "Box.TrashFileRestored.FileVersion.TypeValue",
     "Box.TrashFileRestored.ItemStatus",
     "Box.TrashFileRestored.ModifiedBy",
     "Box.TrashFileRestored.ModifiedBy.TypeValue",
@@ -3479,26 +3302,10 @@
     "Box.TrashFolderRestored.Parent",
     "Box.TrashFolderRestored.Parent.TypeValue",
     "Box.TrashFolderRestored.PathCollection",
-    "Box.TrashWebLink.CreatedBy",
-    "Box.TrashWebLink.CreatedBy.TypeValue",
     "Box.TrashWebLink.ItemStatus",
-    "Box.TrashWebLink.ModifiedBy",
-    "Box.TrashWebLink.ModifiedBy.TypeValue",
-    "Box.TrashWebLink.OwnedBy",
-    "Box.TrashWebLink.OwnedBy.TypeValue",
-    "Box.TrashWebLink.Parent",
-    "Box.TrashWebLink.Parent.TypeValue",
     "Box.TrashWebLink.PathCollection",
     "Box.TrashWebLink.PathCollection.Entries",
-    "Box.TrashWebLinkRestored.CreatedBy",
-    "Box.TrashWebLinkRestored.CreatedBy.TypeValue",
     "Box.TrashWebLinkRestored.ItemStatus",
-    "Box.TrashWebLinkRestored.ModifiedBy",
-    "Box.TrashWebLinkRestored.ModifiedBy.TypeValue",
-    "Box.TrashWebLinkRestored.OwnedBy",
-    "Box.TrashWebLinkRestored.OwnedBy.TypeValue",
-    "Box.TrashWebLinkRestored.Parent",
-    "Box.TrashWebLinkRestored.Parent.TypeValue",
     "Box.TrashWebLinkRestored.PathCollection",
     "Box.UploadParts.Order",
     "Box.UploadParts.Order.Direction",
@@ -3520,15 +3327,7 @@
     "Box.Users.Order.Direction",
     "Box.Watermark.WatermarkValue",
     "Box.WebLink.AllowedSharedLinkAccessLevels",
-    "Box.WebLink.CreatedBy",
-    "Box.WebLink.CreatedBy.TypeValue",
     "Box.WebLink.ItemStatus",
-    "Box.WebLink.ModifiedBy",
-    "Box.WebLink.ModifiedBy.TypeValue",
-    "Box.WebLink.OwnedBy",
-    "Box.WebLink.OwnedBy.TypeValue",
-    "Box.WebLink.Parent",
-    "Box.WebLink.Parent.TypeValue",
     "Box.WebLink.PathCollection",
     "Box.WebLink.SharedLink",
     "Box.WebLink.SharedLink.Access",
@@ -3539,18 +3338,16 @@
     "Box.WebLink.TypeValue",
     "Box.WebLinkBase.TypeValue",
     "Box.WebLinkMini.TypeValue",
-    "Box.Webhook.CreatedBy",
-    "Box.Webhook.CreatedBy.TypeValue",
     "Box.Webhook.Target",
     "Box.Webhook.Target.TypeValue",
     "Box.Webhook.Triggers",
     "Box.WebhookMini.Target",
     "Box.WebhookMini.Target.TypeValue",
     "Box.Workflow.Flows",
-    "Box.Workflow.Flows.CreatedBy",
-    "Box.Workflow.Flows.CreatedBy.TypeValue",
     "Box.Workflow.Flows.Outcomes",
+    "Box.Workflow.Flows.Outcomes.ActionType",
     "Box.Workflow.Flows.Outcomes.IfRejected",
+    "Box.Workflow.Flows.Outcomes.IfRejected.ActionType",
     "Box.Workflow.Flows.Trigger",
     "Box.Workflow.Flows.Trigger.Scope",
     "Box.Workflow.Flows.Trigger.Scope.Object",
@@ -3850,9 +3647,12 @@
     "AiAgentReference": "AiAgentReference",
     "AiAgentSpreadsheetTool": "AiAgentSpreadsheetTool",
     "AiAgentTextGen": "AiAgentTextGen",
+    "AiAskAgent": "AiAskAgent",
     "AiCitation": "AiCitation",
     "AiDialogueHistory": "AiDialogueHistory",
+    "AiExtractAgent": "AiExtractAgent",
     "AiExtractFieldOption": "AiExtractFieldOption",
+    "AiExtractStructuredAgent": "AiExtractStructuredAgent",
     "AiExtractStructuredResponse": "AiExtractStructuredResponse",
     "AiExtractSubField": "AiExtractSubField",
     "AiItem--Base": "AiItemBase",
@@ -3884,6 +3684,7 @@
     "AiTaxonomyFileReference": "AiTaxonomyFileReference",
     "AiTaxonomyReference": "AiTaxonomyReference",
     "AiTaxonomySource": "AiTaxonomySource",
+    "AiTextGenAgent": "AiTextGenAgent",
     "AppItem": "AppItem",
     "AppItemAssociatedItem": "AppItemAssociatedItem",
     "AppItemAssociation": "AppItemAssociation",
@@ -3897,10 +3698,12 @@
     "CollaborationAllowlistExemptTargets": "CollaborationAllowlistExemptTargets",
     "Collaborations": "Collaborations",
     "CollaborationsOffsetPaginated": "CollaborationsOffsetPaginated",
+    "CollaboratorVariable": "CollaboratorVariable",
     "Collection": "Collection",
     "Collections": "Collections",
     "Comment--Full": "CommentFull",
     "Comments": "Comments",
+    "CompletionRuleVariable": "CompletionRuleVariable",
     "DevicePinner": "DevicePinner",
     "DevicePinners": "DevicePinners",
     "EmailAlias": "EmailAlias",
@@ -3908,6 +3711,7 @@
     "Enterprise--Base": "EnterpriseBase",
     "Event": "Event",
     "EventSource": "EventSource",
+    "EventSourceResource": "EventSourceResource",
     "Events": "Events",
     "File": "File",
     "File--Base": "FileBase",
@@ -3916,6 +3720,7 @@
     "FileRequest": "FileRequest",
     "FileVersion": "FileVersion",
     "FileVersion--Full": "FileVersionFull",
+    "FileVersion--Mini": "FileVersionMini",
     "FileVersionLegalHold": "FileVersionLegalHold",
     "FileVersionLegalHolds": "FileVersionLegalHolds",
     "FileVersionRetention": "FileVersionRetention",
@@ -3931,6 +3736,7 @@
     "Folder--Mini": "FolderMini",
     "FolderLock": "FolderLock",
     "FolderLocks": "FolderLocks",
+    "FolderReference": "FolderReference",
     "Group--Base": "GroupBase",
     "Group--Full": "GroupFull",
     "Group--Mini": "GroupMini",
@@ -3953,6 +3759,8 @@
     "KeywordSkillCard": "KeywordSkillCard",
     "LegalHoldPolicies": "LegalHoldPolicies",
     "LegalHoldPolicy": "LegalHoldPolicy",
+    "LegalHoldPolicy--Mini": "LegalHoldPolicyMini",
+    "LegalHoldPolicyAssignedItem": "LegalHoldPolicyAssignedItem",
     "LegalHoldPolicyAssignment": "LegalHoldPolicyAssignment",
     "LegalHoldPolicyAssignmentFilterField": "LegalHoldPolicyAssignmentFilterField",
     "LegalHoldPolicyAssignments": "LegalHoldPolicyAssignments",
@@ -3980,23 +3788,28 @@
     "RealtimeServer": "RealtimeServer",
     "RealtimeServers": "RealtimeServers",
     "RecentItem": "RecentItem",
+    "RecentItemResource": "RecentItemResource",
     "RecentItems": "RecentItems",
     "Resource": "Resource",
     "ResourceScope": "ResourceScope",
     "RetentionPolicies": "RetentionPolicies",
     "RetentionPolicy": "RetentionPolicy",
+    "RetentionPolicy--Mini": "RetentionPolicyMini",
     "RetentionPolicyAssignment": "RetentionPolicyAssignment",
     "RetentionPolicyAssignments": "RetentionPolicyAssignments",
     "RetentionPolicyMaxExtensionLengthRequest": "RetentionPolicyMaxExtensionLengthRequest",
     "RetentionPolicyMaxExtensionLengthResponse": "RetentionPolicyMaxExtensionLengthResponse",
+    "RoleVariable": "RoleVariable",
     "SearchResultItem": "SearchResultItem",
     "SearchResultWithSharedLink": "SearchResultWithSharedLink",
+    "SearchResultWithSharedLinkItem": "SearchResultWithSharedLinkItem",
     "SearchResults": "SearchResults",
     "SearchResultsResponse": "SearchResultsResponse",
     "SearchResultsWithSharedLinks": "SearchResultsWithSharedLinks",
     "SessionTerminationMessage": "SessionTerminationMessage",
     "SharedLinkOtpAllowlistEntry": "SharedLinkOtpAllowlistEntry",
     "SharedLinkOtpAllowlistEntryWritable": "SharedLinkOtpAllowlistEntryWritable",
+    "SharedLinkOtpWritable": "SharedLinkOtpWritable",
     "SharedLinkOtpWritableAllowlist": "SharedLinkOtpWritableAllowlist",
     "SharedLinkOtpWritableNone": "SharedLinkOtpWritableNone",
     "SharedLinkOtpWritableOpen": "SharedLinkOtpWritableOpen",
@@ -4044,6 +3857,7 @@
     "StatusSkillCard": "StatusSkillCard",
     "StoragePolicies": "StoragePolicies",
     "StoragePolicy": "StoragePolicy",
+    "StoragePolicy--Mini": "StoragePolicyMini",
     "StoragePolicyAssignment": "StoragePolicyAssignment",
     "StoragePolicyAssignments": "StoragePolicyAssignments",
     "Task": "Task",
@@ -4057,6 +3871,7 @@
     "TemplateSignerVerificationMethodLogin": "TemplateSignerVerificationMethodLogin",
     "TemplateSignerVerificationMethodPhoneSMS": "TemplateSignerVerificationMethodPhoneSMS",
     "TermsOfService": "TermsOfService",
+    "TermsOfService--Base": "TermsOfServiceBase",
     "TermsOfServiceUserStatus": "TermsOfServiceUserStatus",
     "TermsOfServiceUserStatuses": "TermsOfServiceUserStatuses",
     "TermsOfServices": "TermsOfServices",

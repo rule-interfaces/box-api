@@ -1,5 +1,4 @@
 public import Box_Types
-public import Box_Types_1
 public import Byte
 import Coder_Macros
 public import Form
@@ -132,7 +131,7 @@ extension BoxContracts1.Files.UploadSessions.Request {
 }
 
 extension BoxContracts1.Files.UploadSessions.Request {
-    public struct UploadPartHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UploadPartHeaders: Hashable, HTTP.Header.Record {
         public var digest: String
         public var contentRange: String
 
@@ -155,7 +154,7 @@ extension BoxContracts1.Files.UploadSessions.Request {
 }
 
 extension BoxContracts1.Files.UploadSessions.Request {
-    public struct CommitHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CommitHeaders: Hashable, HTTP.Header.Record {
         public var digest: String
         public var ifMatch: String?
         public var ifNoneMatch: String?
@@ -184,7 +183,7 @@ extension BoxContracts1.Files.UploadSessions {
 }
 
 extension BoxContracts1.Files.UploadSessions.Reply {
-    public struct CommitHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CommitHeaders: Hashable, HTTP.Header.Record {
         public var retryAfter: Int64?
 
         public init(retryAfter: Int64? = nil) {

@@ -1,99 +1,65 @@
-public import Box_Types_1
-public import Coder
-public import IETF_RFC_3339
-public import JSON
-import JSON_IETF_RFC_3339
-public import JSON_Macros
+import Coder_Macros
+public import Form
+public import Form_Macros
 
 extension Box {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct ShieldInformationBarrierSegment: Hashable, Sendable, JSON.Coded {
-        public var id: String?
-        public var type: String?
-        public var shieldInformationBarrier: Box.ShieldInformationBarrierBase?
-        public var name: String?
-        public var description: String?
-        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var createdBy: Box.ShieldInformationBarrierSegment.CreatedBy?
-        public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var updatedBy: Box.ShieldInformationBarrierSegment.UpdatedBy?
+    @Form(keys: .snake, arrays: .repeated)
+    public struct MetadataFilterForm: Hashable, Sendable, Form.Coded {
+        public var scope: Box.MetadataFilterForm.Scope?
+        @Named("templateKey")
+        public var templateKey: String?
+        public var filters: [String: Box.MetadataFilterForm.Filters]?
 
-        public init(
-            id: String? = nil,
-            type: String? = nil,
-            shieldInformationBarrier: Box.ShieldInformationBarrierBase? = nil,
-            name: String? = nil,
-            description: String? = nil,
-            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            createdBy: Box.ShieldInformationBarrierSegment.CreatedBy? = nil,
-            updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            updatedBy: Box.ShieldInformationBarrierSegment.UpdatedBy? = nil
-        ) {
-            self.id = id
-            self.type = type
-            self.shieldInformationBarrier = shieldInformationBarrier
-            self.name = name
-            self.description = description
-            self.createdAt = createdAt
-            self.createdBy = createdBy
-            self.updatedAt = updatedAt
-            self.updatedBy = updatedBy
+        public init(scope: Box.MetadataFilterForm.Scope? = nil, templateKey: String? = nil, filters: [String: Box.MetadataFilterForm.Filters]? = nil) {
+            self.scope = scope
+            self.templateKey = templateKey
+            self.filters = filters
         }
     }
 }
 
-extension Box.ShieldInformationBarrierSegment.CreatedBy.TypeValue {
+extension Box.MetadataFilterForm.Scope {
     public var description: String { rawValue }
 }
 
-extension Box.ShieldInformationBarrierSegment.CreatedBy {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case user
+extension Box.MetadataFilterForm.Filters {
+    public static var fields: Box.Choices<Self> {
+        .init(
+            read: { (node: Form.Node) throws(Form.Error) in
+                if let value = Box.read(Double.fields, node) { return .number(value) }
+                if let value = Box.read(Form.Repeated(String.fields), node) { return .list(value) }
+                if let value = Box.read(Box.MetadataFieldFilterFloatRangeForm.fields, node) { return .metadataFieldFilterFloatRange(value) }
+                if let value = Box.read(Box.MetadataFieldFilterDateRangeForm.fields, node) { return .metadataFieldFilterDateRange(value) }
+                if let value = Box.read(String.fields, node) { return .text(value) }
+                throw .shape(path: [], expected: "one of 5 forms")
+            },
+            write: { (value: Self, node: inout Form.Node) throws(Form.Error) in
+                switch value {
+                case .number(let value): try Double.fields.serialize(value, into: &node)
+                case .list(let value): try Form.Repeated(String.fields).serialize(value, into: &node)
+                case .metadataFieldFilterFloatRange(let value): try Box.MetadataFieldFilterFloatRangeForm.fields.serialize(value, into: &node)
+                case .metadataFieldFilterDateRange(let value): try Box.MetadataFieldFilterDateRangeForm.fields.serialize(value, into: &node)
+                case .text(let value): try String.fields.serialize(value, into: &node)
+                }
+            }
+        )
     }
 }
 
-extension Box.ShieldInformationBarrierSegment.UpdatedBy.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension Box.ShieldInformationBarrierSegment.UpdatedBy {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case user
+extension Box.MetadataFilterForm {
+    public enum Scope: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case global
+        case enterprise
+        case enterpriseEnterpriseId = "enterprise_{enterprise_id}"
     }
 }
 
-extension Box.ShieldInformationBarrierSegment {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct CreatedBy: Hashable, Sendable, JSON.Coded {
-        public var id: String
-        public let type: Box.ShieldInformationBarrierSegment.CreatedBy.TypeValue
-
-        public init(id: String) {
-            self.id = id
-            self.type = .user
-        }
-
-        private init(id: String, type: Box.ShieldInformationBarrierSegment.CreatedBy.TypeValue) {
-            self.id = id
-            self.type = type
-        }
-    }
-}
-
-extension Box.ShieldInformationBarrierSegment {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct UpdatedBy: Hashable, Sendable, JSON.Coded {
-        public var id: String
-        public let type: Box.ShieldInformationBarrierSegment.UpdatedBy.TypeValue
-
-        public init(id: String) {
-            self.id = id
-            self.type = .user
-        }
-
-        private init(id: String, type: Box.ShieldInformationBarrierSegment.UpdatedBy.TypeValue) {
-            self.id = id
-            self.type = type
-        }
+extension Box.MetadataFilterForm {
+    public indirect enum Filters: Hashable, Sendable, Form.Coded {
+        case text(String)
+        case number(Double)
+        case list([String])
+        case metadataFieldFilterFloatRange(Box.MetadataFieldFilterFloatRangeForm)
+        case metadataFieldFilterDateRange(Box.MetadataFieldFilterDateRangeForm)
     }
 }

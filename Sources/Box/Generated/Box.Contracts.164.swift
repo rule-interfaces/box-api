@@ -1,5 +1,4 @@
 public import Box_Contracts_2
-public import Box_Types
 public import Byte
 public import HTTP
 public import HTTP_Router_Reply

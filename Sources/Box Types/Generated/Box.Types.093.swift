@@ -1,32 +1,68 @@
-public import Box_Types_1
+public import Coder
+public import IETF_RFC_3339
 public import JSON
+import JSON_IETF_RFC_3339
+public import JSON_Macros
 
 extension Box {
-    public enum SearchResultItem: Hashable, Sendable, JSON.Coded {
-        indirect case fileFull(Box.FileFull)
-        indirect case folderFull(Box.FolderFull)
-        indirect case webLink(Box.WebLink)
-        case other(JSON)
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct ShieldInformationBarrierSegmentRestriction: Hashable, Sendable, JSON.Coded {
+        public var shieldInformationBarrierSegment: Box.ShieldInformationBarrierSegmentRestriction.ShieldInformationBarrierSegment
+        public var restrictedSegment: Box.ShieldInformationBarrierSegmentRestriction.RestrictedSegment
+        public var type: String?
+        public var id: String?
+        public var shieldInformationBarrier: Box.ShieldInformationBarrierBase?
+        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var createdBy: Box.UserBase?
+        public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var updatedBy: Box.UserBase?
+
+        public init(
+            shieldInformationBarrierSegment: Box.ShieldInformationBarrierSegmentRestriction.ShieldInformationBarrierSegment,
+            restrictedSegment: Box.ShieldInformationBarrierSegmentRestriction.RestrictedSegment,
+            type: String? = nil,
+            id: String? = nil,
+            shieldInformationBarrier: Box.ShieldInformationBarrierBase? = nil,
+            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            createdBy: Box.UserBase? = nil,
+            updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            updatedBy: Box.UserBase? = nil
+        ) {
+            self.shieldInformationBarrierSegment = shieldInformationBarrierSegment
+            self.restrictedSegment = restrictedSegment
+            self.type = type
+            self.id = id
+            self.shieldInformationBarrier = shieldInformationBarrier
+            self.createdAt = createdAt
+            self.createdBy = createdBy
+            self.updatedAt = updatedAt
+            self.updatedBy = updatedBy
+        }
     }
 }
 
-extension Box.SearchResultItem {
-    public static var coder: Box.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["type"] == .string("file") { return .fileFull(try Box.FileFull.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("folder") { return .folderFull(try Box.FolderFull.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("web_link") { return .webLink(try Box.WebLink.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .fileFull(let value): try Box.FileFull.coder.json(value)
-                case .folderFull(let value): try Box.FolderFull.coder.json(value)
-                case .webLink(let value): try Box.WebLink.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
+extension Box.ShieldInformationBarrierSegmentRestriction {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct ShieldInformationBarrierSegment: Hashable, Sendable, JSON.Coded {
+        public var id: String?
+        public var type: String?
+
+        public init(id: String? = nil, type: String? = nil) {
+            self.id = id
+            self.type = type
+        }
+    }
+}
+
+extension Box.ShieldInformationBarrierSegmentRestriction {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct RestrictedSegment: Hashable, Sendable, JSON.Coded {
+        public var id: String?
+        public var type: String?
+
+        public init(id: String? = nil, type: String? = nil) {
+            self.id = id
+            self.type = type
+        }
     }
 }

@@ -1,5 +1,4 @@
 public import Box_Types
-public import Box_Types_1
 public import Byte
 public import Form
 public import Form_Macros

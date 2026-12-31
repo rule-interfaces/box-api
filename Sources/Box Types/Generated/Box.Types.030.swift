@@ -1,20 +1,17 @@
-public import Box_Types_1
 public import JSON
 public import JSON_Macros
 
 extension Box {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RecentItems: Hashable, Sendable, JSON.Coded {
-        public var limit: Int64?
+    public struct FolderLocks: Hashable, Sendable, JSON.Coded {
+        public var entries: [Box.FolderLock]?
+        public var limit: String?
         public var nextMarker: String?
-        public var prevMarker: String?
-        public var entries: [Box.RecentItem]?
 
-        public init(limit: Int64? = nil, nextMarker: String? = nil, prevMarker: String? = nil, entries: [Box.RecentItem]? = nil) {
+        public init(entries: [Box.FolderLock]? = nil, limit: String? = nil, nextMarker: String? = nil) {
+            self.entries = entries
             self.limit = limit
             self.nextMarker = nextMarker
-            self.prevMarker = prevMarker
-            self.entries = entries
         }
     }
 }

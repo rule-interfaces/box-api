@@ -1,5 +1,4 @@
 public import Box_Types
-public import Box_Types_1
 public import HTTP
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
@@ -38,14 +37,9 @@ extension BoxContracts2.Ai.TextGen.Request {
         public var prompt: String
         public var items: [BoxContracts2.Ai.TextGen.Request.Create.Items]
         public var dialogueHistory: [Box.AiDialogueHistory]?
-        public var aiAgent: BoxContracts2.Ai.TextGen.Request.Create.AiAgent?
+        public var aiAgent: Box.AiTextGenAgent?
 
-        public init(
-            prompt: String,
-            items: [BoxContracts2.Ai.TextGen.Request.Create.Items],
-            dialogueHistory: [Box.AiDialogueHistory]? = nil,
-            aiAgent: BoxContracts2.Ai.TextGen.Request.Create.AiAgent? = nil
-        ) {
+        public init(prompt: String, items: [BoxContracts2.Ai.TextGen.Request.Create.Items], dialogueHistory: [Box.AiDialogueHistory]? = nil, aiAgent: Box.AiTextGenAgent? = nil) {
             self.prompt = prompt
             self.items = items
             self.dialogueHistory = dialogueHistory
@@ -61,25 +55,6 @@ extension BoxContracts2.Ai.TextGen.Request.Create.Items.TypeValue {
 extension BoxContracts2.Ai.TextGen.Request.Create.Items {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
         case file
-    }
-}
-
-extension BoxContracts2.Ai.TextGen.Request.Create.AiAgent {
-    public static var coder: Box.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["type"] == .string("ai_agent_id") { return .aiAgentReference(try Box.AiAgentReference.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("ai_agent_text_gen") { return .aiAgentTextGen(try Box.AiAgentTextGen.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .aiAgentReference(let value): try Box.AiAgentReference.coder.json(value)
-                case .aiAgentTextGen(let value): try Box.AiAgentTextGen.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
     }
 }
 
@@ -101,13 +76,5 @@ extension BoxContracts2.Ai.TextGen.Request.Create {
             self.type = type
             self.content = content
         }
-    }
-}
-
-extension BoxContracts2.Ai.TextGen.Request.Create {
-    public enum AiAgent: Hashable, Sendable, JSON.Coded {
-        indirect case aiAgentReference(Box.AiAgentReference)
-        indirect case aiAgentTextGen(Box.AiAgentTextGen)
-        case other(JSON)
     }
 }

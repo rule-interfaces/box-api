@@ -1,18 +1,31 @@
-public import Box_Types_1
 public import JSON
-public import JSON_Macros
 
 extension Box {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct MetadataQueryResults: Hashable, Sendable, JSON.Coded {
-        public var entries: [Box.MetadataQueryResultItem]?
-        public var limit: Int64?
-        public var nextMarker: String?
+    public enum SharedLinkOtpWritable: Hashable, Sendable, JSON.Coded {
+        indirect case sharedLinkOtpWritableNone(Box.SharedLinkOtpWritableNone)
+        indirect case sharedLinkOtpWritableOpen(Box.SharedLinkOtpWritableOpen)
+        indirect case sharedLinkOtpWritableAllowlist(Box.SharedLinkOtpWritableAllowlist)
+        case other(JSON)
+    }
+}
 
-        public init(entries: [Box.MetadataQueryResultItem]? = nil, limit: Int64? = nil, nextMarker: String? = nil) {
-            self.entries = entries
-            self.limit = limit
-            self.nextMarker = nextMarker
-        }
+extension Box.SharedLinkOtpWritable {
+    public static var coder: Box.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject && json["mode"] == .string("allowlist") { return .sharedLinkOtpWritableAllowlist(try Box.SharedLinkOtpWritableAllowlist.coder.parse(json: json)) }
+                if json.isObject && json["mode"] == .string("none") { return .sharedLinkOtpWritableNone(try Box.SharedLinkOtpWritableNone.coder.parse(json: json)) }
+                if json.isObject && json["mode"] == .string("open") { return .sharedLinkOtpWritableOpen(try Box.SharedLinkOtpWritableOpen.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .sharedLinkOtpWritableNone(let value): try Box.SharedLinkOtpWritableNone.coder.json(value)
+                case .sharedLinkOtpWritableOpen(let value): try Box.SharedLinkOtpWritableOpen.coder.json(value)
+                case .sharedLinkOtpWritableAllowlist(let value): try Box.SharedLinkOtpWritableAllowlist.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
     }
 }

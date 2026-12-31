@@ -1,5 +1,5 @@
 public import Box_Contracts_1
-public import Box_Types
+public import Form
 
 extension Box.Path.User {
     public struct Folder: Sendable {
@@ -14,7 +14,12 @@ extension Box.Path.User {
 }
 
 extension Box.Path.User.Folder {
-    public func update(_ query: BoxContracts1.Users.Folders.Request.UpdateQuery, _ request: BoxContracts1.Users.Folders.Request.Update) async throws(Box.Failure) -> Box.FolderFull {
-        try await self.contract.users.folders.update(userId: self.userId, folderId: self.folderId, query, request)
+    public func update(ownedBy: BoxContracts1.Users.Folders.Request.Update.OwnedBy, fields: Box.Joined<String>? = nil, notify: Bool? = nil) async throws(Box.Failure) -> Box.FolderFull {
+        try await self.contract.users.folders.update(
+            userId: self.userId,
+            folderId: self.folderId,
+            BoxContracts1.Users.Folders.Request.UpdateQuery(fields: fields, notify: notify),
+            BoxContracts1.Users.Folders.Request.Update(ownedBy: ownedBy)
+        )
     }
 }

@@ -1,5 +1,4 @@
 public import Box_Types
-public import Box_Types_1
 import Coder_Macros
 public import Form
 public import Form_Macros
@@ -49,7 +48,7 @@ extension BoxContracts1.SharedItems.Request {
 }
 
 extension BoxContracts1.SharedItems.Request {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var boxapi: String
         public var ifNoneMatch: String?
 

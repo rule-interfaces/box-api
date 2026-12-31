@@ -1,6 +1,6 @@
-public import Box_Contracts_1
+import Box_Contracts_1
 public import Box_Types
-public import Box_Types_1
+public import Form
 
 extension Box.Path.File.Versions {
     public struct Current: Sendable {
@@ -14,10 +14,11 @@ extension Box.Path.File.Versions {
 }
 
 extension Box.Path.File.Versions.Current {
-    public func create(
-        _ query: BoxContracts1.Files.Versions.Current.Request.CreateQuery,
-        _ request: BoxContracts1.Files.Versions.Current.Request.Create
-    ) async throws(Box.Failure) -> Box.FileVersionFull {
-        try await self.contract.files.versions.current.create(fileId: self.fileId, query, request)
+    public func create(fields: Box.Joined<String>? = nil, id: String? = nil, type: String? = nil) async throws(Box.Failure) -> Box.FileVersionFull {
+        try await self.contract.files.versions.current.create(
+            fileId: self.fileId,
+            BoxContracts1.Files.Versions.Current.Request.CreateQuery(fields: fields),
+            BoxContracts1.Files.Versions.Current.Request.Create(id: id, type: type)
+        )
     }
 }

@@ -1,6 +1,8 @@
 public import Box_Contracts_1
-public import Box_Types
+public import Coder
 public import Form
+import Form_IETF_RFC_3339
+public import IETF_RFC_3339
 
 extension Box.Path {
     public struct Collaborations: Sendable {
@@ -17,7 +19,19 @@ extension Box.Path.Collaborations {
         try await self.contract.collaborations.list(BoxContracts1.Collaborations.Request.ListQuery(fields: fields, offset: offset, limit: limit))
     }
 
-    public func create(_ query: BoxContracts1.Collaborations.Request.CreateQuery, _ request: BoxContracts1.Collaborations.Request.Create) async throws(Box.Failure) -> Box.Collaboration {
-        try await self.contract.collaborations.create(query, request)
+    public func create(
+        item: BoxContracts1.Collaborations.Request.Create.Item,
+        accessibleBy: BoxContracts1.Collaborations.Request.Create.AccessibleBy,
+        role: BoxContracts1.Collaborations.Request.Create.Role,
+        fields: Box.Joined<String>? = nil,
+        notify: Bool? = nil,
+        isAccessOnly: Bool? = nil,
+        canViewPath: Bool? = nil,
+        expiresAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
+    ) async throws(Box.Failure) -> Box.Collaboration {
+        try await self.contract.collaborations.create(
+            BoxContracts1.Collaborations.Request.CreateQuery(fields: fields, notify: notify),
+            BoxContracts1.Collaborations.Request.Create(item: item, accessibleBy: accessibleBy, role: role, isAccessOnly: isAccessOnly, canViewPath: canViewPath, expiresAt: expiresAt)
+        )
     }
 }

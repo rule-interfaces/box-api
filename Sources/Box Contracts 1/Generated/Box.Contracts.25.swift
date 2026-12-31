@@ -1,5 +1,4 @@
 public import Box_Types
-public import Box_Types_1
 public import Coder
 import Coder_Macros
 public import Form
@@ -175,7 +174,7 @@ extension BoxContracts1.Folders.Request {
 }
 
 extension BoxContracts1.Folders.Request {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var ifNoneMatch: String?
         public var boxapi: String?
 
@@ -222,7 +221,7 @@ extension BoxContracts1.Folders.Request {
 }
 
 extension BoxContracts1.Folders.Request {
-    public struct UpdateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UpdateHeaders: Hashable, HTTP.Header.Record {
         public var ifMatch: String?
 
         public init(ifMatch: String? = nil) {
@@ -286,7 +285,7 @@ extension BoxContracts1.Folders.Request {
 }
 
 extension BoxContracts1.Folders.Request {
-    public struct DeleteHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteHeaders: Hashable, HTTP.Header.Record {
         public var ifMatch: String?
 
         public init(ifMatch: String? = nil) {
@@ -375,27 +374,6 @@ extension BoxContracts1.Folders.Request.UpdateSharedLink.SharedLink.Access {
     }
 }
 
-extension BoxContracts1.Folders.Request.UpdateSharedLink.SharedLink.OneTimePasscode {
-    public static var coder: Box.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["mode"] == .string("allowlist") { return .sharedLinkOtpWritableAllowlist(try Box.SharedLinkOtpWritableAllowlist.coder.parse(json: json)) }
-                if json.isObject && json["mode"] == .string("none") { return .sharedLinkOtpWritableNone(try Box.SharedLinkOtpWritableNone.coder.parse(json: json)) }
-                if json.isObject && json["mode"] == .string("open") { return .sharedLinkOtpWritableOpen(try Box.SharedLinkOtpWritableOpen.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .sharedLinkOtpWritableNone(let value): try Box.SharedLinkOtpWritableNone.coder.json(value)
-                case .sharedLinkOtpWritableOpen(let value): try Box.SharedLinkOtpWritableOpen.coder.json(value)
-                case .sharedLinkOtpWritableAllowlist(let value): try Box.SharedLinkOtpWritableAllowlist.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
-    }
-}
-
 extension BoxContracts1.Folders.Request.UpdateSharedLink.SharedLink {
     public enum Access: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case open
@@ -420,15 +398,6 @@ extension BoxContracts1.Folders.Request.UpdateSharedLink.SharedLink {
     }
 }
 
-extension BoxContracts1.Folders.Request.UpdateSharedLink.SharedLink {
-    public enum OneTimePasscode: Hashable, Sendable, JSON.Coded {
-        indirect case sharedLinkOtpWritableNone(Box.SharedLinkOtpWritableNone)
-        indirect case sharedLinkOtpWritableOpen(Box.SharedLinkOtpWritableOpen)
-        indirect case sharedLinkOtpWritableAllowlist(Box.SharedLinkOtpWritableAllowlist)
-        case other(JSON)
-    }
-}
-
 extension BoxContracts1.Folders.Request.UpdateSharedLink {
     @Coded(keys: .snake, nulls: .omitted)
     public struct SharedLink: Hashable, Sendable, JSON.Coded {
@@ -437,7 +406,7 @@ extension BoxContracts1.Folders.Request.UpdateSharedLink {
         public var vanityName: String?
         public var unsharedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         public var permissions: BoxContracts1.Folders.Request.UpdateSharedLink.SharedLink.Permissions?
-        public var oneTimePasscode: BoxContracts1.Folders.Request.UpdateSharedLink.SharedLink.OneTimePasscode?
+        public var oneTimePasscode: Box.SharedLinkOtpWritable?
 
         public init(
             access: BoxContracts1.Folders.Request.UpdateSharedLink.SharedLink.Access? = nil,
@@ -445,7 +414,7 @@ extension BoxContracts1.Folders.Request.UpdateSharedLink {
             vanityName: String? = nil,
             unsharedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
             permissions: BoxContracts1.Folders.Request.UpdateSharedLink.SharedLink.Permissions? = nil,
-            oneTimePasscode: BoxContracts1.Folders.Request.UpdateSharedLink.SharedLink.OneTimePasscode? = nil
+            oneTimePasscode: Box.SharedLinkOtpWritable? = nil
         ) {
             self.access = access
             self.password = password
@@ -592,27 +561,6 @@ extension BoxContracts1.Folders.Request.Update.SharedLink.Access {
     }
 }
 
-extension BoxContracts1.Folders.Request.Update.SharedLink.OneTimePasscode {
-    public static var coder: Box.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["mode"] == .string("allowlist") { return .sharedLinkOtpWritableAllowlist(try Box.SharedLinkOtpWritableAllowlist.coder.parse(json: json)) }
-                if json.isObject && json["mode"] == .string("none") { return .sharedLinkOtpWritableNone(try Box.SharedLinkOtpWritableNone.coder.parse(json: json)) }
-                if json.isObject && json["mode"] == .string("open") { return .sharedLinkOtpWritableOpen(try Box.SharedLinkOtpWritableOpen.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .sharedLinkOtpWritableNone(let value): try Box.SharedLinkOtpWritableNone.coder.json(value)
-                case .sharedLinkOtpWritableOpen(let value): try Box.SharedLinkOtpWritableOpen.coder.json(value)
-                case .sharedLinkOtpWritableAllowlist(let value): try Box.SharedLinkOtpWritableAllowlist.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
-    }
-}
-
 extension BoxContracts1.Folders.Request.Update.SharedLink {
     public enum Access: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case open
@@ -630,15 +578,6 @@ extension BoxContracts1.Folders.Request.Update.SharedLink {
         public init(canDownload: Bool? = nil) {
             self.canDownload = canDownload
         }
-    }
-}
-
-extension BoxContracts1.Folders.Request.Update.SharedLink {
-    public enum OneTimePasscode: Hashable, Sendable, JSON.Coded {
-        indirect case sharedLinkOtpWritableNone(Box.SharedLinkOtpWritableNone)
-        indirect case sharedLinkOtpWritableOpen(Box.SharedLinkOtpWritableOpen)
-        indirect case sharedLinkOtpWritableAllowlist(Box.SharedLinkOtpWritableAllowlist)
-        case other(JSON)
     }
 }
 
@@ -701,7 +640,7 @@ extension BoxContracts1.Folders.Request.Update {
         public var vanityName: String?
         public var unsharedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         public var permissions: BoxContracts1.Folders.Request.Update.SharedLink.Permissions?
-        public var oneTimePasscode: BoxContracts1.Folders.Request.Update.SharedLink.OneTimePasscode?
+        public var oneTimePasscode: Box.SharedLinkOtpWritable?
 
         public init(
             access: BoxContracts1.Folders.Request.Update.SharedLink.Access? = nil,
@@ -709,7 +648,7 @@ extension BoxContracts1.Folders.Request.Update {
             vanityName: String? = nil,
             unsharedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
             permissions: BoxContracts1.Folders.Request.Update.SharedLink.Permissions? = nil,
-            oneTimePasscode: BoxContracts1.Folders.Request.Update.SharedLink.OneTimePasscode? = nil
+            oneTimePasscode: Box.SharedLinkOtpWritable? = nil
         ) {
             self.access = access
             self.password = password

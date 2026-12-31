@@ -1,5 +1,4 @@
 public import Box_Contracts_1
-public import Box_Types
 public import Form
 
 extension Box.Path {
@@ -37,7 +36,49 @@ extension Box.Path.Users {
         )
     }
 
-    public func create(_ query: BoxContracts1.Users.Request.CreateQuery, _ request: BoxContracts1.Users.Request.Create) async throws(Box.Failure) -> Box.UserFull {
-        try await self.contract.users.create(query, request)
+    public func create(
+        name: String,
+        fields: Box.Joined<String>? = nil,
+        login: String? = nil,
+        isPlatformAccessOnly: Bool? = nil,
+        role: BoxContracts1.Users.Request.Create.Role? = nil,
+        language: String? = nil,
+        isSyncEnabled: Bool? = nil,
+        jobTitle: String? = nil,
+        phone: String? = nil,
+        address: String? = nil,
+        spaceAmount: Int64? = nil,
+        trackingCodes: [Box.TrackingCode]? = nil,
+        canSeeManagedUsers: Bool? = nil,
+        timezone: String? = nil,
+        isExternalCollabRestricted: Bool? = nil,
+        isExemptFromDeviceLimits: Bool? = nil,
+        isExemptFromLoginVerification: Bool? = nil,
+        status: BoxContracts1.Users.Request.Create.Status? = nil,
+        externalAppUserId: String? = nil
+    ) async throws(Box.Failure) -> Box.UserFull {
+        try await self.contract.users.create(
+            BoxContracts1.Users.Request.CreateQuery(fields: fields),
+            BoxContracts1.Users.Request.Create(
+                name: name,
+                login: login,
+                isPlatformAccessOnly: isPlatformAccessOnly,
+                role: role,
+                language: language,
+                isSyncEnabled: isSyncEnabled,
+                jobTitle: jobTitle,
+                phone: phone,
+                address: address,
+                spaceAmount: spaceAmount,
+                trackingCodes: trackingCodes,
+                canSeeManagedUsers: canSeeManagedUsers,
+                timezone: timezone,
+                isExternalCollabRestricted: isExternalCollabRestricted,
+                isExemptFromDeviceLimits: isExemptFromDeviceLimits,
+                isExemptFromLoginVerification: isExemptFromLoginVerification,
+                status: status,
+                externalAppUserId: externalAppUserId
+            )
+        )
     }
 }

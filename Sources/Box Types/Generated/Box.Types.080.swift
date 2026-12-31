@@ -1,34 +1,19 @@
-public import Box_Types_1
 public import JSON
+public import JSON_Macros
 
 extension Box {
-    public enum SignRequestSignerVerificationMethod: Hashable, Sendable, JSON.Coded {
-        indirect case signRequestSignerVerificationMethodLogin(Box.SignRequestSignerVerificationMethodLogin)
-        indirect case signRequestSignerVerificationMethodPhoneSms(Box.SignRequestSignerVerificationMethodPhoneSMS)
-        indirect case signRequestSignerVerificationMethodCacPiv(Box.SignRequestSignerVerificationMethodCacPiv)
-        case other(JSON)
-    }
-}
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct FileVersionRetentions: Hashable, Sendable, JSON.Coded {
+        public var limit: Int64?
+        public var nextMarker: String?
+        public var prevMarker: String?
+        public var entries: [Box.FileVersionRetention]?
 
-extension Box.SignRequestSignerVerificationMethod {
-    public static var coder: Box.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["type"] == .string("phone") {
-                    return .signRequestSignerVerificationMethodPhoneSms(try Box.SignRequestSignerVerificationMethodPhoneSMS.coder.parse(json: json))
-                }
-                if json.isObject && json["type"] == .string("login") { return .signRequestSignerVerificationMethodLogin(try Box.SignRequestSignerVerificationMethodLogin.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("cac_piv") { return .signRequestSignerVerificationMethodCacPiv(try Box.SignRequestSignerVerificationMethodCacPiv.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .signRequestSignerVerificationMethodLogin(let value): try Box.SignRequestSignerVerificationMethodLogin.coder.json(value)
-                case .signRequestSignerVerificationMethodPhoneSms(let value): try Box.SignRequestSignerVerificationMethodPhoneSMS.coder.json(value)
-                case .signRequestSignerVerificationMethodCacPiv(let value): try Box.SignRequestSignerVerificationMethodCacPiv.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
+        public init(limit: Int64? = nil, nextMarker: String? = nil, prevMarker: String? = nil, entries: [Box.FileVersionRetention]? = nil) {
+            self.limit = limit
+            self.nextMarker = nextMarker
+            self.prevMarker = prevMarker
+            self.entries = entries
+        }
     }
 }

@@ -1,20 +1,32 @@
-public import Box_Types_1
 public import JSON
 public import JSON_Macros
 
 extension Box {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct StoragePolicies: Hashable, Sendable, JSON.Coded {
-        public var limit: Int64?
-        public var nextMarker: String?
-        public var prevMarker: String?
-        public var entries: [Box.StoragePolicy]?
+    public struct EmailAliases: Hashable, Sendable, JSON.Coded {
+        public var totalCount: Int64?
+        public var entries: [Box.EmailAlias]?
 
-        public init(limit: Int64? = nil, nextMarker: String? = nil, prevMarker: String? = nil, entries: [Box.StoragePolicy]? = nil) {
-            self.limit = limit
-            self.nextMarker = nextMarker
-            self.prevMarker = prevMarker
+        public init(totalCount: Int64? = nil, entries: [Box.EmailAlias]? = nil) {
+            self.totalCount = totalCount
             self.entries = entries
+        }
+    }
+}
+
+extension Box {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct EmailAlias: Hashable, Sendable, JSON.Coded {
+        public var id: String?
+        public var type: String?
+        public var email: String?
+        public var isConfirmed: Bool?
+
+        public init(id: String? = nil, type: String? = nil, email: String? = nil, isConfirmed: Bool? = nil) {
+            self.id = id
+            self.type = type
+            self.email = email
+            self.isConfirmed = isConfirmed
         }
     }
 }

@@ -1,5 +1,4 @@
 public import Box_Types
-public import Box_Types_1
 public import Form
 public import Form_Macros
 public import HTTP
@@ -92,9 +91,9 @@ extension BoxContracts2.IntegrationMappings.Teams.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Create: Hashable, Sendable, JSON.Coded {
         public var partnerItem: Box.IntegrationMappingPartnerItemTeamsCreateRequest
-        public var boxItem: BoxContracts2.IntegrationMappings.Teams.Request.Create.BoxItem
+        public var boxItem: Box.FolderReference
 
-        public init(partnerItem: Box.IntegrationMappingPartnerItemTeamsCreateRequest, boxItem: BoxContracts2.IntegrationMappings.Teams.Request.Create.BoxItem) {
+        public init(partnerItem: Box.IntegrationMappingPartnerItemTeamsCreateRequest, boxItem: Box.FolderReference) {
             self.partnerItem = partnerItem
             self.boxItem = boxItem
         }
@@ -104,9 +103,9 @@ extension BoxContracts2.IntegrationMappings.Teams.Request {
 extension BoxContracts2.IntegrationMappings.Teams.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Update: Hashable, Sendable, JSON.Coded {
-        public var boxItem: BoxContracts2.IntegrationMappings.Teams.Request.Update.BoxItem?
+        public var boxItem: Box.FolderReference?
 
-        public init(boxItem: BoxContracts2.IntegrationMappings.Teams.Request.Update.BoxItem? = nil) {
+        public init(boxItem: Box.FolderReference? = nil) {
             self.boxItem = boxItem
         }
     }
@@ -120,61 +119,5 @@ extension BoxContracts2.IntegrationMappings.Teams.Request.GetQuery {
     public enum PartnerItemType: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
         case channel
         case team
-    }
-}
-
-extension BoxContracts2.IntegrationMappings.Teams.Request.Create.BoxItem.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension BoxContracts2.IntegrationMappings.Teams.Request.Create.BoxItem {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case folder
-    }
-}
-
-extension BoxContracts2.IntegrationMappings.Teams.Request.Create {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct BoxItem: Hashable, Sendable, JSON.Coded {
-        public let type: BoxContracts2.IntegrationMappings.Teams.Request.Create.BoxItem.TypeValue
-        public var id: String
-
-        public init(id: String) {
-            self.id = id
-            self.type = .folder
-        }
-
-        private init(type: BoxContracts2.IntegrationMappings.Teams.Request.Create.BoxItem.TypeValue, id: String) {
-            self.type = type
-            self.id = id
-        }
-    }
-}
-
-extension BoxContracts2.IntegrationMappings.Teams.Request.Update.BoxItem.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension BoxContracts2.IntegrationMappings.Teams.Request.Update.BoxItem {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case folder
-    }
-}
-
-extension BoxContracts2.IntegrationMappings.Teams.Request.Update {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct BoxItem: Hashable, Sendable, JSON.Coded {
-        public let type: BoxContracts2.IntegrationMappings.Teams.Request.Update.BoxItem.TypeValue
-        public var id: String
-
-        public init(id: String) {
-            self.id = id
-            self.type = .folder
-        }
-
-        private init(type: BoxContracts2.IntegrationMappings.Teams.Request.Update.BoxItem.TypeValue, id: String) {
-            self.type = type
-            self.id = id
-        }
     }
 }

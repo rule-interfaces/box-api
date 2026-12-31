@@ -1,6 +1,5 @@
 public import Box_Contracts_2
-public import Box_Types
-public import Box_Types_1
+public import Form
 
 extension Box.Path {
     public struct Invites: Sendable {
@@ -13,7 +12,15 @@ extension Box.Path {
 }
 
 extension Box.Path.Invites {
-    public func create(_ query: BoxContracts2.Invites.Request.CreateQuery, _ request: BoxContracts2.Invites.Request.Create) async throws(Box.Failure) -> Box.Invite {
-        try await self.contract.invites.create(query, request)
+    public func create(
+        enterprise: BoxContracts2.Invites.Request.Create.Enterprise,
+        actionableBy: BoxContracts2.Invites.Request.Create.ActionableBy,
+        fields: Box.Joined<String>? = nil,
+        isAutoRollInEnabled: Bool? = nil
+    ) async throws(Box.Failure) -> Box.Invite {
+        try await self.contract.invites.create(
+            BoxContracts2.Invites.Request.CreateQuery(fields: fields),
+            BoxContracts2.Invites.Request.Create(enterprise: enterprise, actionableBy: actionableBy, isAutoRollInEnabled: isAutoRollInEnabled)
+        )
     }
 }

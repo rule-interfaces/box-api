@@ -1,5 +1,4 @@
 public import Box_Types
-public import Box_Types_1
 public import Coder
 import Coder_Macros
 public import Form
@@ -80,7 +79,7 @@ extension BoxContracts1.FileRequests {
 }
 
 extension BoxContracts1.FileRequests.Request {
-    public struct UpdateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UpdateHeaders: Hashable, HTTP.Header.Record {
         public var ifMatch: String?
 
         public init(ifMatch: String? = nil) {

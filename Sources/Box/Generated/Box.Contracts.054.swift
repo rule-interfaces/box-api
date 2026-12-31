@@ -1,6 +1,4 @@
 public import Box_Contracts_2
-public import Box_Types
-public import Box_Types_1
 
 extension Box.Path {
     public struct ShieldInformationBarrierSegmentMembers: Sendable {

@@ -1,4 +1,3 @@
-public import Box_Types_1
 public import Coder
 public import Email
 import Email_JSON
@@ -9,125 +8,125 @@ public import JSON_Macros
 
 extension Box {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Task: Hashable, Sendable, JSON.Coded {
+    public struct TrashFolderRestored: Hashable, Sendable, JSON.Coded {
         public var id: String?
+        public var etag: String?
         public var type: String?
-        public var item: Box.Task.Item?
-        public var dueAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var action: Box.Task.Action?
-        public var message: String?
-        public var taskAssignmentCollection: Box.Task.TaskAssignmentCollection?
-        public var isCompleted: Bool?
-        public var createdBy: Box.Task.CreatedBy?
+        public var sequenceId: String?
+        public var name: String?
         public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var completionRule: Box.Task.CompletionRule?
+        public var modifiedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var description: String?
+        public var size: Int64?
+        public var pathCollection: Box.TrashFolderRestored.PathCollection?
+        public var createdBy: Box.TrashFolderRestored.CreatedBy?
+        public var modifiedBy: Box.TrashFolderRestored.ModifiedBy?
+        public var trashedAt: String?
+        public var purgedAt: String?
+        public var contentCreatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var contentModifiedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var ownedBy: Box.TrashFolderRestored.OwnedBy?
+        public var sharedLink: String?
+        public var folderUploadEmail: String?
+        public var parent: Box.TrashFolderRestored.Parent?
+        public var itemStatus: Box.TrashFolderRestored.ItemStatus?
 
+        @inline(never)
         public init(
             id: String? = nil,
+            etag: String? = nil,
             type: String? = nil,
-            item: Box.Task.Item? = nil,
-            dueAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            action: Box.Task.Action? = nil,
-            message: String? = nil,
-            taskAssignmentCollection: Box.Task.TaskAssignmentCollection? = nil,
-            isCompleted: Bool? = nil,
-            createdBy: Box.Task.CreatedBy? = nil,
+            sequenceId: String? = nil,
+            name: String? = nil,
             createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            completionRule: Box.Task.CompletionRule? = nil
+            modifiedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            description: String? = nil,
+            size: Int64? = nil,
+            pathCollection: Box.TrashFolderRestored.PathCollection? = nil,
+            createdBy: Box.TrashFolderRestored.CreatedBy? = nil,
+            modifiedBy: Box.TrashFolderRestored.ModifiedBy? = nil,
+            trashedAt: String? = nil,
+            purgedAt: String? = nil,
+            contentCreatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            contentModifiedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            ownedBy: Box.TrashFolderRestored.OwnedBy? = nil,
+            sharedLink: String? = nil,
+            folderUploadEmail: String? = nil,
+            parent: Box.TrashFolderRestored.Parent? = nil,
+            itemStatus: Box.TrashFolderRestored.ItemStatus? = nil
         ) {
             self.id = id
+            self.etag = etag
             self.type = type
-            self.item = item
-            self.dueAt = dueAt
-            self.action = action
-            self.message = message
-            self.taskAssignmentCollection = taskAssignmentCollection
-            self.isCompleted = isCompleted
-            self.createdBy = createdBy
+            self.sequenceId = sequenceId
+            self.name = name
             self.createdAt = createdAt
-            self.completionRule = completionRule
+            self.modifiedAt = modifiedAt
+            self.description = description
+            self.size = size
+            self.pathCollection = pathCollection
+            self.createdBy = createdBy
+            self.modifiedBy = modifiedBy
+            self.trashedAt = trashedAt
+            self.purgedAt = purgedAt
+            self.contentCreatedAt = contentCreatedAt
+            self.contentModifiedAt = contentModifiedAt
+            self.ownedBy = ownedBy
+            self.sharedLink = sharedLink
+            self.folderUploadEmail = folderUploadEmail
+            self.parent = parent
+            self.itemStatus = itemStatus
         }
     }
 }
 
-extension Box.Task.Item.TypeValue {
+extension Box.TrashFolderRestored.CreatedBy.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Box.Task.Item.FileVersion.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension Box.Task.Item.FileVersion {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case fileVersion = "file_version"
-    }
-}
-
-extension Box.Task.Item {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case file
-    }
-}
-
-extension Box.Task.Item {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct FileVersion: Hashable, Sendable, JSON.Coded {
-        public var id: String
-        public let type: Box.Task.Item.FileVersion.TypeValue
-        public var sha1: String?
-
-        public init(id: String, sha1: String? = nil) {
-            self.id = id
-            self.sha1 = sha1
-            self.type = .fileVersion
-        }
-
-        private init(id: String, type: Box.Task.Item.FileVersion.TypeValue, sha1: String?) {
-            self.id = id
-            self.type = type
-            self.sha1 = sha1
-        }
-    }
-}
-
-extension Box.Task.Action {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "review": .review
-            case "complete": .complete
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .review: "review"
-        case .complete: "complete"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Box.Task.CreatedBy.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension Box.Task.CreatedBy {
+extension Box.TrashFolderRestored.CreatedBy {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
         case user
     }
 }
 
-extension Box.Task.CompletionRule {
+extension Box.TrashFolderRestored.ModifiedBy.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension Box.TrashFolderRestored.ModifiedBy {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case user
+    }
+}
+
+extension Box.TrashFolderRestored.OwnedBy.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension Box.TrashFolderRestored.OwnedBy {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case user
+    }
+}
+
+extension Box.TrashFolderRestored.Parent.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension Box.TrashFolderRestored.Parent {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case folder
+    }
+}
+
+extension Box.TrashFolderRestored.ItemStatus {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "all_assignees": .allAssignees
-            case "any_assignee": .anyAssignee
+            case "active": .active
+            case "trashed": .trashed
+            case "deleted": .deleted
             default: .other(rawValue)
             }
     }
@@ -136,72 +135,32 @@ extension Box.Task.CompletionRule {
 
     public var description: String {
         switch self {
-        case .allAssignees: "all_assignees"
-        case .anyAssignee: "any_assignee"
+        case .active: "active"
+        case .trashed: "trashed"
+        case .deleted: "deleted"
         case .other(let value): value
         }
     }
 }
 
-extension Box.Task {
+extension Box.TrashFolderRestored {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Item: Hashable, Sendable, JSON.Coded {
-        public var id: String
-        public let type: Box.Task.Item.TypeValue
-        public var etag: String?
-        public var sequenceId: String?
-        public var name: String?
-        public var sha1: String?
-        public var fileVersion: Box.Task.Item.FileVersion?
+    public struct PathCollection: Hashable, Sendable, JSON.Coded {
+        public var totalCount: Int64
+        public var entries: [Box.FolderMini]
 
-        public init(id: String, etag: String? = nil, sequenceId: String? = nil, name: String? = nil, sha1: String? = nil, fileVersion: Box.Task.Item.FileVersion? = nil) {
-            self.id = id
-            self.etag = etag
-            self.sequenceId = sequenceId
-            self.name = name
-            self.sha1 = sha1
-            self.fileVersion = fileVersion
-            self.type = .file
-        }
-
-        private init(id: String, type: Box.Task.Item.TypeValue, etag: String?, sequenceId: String?, name: String?, sha1: String?, fileVersion: Box.Task.Item.FileVersion?) {
-            self.id = id
-            self.type = type
-            self.etag = etag
-            self.sequenceId = sequenceId
-            self.name = name
-            self.sha1 = sha1
-            self.fileVersion = fileVersion
-        }
-    }
-}
-
-extension Box.Task {
-    public enum Action: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case review
-        case complete
-        case other(String)
-    }
-}
-
-extension Box.Task {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct TaskAssignmentCollection: Hashable, Sendable, JSON.Coded {
-        public var totalCount: Int64?
-        public var entries: [Box.TaskAssignment]?
-
-        public init(totalCount: Int64? = nil, entries: [Box.TaskAssignment]? = nil) {
+        public init(totalCount: Int64, entries: [Box.FolderMini]) {
             self.totalCount = totalCount
             self.entries = entries
         }
     }
 }
 
-extension Box.Task {
+extension Box.TrashFolderRestored {
     @Coded(keys: .snake, nulls: .omitted)
     public struct CreatedBy: Hashable, Sendable, JSON.Coded {
         public var id: String
-        public let type: Box.Task.CreatedBy.TypeValue
+        public let type: Box.TrashFolderRestored.CreatedBy.TypeValue
         public var name: String?
         public var login: Coder::Coder.Text<Email::Email.Address>?
 
@@ -212,7 +171,7 @@ extension Box.Task {
             self.type = .user
         }
 
-        private init(id: String, type: Box.Task.CreatedBy.TypeValue, name: String?, login: Coder::Coder.Text<Email::Email.Address>?) {
+        private init(id: String, type: Box.TrashFolderRestored.CreatedBy.TypeValue, name: String?, login: Coder::Coder.Text<Email::Email.Address>?) {
             self.id = id
             self.type = type
             self.name = name
@@ -221,10 +180,86 @@ extension Box.Task {
     }
 }
 
-extension Box.Task {
-    public enum CompletionRule: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case allAssignees
-        case anyAssignee
+extension Box.TrashFolderRestored {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct ModifiedBy: Hashable, Sendable, JSON.Coded {
+        public var id: String
+        public let type: Box.TrashFolderRestored.ModifiedBy.TypeValue
+        public var name: String?
+        public var login: Coder::Coder.Text<Email::Email.Address>?
+
+        public init(id: String, name: String? = nil, login: Coder::Coder.Text<Email::Email.Address>? = nil) {
+            self.id = id
+            self.name = name
+            self.login = login
+            self.type = .user
+        }
+
+        private init(id: String, type: Box.TrashFolderRestored.ModifiedBy.TypeValue, name: String?, login: Coder::Coder.Text<Email::Email.Address>?) {
+            self.id = id
+            self.type = type
+            self.name = name
+            self.login = login
+        }
+    }
+}
+
+extension Box.TrashFolderRestored {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct OwnedBy: Hashable, Sendable, JSON.Coded {
+        public var id: String
+        public let type: Box.TrashFolderRestored.OwnedBy.TypeValue
+        public var name: String?
+        public var login: Coder::Coder.Text<Email::Email.Address>?
+
+        public init(id: String, name: String? = nil, login: Coder::Coder.Text<Email::Email.Address>? = nil) {
+            self.id = id
+            self.name = name
+            self.login = login
+            self.type = .user
+        }
+
+        private init(id: String, type: Box.TrashFolderRestored.OwnedBy.TypeValue, name: String?, login: Coder::Coder.Text<Email::Email.Address>?) {
+            self.id = id
+            self.type = type
+            self.name = name
+            self.login = login
+        }
+    }
+}
+
+extension Box.TrashFolderRestored {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Parent: Hashable, Sendable, JSON.Coded {
+        public var id: String
+        public let type: Box.TrashFolderRestored.Parent.TypeValue
+        public var etag: String?
+        public var sequenceId: String?
+        public var name: String?
+
+        public init(id: String, etag: String? = nil, sequenceId: String? = nil, name: String? = nil) {
+            self.id = id
+            self.etag = etag
+            self.sequenceId = sequenceId
+            self.name = name
+            self.type = .folder
+        }
+
+        private init(id: String, type: Box.TrashFolderRestored.Parent.TypeValue, etag: String?, sequenceId: String?, name: String?) {
+            self.id = id
+            self.type = type
+            self.etag = etag
+            self.sequenceId = sequenceId
+            self.name = name
+        }
+    }
+}
+
+extension Box.TrashFolderRestored {
+    public enum ItemStatus: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case active
+        case trashed
+        case deleted
         case other(String)
     }
 }

@@ -37,7 +37,7 @@ extension `Box.API Tests` {
     @Test
     func `a folder is created with a whole request and its reply is read`() async throws {
         let (box, asked) = Self.answering(.created, #"{"type":"folder","id":"11","name":"New Folder"}"#)
-        let folder = try await box.folders.create(.init(), .init(name: "New Folder", parent: .init(id: "0")))
+        let folder = try await box.folders.create(name: "New Folder", parent: .init(id: "0"))
         let request = try #require(asked.first)
 
         #expect(folder.id == "11")
@@ -51,12 +51,8 @@ extension `Box.API Tests` {
     func `an upload goes to the upload host as multipart`() async throws {
         let (box, asked) = Self.answering(.created, #"{"total_count":1,"entries":[{"type":"file","id":"1"}]}"#)
         let files = try await box.files.content.upload(
-            .init(),
-            .init(),
-            .init(
-                file: .init(name: "a.txt", content: "hello".utf8.map(Byte.init(bitPattern:))),
-                attributes: .init(.init(name: "a.txt", parent: .init(id: "0")))
-            )
+            file: .init(name: "a.txt", content: "hello".utf8.map(Byte.init(bitPattern:))),
+            attributes: .init(.init(name: "a.txt", parent: .init(id: "0")))
         )
         let request = try #require(asked.first)
 
@@ -72,7 +68,7 @@ extension `Box.API Tests` {
     func `a download that redirects gives the address it leads to`() async throws {
         let location = "https://dl.boxcloud.com/d/1/abc"
         let (box, asked) = Self.answering(.found, headers: [.init(name: .location, value: .init(unchecked: location))])
-        let reply = try await box.file("12").content.getReply(.init(), .init())
+        let reply = try await box.file("12").content.getReply()
         let request = try #require(asked.first)
 
         #expect(reply.status == .found)

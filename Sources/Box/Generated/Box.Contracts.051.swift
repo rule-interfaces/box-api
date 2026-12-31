@@ -1,5 +1,4 @@
 public import Box_Contracts_2
-public import Box_Types
 
 extension Box.Path.ShieldInformationBarriers {
     public struct ChangeStatus: Sendable {

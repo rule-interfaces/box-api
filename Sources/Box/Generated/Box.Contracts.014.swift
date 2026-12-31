@@ -1,5 +1,4 @@
 public import Box_Contracts_1
-public import Box_Types
 
 extension Box.Path.Oauth2 {
     public struct Token: Sendable {

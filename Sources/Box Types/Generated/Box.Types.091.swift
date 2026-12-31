@@ -1,50 +1,55 @@
-public import Box_Types_1
+public import Coder
+public import IETF_RFC_3339
 public import JSON
+import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Box {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AiStudioAgentTextGenResponse: Hashable, Sendable, JSON.Coded {
-        public let type: Box.AiStudioAgentTextGenResponse.TypeValue
-        public var accessState: String
-        public var description: String
-        public var customInstructions: String?
-        public var suggestedQuestions: [String]?
-        public var basicGen: Box.AiStudioAgentBasicGenToolResponse?
+    public struct ShieldInformationBarrierSegmentMember: Hashable, Sendable, JSON.Coded {
+        public var id: String?
+        public var type: String?
+        public var user: Box.UserBase?
+        public var shieldInformationBarrier: Box.ShieldInformationBarrierBase?
+        public var shieldInformationBarrierSegment: Box.ShieldInformationBarrierSegmentMember.ShieldInformationBarrierSegment?
+        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var createdBy: Box.UserBase?
+        public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var updatedBy: Box.UserBase?
 
-        public init(accessState: String, description: String, customInstructions: String? = nil, suggestedQuestions: [String]? = nil, basicGen: Box.AiStudioAgentBasicGenToolResponse? = nil) {
-            self.accessState = accessState
-            self.description = description
-            self.customInstructions = customInstructions
-            self.suggestedQuestions = suggestedQuestions
-            self.basicGen = basicGen
-            self.type = .aiAgentTextGen
-        }
-
-        private init(
-            type: Box.AiStudioAgentTextGenResponse.TypeValue,
-            accessState: String,
-            description: String,
-            customInstructions: String?,
-            suggestedQuestions: [String]?,
-            basicGen: Box.AiStudioAgentBasicGenToolResponse?
+        public init(
+            id: String? = nil,
+            type: String? = nil,
+            user: Box.UserBase? = nil,
+            shieldInformationBarrier: Box.ShieldInformationBarrierBase? = nil,
+            shieldInformationBarrierSegment: Box.ShieldInformationBarrierSegmentMember.ShieldInformationBarrierSegment? = nil,
+            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            createdBy: Box.UserBase? = nil,
+            updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            updatedBy: Box.UserBase? = nil
         ) {
+            self.id = id
             self.type = type
-            self.accessState = accessState
-            self.description = description
-            self.customInstructions = customInstructions
-            self.suggestedQuestions = suggestedQuestions
-            self.basicGen = basicGen
+            self.user = user
+            self.shieldInformationBarrier = shieldInformationBarrier
+            self.shieldInformationBarrierSegment = shieldInformationBarrierSegment
+            self.createdAt = createdAt
+            self.createdBy = createdBy
+            self.updatedAt = updatedAt
+            self.updatedBy = updatedBy
         }
     }
 }
 
-extension Box.AiStudioAgentTextGenResponse.TypeValue {
-    public var description: String { rawValue }
-}
+extension Box.ShieldInformationBarrierSegmentMember {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct ShieldInformationBarrierSegment: Hashable, Sendable, JSON.Coded {
+        public var id: String?
+        public var type: String?
 
-extension Box.AiStudioAgentTextGenResponse {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case aiAgentTextGen = "ai_agent_text_gen"
+        public init(id: String? = nil, type: String? = nil) {
+            self.id = id
+            self.type = type
+        }
     }
 }

@@ -1,5 +1,4 @@
 public import Box_Types
-public import Box_Types_1
 import Coder_Macros
 public import HTTP
 public import HTTP_Router_Interface
@@ -39,7 +38,7 @@ extension BoxContracts2.Ai.ExtractStructured.Request {
         public var items: [Box.AiItemBase]
         public var metadataTemplate: BoxContracts2.Ai.ExtractStructured.Request.Create.MetadataTemplate?
         public var fields: [BoxContracts2.Ai.ExtractStructured.Request.Create.Fields]?
-        public var aiAgent: BoxContracts2.Ai.ExtractStructured.Request.Create.AiAgent?
+        public var aiAgent: Box.AiExtractStructuredAgent?
         public var includeConfidenceScore: Bool?
         public var includeReference: Bool?
         public var taxonomySources: [Box.AiTaxonomySource]?
@@ -48,7 +47,7 @@ extension BoxContracts2.Ai.ExtractStructured.Request {
             items: [Box.AiItemBase],
             metadataTemplate: BoxContracts2.Ai.ExtractStructured.Request.Create.MetadataTemplate? = nil,
             fields: [BoxContracts2.Ai.ExtractStructured.Request.Create.Fields]? = nil,
-            aiAgent: BoxContracts2.Ai.ExtractStructured.Request.Create.AiAgent? = nil,
+            aiAgent: Box.AiExtractStructuredAgent? = nil,
             includeConfidenceScore: Bool? = nil,
             includeReference: Bool? = nil,
             taxonomySources: [Box.AiTaxonomySource]? = nil
@@ -72,25 +71,6 @@ extension BoxContracts2.Ai.ExtractStructured.Request.Create.Fields {
         public init(key: String) {
             self.key = key
         }
-    }
-}
-
-extension BoxContracts2.Ai.ExtractStructured.Request.Create.AiAgent {
-    public static var coder: Box.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["type"] == .string("ai_agent_id") { return .aiAgentReference(try Box.AiAgentReference.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("ai_agent_extract_structured") { return .aiAgentExtractStructured(try Box.AiAgentExtractStructured.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .aiAgentReference(let value): try Box.AiAgentReference.coder.json(value)
-                case .aiAgentExtractStructured(let value): try Box.AiAgentExtractStructured.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
     }
 }
 
@@ -147,13 +127,5 @@ extension BoxContracts2.Ai.ExtractStructured.Request.Create {
             self.namespace = namespace
             self.optionsRules = optionsRules
         }
-    }
-}
-
-extension BoxContracts2.Ai.ExtractStructured.Request.Create {
-    public enum AiAgent: Hashable, Sendable, JSON.Coded {
-        indirect case aiAgentReference(Box.AiAgentReference)
-        indirect case aiAgentExtractStructured(Box.AiAgentExtractStructured)
-        case other(JSON)
     }
 }

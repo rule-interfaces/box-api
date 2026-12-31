@@ -1,4 +1,3 @@
-public import Box_Types_1
 public import Coder
 public import IETF_RFC_3339
 public import JSON
@@ -7,119 +6,75 @@ public import JSON_Macros
 
 extension Box {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ShieldInformationBarrierSegmentRestriction: Hashable, Sendable, JSON.Coded {
-        public var shieldInformationBarrierSegment: Box.ShieldInformationBarrierSegmentRestriction.ShieldInformationBarrierSegment
-        public var restrictedSegment: Box.ShieldInformationBarrierSegmentRestriction.RestrictedSegment
-        public var type: String?
+    public struct TaskAssignment: Hashable, Sendable, JSON.Coded {
         public var id: String?
-        public var shieldInformationBarrier: Box.ShieldInformationBarrierBase?
-        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var createdBy: Box.ShieldInformationBarrierSegmentRestriction.CreatedBy?
-        public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var updatedBy: Box.ShieldInformationBarrierSegmentRestriction.UpdatedBy?
+        public var type: String?
+        public var item: Box.FileMini?
+        public var assignedTo: Box.UserMini?
+        public var message: String?
+        public var completedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var assignedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var remindedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var resolutionState: Box.TaskAssignment.ResolutionState?
+        public var assignedBy: Box.UserMini?
 
         public init(
-            shieldInformationBarrierSegment: Box.ShieldInformationBarrierSegmentRestriction.ShieldInformationBarrierSegment,
-            restrictedSegment: Box.ShieldInformationBarrierSegmentRestriction.RestrictedSegment,
-            type: String? = nil,
             id: String? = nil,
-            shieldInformationBarrier: Box.ShieldInformationBarrierBase? = nil,
-            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            createdBy: Box.ShieldInformationBarrierSegmentRestriction.CreatedBy? = nil,
-            updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            updatedBy: Box.ShieldInformationBarrierSegmentRestriction.UpdatedBy? = nil
+            type: String? = nil,
+            item: Box.FileMini? = nil,
+            assignedTo: Box.UserMini? = nil,
+            message: String? = nil,
+            completedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            assignedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            remindedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            resolutionState: Box.TaskAssignment.ResolutionState? = nil,
+            assignedBy: Box.UserMini? = nil
         ) {
-            self.shieldInformationBarrierSegment = shieldInformationBarrierSegment
-            self.restrictedSegment = restrictedSegment
-            self.type = type
-            self.id = id
-            self.shieldInformationBarrier = shieldInformationBarrier
-            self.createdAt = createdAt
-            self.createdBy = createdBy
-            self.updatedAt = updatedAt
-            self.updatedBy = updatedBy
-        }
-    }
-}
-
-extension Box.ShieldInformationBarrierSegmentRestriction.CreatedBy.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension Box.ShieldInformationBarrierSegmentRestriction.CreatedBy {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case user
-    }
-}
-
-extension Box.ShieldInformationBarrierSegmentRestriction.UpdatedBy.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension Box.ShieldInformationBarrierSegmentRestriction.UpdatedBy {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case user
-    }
-}
-
-extension Box.ShieldInformationBarrierSegmentRestriction {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct ShieldInformationBarrierSegment: Hashable, Sendable, JSON.Coded {
-        public var id: String?
-        public var type: String?
-
-        public init(id: String? = nil, type: String? = nil) {
             self.id = id
             self.type = type
+            self.item = item
+            self.assignedTo = assignedTo
+            self.message = message
+            self.completedAt = completedAt
+            self.assignedAt = assignedAt
+            self.remindedAt = remindedAt
+            self.resolutionState = resolutionState
+            self.assignedBy = assignedBy
         }
     }
 }
 
-extension Box.ShieldInformationBarrierSegmentRestriction {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct RestrictedSegment: Hashable, Sendable, JSON.Coded {
-        public var id: String?
-        public var type: String?
+extension Box.TaskAssignment.ResolutionState {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "completed": .completed
+            case "incomplete": .incomplete
+            case "approved": .approved
+            case "rejected": .rejected
+            default: .other(rawValue)
+            }
+    }
 
-        public init(id: String? = nil, type: String? = nil) {
-            self.id = id
-            self.type = type
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .completed: "completed"
+        case .incomplete: "incomplete"
+        case .approved: "approved"
+        case .rejected: "rejected"
+        case .other(let value): value
         }
     }
 }
 
-extension Box.ShieldInformationBarrierSegmentRestriction {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct CreatedBy: Hashable, Sendable, JSON.Coded {
-        public var id: String
-        public let type: Box.ShieldInformationBarrierSegmentRestriction.CreatedBy.TypeValue
-
-        public init(id: String) {
-            self.id = id
-            self.type = .user
-        }
-
-        private init(id: String, type: Box.ShieldInformationBarrierSegmentRestriction.CreatedBy.TypeValue) {
-            self.id = id
-            self.type = type
-        }
-    }
-}
-
-extension Box.ShieldInformationBarrierSegmentRestriction {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct UpdatedBy: Hashable, Sendable, JSON.Coded {
-        public var id: String
-        public let type: Box.ShieldInformationBarrierSegmentRestriction.UpdatedBy.TypeValue
-
-        public init(id: String) {
-            self.id = id
-            self.type = .user
-        }
-
-        private init(id: String, type: Box.ShieldInformationBarrierSegmentRestriction.UpdatedBy.TypeValue) {
-            self.id = id
-            self.type = type
-        }
+extension Box.TaskAssignment {
+    public enum ResolutionState: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case completed
+        case incomplete
+        case approved
+        case rejected
+        case other(String)
     }
 }

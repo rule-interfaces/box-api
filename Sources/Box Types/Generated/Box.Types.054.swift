@@ -1,20 +1,63 @@
-public import Box_Types_1
 public import JSON
 public import JSON_Macros
 
 extension Box {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Workflows: Hashable, Sendable, JSON.Coded {
+    public struct Groups: Hashable, Sendable, JSON.Coded {
+        public var totalCount: Int64?
         public var limit: Int64?
-        public var nextMarker: String?
-        public var prevMarker: String?
-        public var entries: [Box.Workflow]?
+        public var offset: Int64?
+        public var order: [Box.Groups.Order]?
+        public var entries: [Box.GroupFull]?
 
-        public init(limit: Int64? = nil, nextMarker: String? = nil, prevMarker: String? = nil, entries: [Box.Workflow]? = nil) {
+        public init(totalCount: Int64? = nil, limit: Int64? = nil, offset: Int64? = nil, order: [Box.Groups.Order]? = nil, entries: [Box.GroupFull]? = nil) {
+            self.totalCount = totalCount
             self.limit = limit
-            self.nextMarker = nextMarker
-            self.prevMarker = prevMarker
+            self.offset = offset
+            self.order = order
             self.entries = entries
+        }
+    }
+}
+
+extension Box.Groups.Order.Direction {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "ASC": .asc
+            case "DESC": .desc
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .asc: "ASC"
+        case .desc: "DESC"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Box.Groups.Order {
+    public enum Direction: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case asc
+        case desc
+        case other(String)
+    }
+}
+
+extension Box.Groups {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Order: Hashable, Sendable, JSON.Coded {
+        public var by: String?
+        public var direction: Box.Groups.Order.Direction?
+
+        public init(by: String? = nil, direction: Box.Groups.Order.Direction? = nil) {
+            self.by = by
+            self.direction = direction
         }
     }
 }

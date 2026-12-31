@@ -1,18 +1,83 @@
-public import Box_Types_1
+public import Coder
+public import IETF_RFC_3339
 public import JSON
+import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Box {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AiAgentSpreadsheetTool: Hashable, Sendable, JSON.Coded {
-        public var model: String?
-        public var numTokensForCompletion: Int64?
-        public var llmEndpointParams: Box.AiLlmEndpointParams?
+    public struct ShieldInformationBarrier: Hashable, Sendable, JSON.Coded {
+        public var id: String?
+        public var type: String?
+        public var enterprise: Box.EnterpriseBase?
+        public var status: Box.ShieldInformationBarrier.Status?
+        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var createdBy: Box.UserBase?
+        public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var updatedBy: Box.UserBase?
+        public var enabledAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var enabledBy: Box.UserBase?
 
-        public init(model: String? = nil, numTokensForCompletion: Int64? = nil, llmEndpointParams: Box.AiLlmEndpointParams? = nil) {
-            self.model = model
-            self.numTokensForCompletion = numTokensForCompletion
-            self.llmEndpointParams = llmEndpointParams
+        public init(
+            id: String? = nil,
+            type: String? = nil,
+            enterprise: Box.EnterpriseBase? = nil,
+            status: Box.ShieldInformationBarrier.Status? = nil,
+            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            createdBy: Box.UserBase? = nil,
+            updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            updatedBy: Box.UserBase? = nil,
+            enabledAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            enabledBy: Box.UserBase? = nil
+        ) {
+            self.id = id
+            self.type = type
+            self.enterprise = enterprise
+            self.status = status
+            self.createdAt = createdAt
+            self.createdBy = createdBy
+            self.updatedAt = updatedAt
+            self.updatedBy = updatedBy
+            self.enabledAt = enabledAt
+            self.enabledBy = enabledBy
         }
+    }
+}
+
+extension Box.ShieldInformationBarrier.Status {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "draft": .draft
+            case "pending": .pending
+            case "disabled": .disabled
+            case "enabled": .enabled
+            case "invalid": .invalid
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .draft: "draft"
+        case .pending: "pending"
+        case .disabled: "disabled"
+        case .enabled: "enabled"
+        case .invalid: "invalid"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Box.ShieldInformationBarrier {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case draft
+        case pending
+        case disabled
+        case enabled
+        case invalid
+        case other(String)
     }
 }

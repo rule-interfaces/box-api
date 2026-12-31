@@ -1,6 +1,5 @@
-public import Box_Contracts_1
+import Box_Contracts_1
 public import Box_Types
-public import Box_Types_1
 public import Form
 
 extension Box.Path {
@@ -19,8 +18,8 @@ extension Box.Path.Comment {
         try await self.contract.comments.get(commentId: self.commentId, BoxContracts1.Comments.Request.GetQuery(fields: fields))
     }
 
-    public func update(_ query: BoxContracts1.Comments.Request.UpdateQuery, _ request: BoxContracts1.Comments.Request.Update) async throws(Box.Failure) -> Box.CommentFull {
-        try await self.contract.comments.update(commentId: self.commentId, query, request)
+    public func update(fields: Box.Joined<String>? = nil, message: String? = nil) async throws(Box.Failure) -> Box.CommentFull {
+        try await self.contract.comments.update(commentId: self.commentId, BoxContracts1.Comments.Request.UpdateQuery(fields: fields), BoxContracts1.Comments.Request.Update(message: message))
     }
 
     public func delete() async throws(Box.Failure) { try await self.contract.comments.delete(commentId: self.commentId) }

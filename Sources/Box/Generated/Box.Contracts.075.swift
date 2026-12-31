@@ -1,6 +1,4 @@
 public import Box_Contracts_2
-public import Box_Types
-public import Box_Types_1
 public import HTTP
 public import HTTP_Router_Reply
 
@@ -21,7 +19,7 @@ extension Box.Path.Ai.Ask {
         items: [Box.AiItemAsk],
         dialogueHistory: [Box.AiDialogueHistory]? = nil,
         includeCitations: Bool? = nil,
-        aiAgent: BoxContracts2.Ai.Ask.Request.Create.AiAgent? = nil
+        aiAgent: Box.AiAskAgent? = nil
     ) async throws(Box.Failure) -> Box.AiResponseFull? {
         try await self.contract.ai.ask.create(
             BoxContracts2.Ai.Ask.Request.Create(mode: mode, prompt: prompt, items: items, dialogueHistory: dialogueHistory, includeCitations: includeCitations, aiAgent: aiAgent)
@@ -34,7 +32,7 @@ extension Box.Path.Ai.Ask {
         items: [Box.AiItemAsk],
         dialogueHistory: [Box.AiDialogueHistory]? = nil,
         includeCitations: Bool? = nil,
-        aiAgent: BoxContracts2.Ai.Ask.Request.Create.AiAgent? = nil
+        aiAgent: Box.AiAskAgent? = nil
     ) async throws(Box.Failure) -> HTTP.Reply.Message<HTTP.Reply.Nothing, Box.AiResponseFull?> {
         try await self.contract.ai.ask.create(
             BoxContracts2.Ai.Ask.Request.Create(mode: mode, prompt: prompt, items: items, dialogueHistory: dialogueHistory, includeCitations: includeCitations, aiAgent: aiAgent)

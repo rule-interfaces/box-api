@@ -1,6 +1,5 @@
 import Box_Contracts_1
 public import Box_Types
-public import Box_Types_1
 
 extension Box.Path.MetadataTemplates {
     public struct Item: Sendable {

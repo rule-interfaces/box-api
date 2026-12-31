@@ -1,6 +1,8 @@
 public import Box_Contracts_1
-public import Box_Types
+public import Form
 public import HTTP
+public import HTTP_Router
+public import HTTP_Router_Multipart
 public import HTTP_Router_Reply
 
 extension Box.Path.File {
@@ -15,25 +17,39 @@ extension Box.Path.File {
 }
 
 extension Box.Path.File.Content {
-    public func get(
-        _ query: BoxContracts1.Files.Content.Request.GetQuery,
-        _ headers: BoxContracts1.Files.Content.Request.GetHeaders
-    ) async throws(Box.Failure) -> BoxContracts1.Files.Content.Reply.GetReply {
-        try await self.contract.files.content.get(fileId: self.fileId, query, headers).body
+    public func get(version: String? = nil, accessToken: String? = nil, range: String? = nil, boxapi: String? = nil) async throws(Box.Failure) -> BoxContracts1.Files.Content.Reply.GetReply {
+        try await self.contract.files.content.get(
+            fileId: self.fileId,
+            BoxContracts1.Files.Content.Request.GetQuery(version: version, accessToken: accessToken),
+            BoxContracts1.Files.Content.Request.GetHeaders(range: range, boxapi: boxapi)
+        ).body
     }
 
     public func uploadVersion(
-        _ query: BoxContracts1.Files.Content.Request.UploadVersionQuery,
-        _ headers: BoxContracts1.Files.Content.Request.UploadVersionHeaders,
-        _ request: BoxContracts1.Files.Content.Request.UploadVersion
+        file: HTTP.Body.Multipart.File,
+        attributes: Box.Encoded<BoxContracts1.Files.Content.Request.UploadVersion.Values.Attributes>,
+        fields: Box.Joined<String>? = nil,
+        ifMatch: String? = nil,
+        contentMd5: String? = nil
     ) async throws(Box.Failure) -> Box.Files {
-        try await self.contract.files.content.uploadVersion(fileId: self.fileId, query, headers, request)
+        try await self.contract.files.content.uploadVersion(
+            fileId: self.fileId,
+            BoxContracts1.Files.Content.Request.UploadVersionQuery(fields: fields),
+            BoxContracts1.Files.Content.Request.UploadVersionHeaders(ifMatch: ifMatch, contentMd5: contentMd5),
+            BoxContracts1.Files.Content.Request.UploadVersion(file: file, attributes: attributes)
+        )
     }
 
     public func getReply(
-        _ query: BoxContracts1.Files.Content.Request.GetQuery,
-        _ headers: BoxContracts1.Files.Content.Request.GetHeaders
+        version: String? = nil,
+        accessToken: String? = nil,
+        range: String? = nil,
+        boxapi: String? = nil
     ) async throws(Box.Failure) -> HTTP.Reply.Message<BoxContracts1.Files.Content.Reply.GetHeaders, BoxContracts1.Files.Content.Reply.GetReply> {
-        try await self.contract.files.content.get(fileId: self.fileId, query, headers)
+        try await self.contract.files.content.get(
+            fileId: self.fileId,
+            BoxContracts1.Files.Content.Request.GetQuery(version: version, accessToken: accessToken),
+            BoxContracts1.Files.Content.Request.GetHeaders(range: range, boxapi: boxapi)
+        )
     }
 }

@@ -1,4 +1,4 @@
-public import Box_Types_1
+public import Box_Types
 
 public enum BoxContracts {}
 

@@ -1,5 +1,4 @@
 public import Box_Types
-public import Box_Types_1
 public import Form
 public import Form_Macros
 public import HTTP
@@ -126,7 +125,7 @@ extension BoxContracts2.SignRequests.Request {
         public var requestFlow: String?
         public var sourceFiles: [Box.FileBase?]?
         public var signatureColor: BoxContracts2.SignRequests.Request.Create.SignatureColor?
-        public var parentFolder: BoxContracts2.SignRequests.Request.Create.ParentFolder?
+        public var parentFolder: Box.FolderMini?
 
         public init(
             signers: [Box.SignRequestCreateSigner],
@@ -146,7 +145,7 @@ extension BoxContracts2.SignRequests.Request {
             requestFlow: String? = nil,
             sourceFiles: [Box.FileBase?]? = nil,
             signatureColor: BoxContracts2.SignRequests.Request.Create.SignatureColor? = nil,
-            parentFolder: BoxContracts2.SignRequests.Request.Create.ParentFolder? = nil
+            parentFolder: Box.FolderMini? = nil
         ) {
             self.signers = signers
             self.isDocumentPreparationNeeded = isDocumentPreparationNeeded
@@ -193,48 +192,11 @@ extension BoxContracts2.SignRequests.Request.Create.SignatureColor {
     }
 }
 
-extension BoxContracts2.SignRequests.Request.Create.ParentFolder.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension BoxContracts2.SignRequests.Request.Create.ParentFolder {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case folder
-    }
-}
-
 extension BoxContracts2.SignRequests.Request.Create {
     public enum SignatureColor: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case blue
         case black
         case red
         case other(String)
-    }
-}
-
-extension BoxContracts2.SignRequests.Request.Create {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct ParentFolder: Hashable, Sendable, JSON.Coded {
-        public var id: String
-        public let type: BoxContracts2.SignRequests.Request.Create.ParentFolder.TypeValue
-        public var etag: String?
-        public var sequenceId: String?
-        public var name: String?
-
-        public init(id: String, etag: String? = nil, sequenceId: String? = nil, name: String? = nil) {
-            self.id = id
-            self.etag = etag
-            self.sequenceId = sequenceId
-            self.name = name
-            self.type = .folder
-        }
-
-        private init(id: String, type: BoxContracts2.SignRequests.Request.Create.ParentFolder.TypeValue, etag: String?, sequenceId: String?, name: String?) {
-            self.id = id
-            self.type = type
-            self.etag = etag
-            self.sequenceId = sequenceId
-            self.name = name
-        }
     }
 }

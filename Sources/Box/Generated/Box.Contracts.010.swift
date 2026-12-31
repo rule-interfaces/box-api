@@ -1,5 +1,4 @@
 public import Box_Contracts_1
-public import Box_Types
 public import Form
 
 extension Box.Path.Folders.Trash {

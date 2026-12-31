@@ -1,5 +1,4 @@
 public import Box_Types
-public import Box_Types_1
 public import HTTP
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
@@ -37,39 +36,12 @@ extension BoxContracts2.Ai.Extract.Request {
     public struct Create: Hashable, Sendable, JSON.Coded {
         public var prompt: String
         public var items: [Box.AiItemBase]
-        public var aiAgent: BoxContracts2.Ai.Extract.Request.Create.AiAgent?
+        public var aiAgent: Box.AiExtractAgent?
 
-        public init(prompt: String, items: [Box.AiItemBase], aiAgent: BoxContracts2.Ai.Extract.Request.Create.AiAgent? = nil) {
+        public init(prompt: String, items: [Box.AiItemBase], aiAgent: Box.AiExtractAgent? = nil) {
             self.prompt = prompt
             self.items = items
             self.aiAgent = aiAgent
         }
-    }
-}
-
-extension BoxContracts2.Ai.Extract.Request.Create.AiAgent {
-    public static var coder: Box.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["type"] == .string("ai_agent_id") { return .aiAgentReference(try Box.AiAgentReference.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("ai_agent_extract") { return .aiAgentExtract(try Box.AiAgentExtract.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .aiAgentReference(let value): try Box.AiAgentReference.coder.json(value)
-                case .aiAgentExtract(let value): try Box.AiAgentExtract.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
-    }
-}
-
-extension BoxContracts2.Ai.Extract.Request.Create {
-    public enum AiAgent: Hashable, Sendable, JSON.Coded {
-        indirect case aiAgentReference(Box.AiAgentReference)
-        indirect case aiAgentExtract(Box.AiAgentExtract)
-        case other(JSON)
     }
 }

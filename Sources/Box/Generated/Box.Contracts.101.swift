@@ -1,5 +1,5 @@
 public import Box_Contracts_1
-public import Box_Types
+public import Form
 
 extension Box.Path.Folder {
     public struct Items: Sendable {
@@ -13,7 +13,20 @@ extension Box.Path.Folder {
 }
 
 extension Box.Path.Folder.Items {
-    public func list(_ query: BoxContracts1.Folders.Items.Request.ListQuery, _ headers: BoxContracts1.Folders.Items.Request.ListHeaders) async throws(Box.Failure) -> Box.Items {
-        try await self.contract.folders.items.list(folderId: self.folderId, query, headers)
+    public func list(
+        fields: Box.Joined<String>? = nil,
+        usemarker: Bool? = nil,
+        marker: String? = nil,
+        offset: Int64? = nil,
+        limit: Int64? = nil,
+        sort: BoxContracts1.Folders.Items.Request.ListQuery.Sort? = nil,
+        direction: BoxContracts1.Folders.Items.Request.ListQuery.Direction? = nil,
+        boxapi: String? = nil
+    ) async throws(Box.Failure) -> Box.Items {
+        try await self.contract.folders.items.list(
+            folderId: self.folderId,
+            BoxContracts1.Folders.Items.Request.ListQuery(fields: fields, usemarker: usemarker, marker: marker, offset: offset, limit: limit, sort: sort, direction: direction),
+            BoxContracts1.Folders.Items.Request.ListHeaders(boxapi: boxapi)
+        )
     }
 }

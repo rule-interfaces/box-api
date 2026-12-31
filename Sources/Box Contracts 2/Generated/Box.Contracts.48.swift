@@ -1,5 +1,4 @@
 public import Box_Types
-public import Box_Types_1
 public import HTTP
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
@@ -45,7 +44,7 @@ extension BoxContracts2.Ai.Ask.Request {
         public var items: [Box.AiItemAsk]
         public var dialogueHistory: [Box.AiDialogueHistory]?
         public var includeCitations: Bool?
-        public var aiAgent: BoxContracts2.Ai.Ask.Request.Create.AiAgent?
+        public var aiAgent: Box.AiAskAgent?
 
         public init(
             mode: BoxContracts2.Ai.Ask.Request.Create.Mode,
@@ -53,7 +52,7 @@ extension BoxContracts2.Ai.Ask.Request {
             items: [Box.AiItemAsk],
             dialogueHistory: [Box.AiDialogueHistory]? = nil,
             includeCitations: Bool? = nil,
-            aiAgent: BoxContracts2.Ai.Ask.Request.Create.AiAgent? = nil
+            aiAgent: Box.AiAskAgent? = nil
         ) {
             self.mode = mode
             self.prompt = prompt
@@ -86,37 +85,10 @@ extension BoxContracts2.Ai.Ask.Request.Create.Mode {
     }
 }
 
-extension BoxContracts2.Ai.Ask.Request.Create.AiAgent {
-    public static var coder: Box.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["type"] == .string("ai_agent_id") { return .aiAgentReference(try Box.AiAgentReference.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("ai_agent_ask") { return .aiAgentAsk(try Box.AiAgentAsk.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .aiAgentReference(let value): try Box.AiAgentReference.coder.json(value)
-                case .aiAgentAsk(let value): try Box.AiAgentAsk.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
-    }
-}
-
 extension BoxContracts2.Ai.Ask.Request.Create {
     public enum Mode: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case multipleItemQa
         case singleItemQa
         case other(String)
-    }
-}
-
-extension BoxContracts2.Ai.Ask.Request.Create {
-    public enum AiAgent: Hashable, Sendable, JSON.Coded {
-        indirect case aiAgentReference(Box.AiAgentReference)
-        indirect case aiAgentAsk(Box.AiAgentAsk)
-        case other(JSON)
     }
 }

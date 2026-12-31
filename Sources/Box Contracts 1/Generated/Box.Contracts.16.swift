@@ -75,7 +75,7 @@ extension BoxContracts1.Files.ThumbnailJpg {
 }
 
 extension BoxContracts1.Files.ThumbnailJpg.Reply {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var retryAfter: Int64?
         public var location: String?
 

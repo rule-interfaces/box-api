@@ -1,6 +1,4 @@
 public import Box_Contracts_2
-public import Box_Types
-public import Box_Types_1
 public import Form
 
 extension Box.Path {
@@ -18,7 +16,25 @@ extension Box.Path.Groups {
         try await self.contract.groups.list(BoxContracts2.Groups.Request.ListQuery(filterTerm: filterTerm, fields: fields, limit: limit, offset: offset))
     }
 
-    public func create(_ query: BoxContracts2.Groups.Request.CreateQuery, _ request: BoxContracts2.Groups.Request.Create) async throws(Box.Failure) -> Box.GroupFull {
-        try await self.contract.groups.create(query, request)
+    public func create(
+        name: String,
+        fields: Box.Joined<String>? = nil,
+        provenance: String? = nil,
+        externalSyncIdentifier: String? = nil,
+        description: String? = nil,
+        invitabilityLevel: BoxContracts2.Groups.Request.Create.InvitabilityLevel? = nil,
+        memberViewabilityLevel: BoxContracts2.Groups.Request.Create.MemberViewabilityLevel? = nil
+    ) async throws(Box.Failure) -> Box.GroupFull {
+        try await self.contract.groups.create(
+            BoxContracts2.Groups.Request.CreateQuery(fields: fields),
+            BoxContracts2.Groups.Request.Create(
+                name: name,
+                provenance: provenance,
+                externalSyncIdentifier: externalSyncIdentifier,
+                description: description,
+                invitabilityLevel: invitabilityLevel,
+                memberViewabilityLevel: memberViewabilityLevel
+            )
+        )
     }
 }

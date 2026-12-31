@@ -1,5 +1,5 @@
 public import Box_Contracts_1
-public import Box_Types
+public import Form
 
 extension Box.Path {
     public struct WebLink: Sendable {
@@ -23,8 +23,12 @@ extension Box.Path.WebLink {
         try await self.contract.webLinks.get(webLinkId: self.webLinkId, BoxContracts1.WebLinks.Request.GetHeaders(boxapi: boxapi))
     }
 
-    public func restore(_ query: BoxContracts1.WebLinks.Request.RestoreQuery, _ request: BoxContracts1.WebLinks.Request.Restore) async throws(Box.Failure) -> Box.TrashWebLinkRestored {
-        try await self.contract.webLinks.restore(webLinkId: self.webLinkId, query, request)
+    public func restore(fields: Box.Joined<String>? = nil, name: String? = nil, parent: BoxContracts1.WebLinks.Request.Restore.Parent? = nil) async throws(Box.Failure) -> Box.TrashWebLinkRestored {
+        try await self.contract.webLinks.restore(
+            webLinkId: self.webLinkId,
+            BoxContracts1.WebLinks.Request.RestoreQuery(fields: fields),
+            BoxContracts1.WebLinks.Request.Restore(name: name, parent: parent)
+        )
     }
 
     public func update(

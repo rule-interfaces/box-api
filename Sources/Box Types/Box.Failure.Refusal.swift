@@ -39,13 +39,13 @@ extension Box.Failure.Refusal: Coding {
             buffer.content = nil
             return
         }
-        var text: [UInt8] = []
+        let text: [Byte]
         do throws(JSON.Error) {
-            try Box.Failure.Explanation.coder.serialize(.init(code: code, message: reason), into: &text)
+            text = try Box.Failure.Explanation.coder.serialize(.init(code: code, message: reason))
         } catch {
             throw .unprintable
         }
-        buffer.content = text.map(Byte.init(bitPattern:))
+        buffer.content = text
     }
 }
 
